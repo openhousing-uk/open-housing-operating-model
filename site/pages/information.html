@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Information model · Open Housing Operating Model</title>
+<meta name="description" content="The main records a housing association keeps, which work creates and uses them, where they change hands, and how they map to the HACT data standard.">
+<style>
+/*__BASE_CSS__*/
+.wrap{max-width:1280px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.grp h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ent{width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.3;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cov);border-radius:7px;padding:7px 9px;cursor:pointer;display:grid;gap:2px}
+.ent small{font-size:12px;color:var(--muted)}
+.ent:hover{border-color:var(--ink);border-left-color:var(--cov)}
+.ent[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.ent:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
+.ent.unused{border-style:dashed;border-left-style:solid;background:transparent}
+.cov-detailed{--cov:var(--l0)} .cov-partial{--cov:var(--t2c)} .cov-gap{--cov:var(--l5)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key i{width:12px;height:12px;border-radius:3px;background:var(--cov);flex:none}
+.side{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;position:sticky;top:12px}
+@media (max-width:980px){.side{position:static}}
+.side h3{font-size:19px;font-family:var(--display);font-weight:650;line-height:1.25;margin:0}
+.side h4{margin:6px 0 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.side p{margin:0;font-size:14px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13.5px}
+.side .code{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:4px}
+.covtag{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600}
+.covtag::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--cov)}
+.hact{font-size:13px;color:var(--muted)}
+.hact code{font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--faint);padding:0 4px;border-radius:3px}
+.mx{overflow-x:auto}
+table.cru{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:900px}
+table.cru th,table.cru td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:center}
+table.cru thead th{font-weight:600;vertical-align:bottom}
+table.cru thead tr.stg th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:0;text-align:left;padding-bottom:0}
+table.cru thead tr.stg th+th{border-left:1px solid var(--line)}
+table.cru th.fn{font-family:var(--mono);font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);height:215px;max-height:215px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:500}
+table.cru th.fn b{font-family:var(--body);font-weight:600}
+table.cru th.fn.sup{color:var(--muted)}
+table.cru tbody th{text-align:left;white-space:nowrap;font-weight:500;position:sticky;left:0;background:var(--bg);z-index:1;padding-right:10px}
+table.cru tbody tr{cursor:pointer}
+table.cru tbody tr:hover th,table.cru tbody tr:hover td{background:var(--faint)}
+table.cru tbody tr.sel th,table.cru tbody tr.sel td{background:var(--homes-soft)}
+table.cru td.s{border-left:1px solid var(--line)}
+.u{display:inline-block;min-width:24px;font-family:var(--mono);font-size:12px;font-weight:600;border-radius:4px;padding:1px 3px}
+.u.c{background:var(--homes);color:var(--surface)}
+.u.w{background:color-mix(in srgb,var(--homes) 45%,transparent);color:var(--ink)}
+.u.r{background:transparent;color:var(--homes);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--homes) 60%,transparent)}
+.hand{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.hcard{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 13px;display:grid;gap:6px}
+.hcard h3{font-size:14.5px;margin:0;font-weight:600;line-height:1.35}
+.hcard h3 span{color:var(--muted);font-weight:500}
+.hcard ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13px}
+.hcard li .ename{font-weight:600}
+.hcard li small{color:var(--muted)}
+.cstats{display:flex;flex-wrap:wrap;gap:10px}
+.cstats div{display:grid;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--cov);border-radius:7px;padding:8px 12px;min-width:150px}
+.cstats .num{font-size:24px;line-height:1.1}
+.cstats span:last-child{font-size:12.5px;color:var(--muted)}
+.gaps{display:grid;gap:6px;margin:0;padding-left:18px;font-size:14px}
+.note{font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!--__NAV__-->
+<main class="wrap" id="main">
+  <header class="pagehead">
+    <span class="eyebrow">Use the model · Information model</span>
+    <h1>The records behind the work</h1>
+    <p class="lede">Every service depends on records: about people, homes, agreements, money and work. This is a high-level map of the main things a housing association keeps records about, which parts of the operating model create and use them, and where they pass from one team to another. Each one points to the HACT UK Housing Data Standard, which describes the same records in full detail.</p>
+    <div class="forwho"><b>Useful for:</b><span class="persona">Data and digital teams</span><span class="persona">System and supplier selection</span><span class="persona">Operating model design</span><span class="persona">Data protection</span></div>
+    <ol class="howto">
+      <li>Select a record to see what it is, how HACT covers it, and which work creates, updates and reads it.</li>
+      <li>The matrix shows one end-to-end flow, void to re-let, step by step. More flows will follow.</li>
+      <li>Handoffs show where a record written by one team is picked up by another: the points where data quality, delays and duplicate entry tend to happen.</li>
+    </ol>
+  </header>
+
+  <figure id="figi1">
+    <div class="fighead"><span class="eyebrow">Figure I1</span><h2>The records a housing association keeps</h2>
+      <p id="i1sub"></p></div>
+    <div class="key"><span class="cov-detailed"><i></i>HACT describes it in detail</span><span class="cov-partial"><i></i>HACT covers part of it</span><span class="cov-gap"><i></i>Not in HACT</span></div>
+    <div class="layout">
+      <div class="groups" id="groups"></div>
+      <aside class="side" id="side" aria-live="polite"></aside>
+    </div>
+    <figcaption><span>Open Housing Operating Model information model (CC BY 4.0). HACT UK Housing Data Standard v<span id="hv"></span>, referenced not reproduced.</span></figcaption>
+  </figure>
+
+  <figure id="figi2">
+    <div class="fighead"><span class="eyebrow">Figure I2</span><h2 id="i2t">Who keeps which records</h2>
+      <p id="i2sub"></p></div>
+    <div class="key"><span><span class="u c">C</span>Creates</span><span><span class="u w">U</span>Updates</span><span><span class="u r">R</span>Reads</span><span>Greyed columns support the whole flow</span></div>
+    <div class="mx" id="mx"></div>
+    <figcaption><span>Open Housing Operating Model information model (CC BY 4.0). A judgement about typical practice, for discussion.</span><span id="i2cap"></span></figcaption>
+  </figure>
+
+  <figure id="figi3">
+    <div class="fighead"><span class="eyebrow">Figure I3</span><h2>Where records change hands</h2>
+      <p id="i3sub"></p></div>
+    <div class="hand" id="hand"></div>
+    <figcaption><span>A handoff is where a function reads or updates a record that a function in another area last wrote, in the order of the flow.</span></figcaption>
+  </figure>
+
+  <figure id="figi4">
+    <div class="fighead"><span class="eyebrow">Figure I4</span><h2>How far the sector data standard reaches</h2>
+      <p>The HACT UK Housing Data Standard is the sector's shared way of describing these records so systems can exchange them. It's detailed where it exists. This shows where it exists.</p></div>
+    <div class="cstats" id="cstats"></div>
+    <div><h3 style="font-size:15px;margin:4px 0 6px">Records HACT doesn't fully cover yet</h3><ul class="gaps" id="gaps"></ul></div>
+    <p class="note">To see which parts of the operating model have a HACT data exchange, open the atlas with the <a href="index.html?layer=data-standards%3Acoverage">data standards overlay</a>.</p>
+    <p class="note">HACT's UK Housing Data Standards are free to use under the <a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a> licence and built on the OSCRE Industry Data Model. This page names HACT's entities and modules so you can find them in <a href="https://hact.org.uk/tools-and-services/uk-housing-data-standards">HACT's standard</a>; it doesn't reproduce or adapt it. HACT isn't responsible for this mapping.</p>
+    <figcaption><span>Mapped against HACT v<span class="hv"></span> (2022).</span><span><a href="information/entities.csv">Entities (CSV)</a> · <a href="information/matrix.csv">Matrix (CSV)</a> · <a href="information/information-model.json">Everything (JSON)</a></span></figcaption>
+  </figure>
+</main>
+<script>
+const D = __DATA__;
+const I = __INFO__;
+/*__COMMON_JS__*/
+const ENT = Object.fromEntries((I.entities || []).map(e => [e.id, e]));
+const COVN = { detailed: 'HACT describes it in detail', partial: 'HACT covers part of it', gap: 'Not in HACT' };
+const FNAME = c => (I.fn[c] || [c])[0];
+const ANAME = c => I.areas[c.split('.')[0]] || '';
+const flow = (I.flows || [])[0];
+const order = flow ? flow.stages.flatMap(s => s.functions) : [];
+const supp = flow ? (flow.supporting || []) : [];
+const byEnt = {};
+(I.matrix || []).forEach(m => (byEnt[m.entity] = byEnt[m.entity] || []).push(m));
+let sel = null;
+
+const useTag = u => u.includes('C') ? `<span class="u c">${u}</span>` : u.includes('U') ? `<span class="u w">${u}</span>` : `<span class="u r">${u}</span>`;
+const fnLine = m => `<li><span class="code">${m.function}</span>${esc(FNAME(m.function))}${m.note ? ` <small class="hact">· ${esc(m.note)}</small>` : ''}</li>`;
+
+function renderGroups() {
+  $('#hv').textContent = I.hact_version; $$('.hv').forEach(x => x.textContent = I.hact_version);
+  const nf = new Set(I.matrix.map(m => m.function)).size;
+  $('#i1sub').textContent = `${I.entities.length} records in ${I.groups.length} groups. The functions shown are mapped so far for ${flow ? flow.name.toLowerCase() : 'one flow'} (${nf} functions); records with a dashed outline aren't used in it.`;
+  $('#groups').innerHTML = I.groups.map(g => `<section class="grp"><h3>${esc(g.name)}</h3><ul>${I.entities.filter(e => e.group === g.id).map(e => {
+    const n = new Set((byEnt[e.id] || []).map(m => m.function)).size;
+    return `<li><button type="button" class="ent cov-${e.hact.coverage}${n ? '' : ' unused'}" data-id="${e.id}" aria-pressed="${sel === e.id}">${esc(e.name)}<small>${n ? `${n} function${n === 1 ? '' : 's'}` : 'Not in this flow'}</small></button></li>`;
+  }).join('')}</ul></section>`).join('');
+}
+
+function renderSide() {
+  const e = ENT[sel] || ENT.void;
+  const ms = byEnt[e.id] || [];
+  const part = k => ms.filter(m => m.use.includes(k));
+  const list = (t, xs) => xs.length ? `<h4>${t}</h4><ul>${xs.map(fnLine).join('')}</ul>` : '';
+  const h = e.hact || {};
+  $('#side').innerHTML = `<span class="eyebrow">${esc((I.groups.find(g => g.id === e.group) || {}).name)}${sel ? '' : ' · for example'}</span><h3>${esc(e.name)}</h3><p>${esc(e.description)}</p>
+    <span class="covtag cov-${h.coverage}">${COVN[h.coverage]}</span>
+    <p class="hact">${(h.entities || []).length ? `HACT entities: ${h.entities.map(x => `<code>${esc(x)}</code>`).join(' ')}<br>` : ''}${(h.modules || []).length ? `HACT modules: ${esc(h.modules.join(', '))}` : ''}${h.note ? `<br><b>Not covered:</b> ${esc(h.note)}` : ''}</p>
+    ${ms.length ? list('Created by', part('C')) + list('Updated by', part('U')) + list('Read by', part('R').filter(m => !/[CU]/.test(m.use))) : `<p class="hact">Not used in ${flow ? esc(flow.name.toLowerCase()) : 'the mapped flow'}. It'll appear here as more flows are mapped.</p>`}
+    ${sel ? '<button type="button" class="chip" id="clr" aria-pressed="true">Clear selection</button>' : ''}`;
+}
+
+function renderMatrix() {
+  if (!flow) { $('#mx').innerHTML = ''; return; }
+  $('#i2t').textContent = `${flow.name}: who keeps which records`;
+  $('#i2sub').textContent = `${flow.summary} Each column is a function, in the order the work usually happens. Select a row to see the record's detail.`;
+  const cols = [...order, ...supp];
+  const ents = I.entities.filter(e => (byEnt[e.id] || []).some(m => cols.includes(m.function)));
+  const cell = (f, e) => { const m = (byEnt[e] || []).find(x => x.function === f); return m ? `<span data-tip="${esc(`<b>${esc(f + ' ' + FNAME(f))}</b><small>${{ C: 'Creates', R: 'Reads', U: 'Updates' }[m.use[0]]}${m.use.length > 1 ? ' and ' + m.use.slice(1).split('').map(c => ({ C: 'creates', R: 'reads', U: 'updates' })[c]).join(' and ') : ''} ${esc(ENT[e].name.toLowerCase())}${m.note ? '<br>' + esc(m.note) : ''}</small>`)}">${useTag(m.use)}</span>` : ''; };
+  const firsts = new Set(flow.stages.map(s => s.functions[0]).concat(supp.slice(0, 1)));
+  $('#mx').innerHTML = `<table class="cru"><thead><tr class="stg"><th></th>${flow.stages.map(s => `<th colspan="${s.functions.length}">${esc(s.name)}</th>`).join('')}${supp.length ? `<th colspan="${supp.length}">Throughout</th>` : ''}</tr>
+    <tr><th scope="col" style="text-align:left;vertical-align:bottom">Record</th>${cols.map(f => `<th scope="col" class="fn${supp.includes(f) ? ' sup' : ''}" title="${esc(ANAME(f))}">${f} <b>${esc(FNAME(f))}</b></th>`).join('')}</tr></thead>
+    <tbody>${ents.map(e => `<tr data-id="${e.id}" class="${sel === e.id ? 'sel' : ''}"><th scope="row">${esc(e.name)}</th>${cols.map(f => `<td class="${firsts.has(f) ? 's' : ''}">${cell(f, e.id)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('#i2cap').textContent = `${ents.length} records across ${cols.length} functions in ${new Set(cols.map(f => f.split('.')[0])).size} function areas.`;
+}
+
+function renderHandoffs() {
+  if (!flow) return;
+  const hs = flow.handoffs || [];
+  const pairs = {};
+  hs.forEach(h => { const k = h.from.split('.')[0] + '>' + h.to.split('.')[0]; (pairs[k] = pairs[k] || []).push(h); });
+  const areas = new Set(hs.flatMap(h => [h.from.split('.')[0], h.to.split('.')[0]]));
+  $('#i3sub').textContent = `In ${flow.name.toLowerCase()}, records change hands ${hs.length} times between ${areas.size} function areas. Each is a point where a delay, a missing detail or keying the same thing twice can hold up the work.`;
+  $('#hand').innerHTML = Object.entries(pairs).map(([k, xs]) => { const [a, b] = k.split('>'); return `<div class="hcard"><h3>${esc(I.areas[a])} <span>→</span> ${esc(I.areas[b])}</h3><ul>${xs.map(h => `<li><span class="ename">${esc(ENT[h.entity].name)}</span> <small>from ${h.from} ${esc(FNAME(h.from))} to ${h.to} ${esc(FNAME(h.to))}, which ${h.use.includes('U') ? 'updates' : 'reads'} it</small></li>`).join('')}</ul></div>`; }).join('');
+}
+
+function renderCoverage() {
+  const n = k => I.entities.filter(e => e.hact.coverage === k).length;
+  $('#cstats').innerHTML = ['detailed', 'partial', 'gap'].map(k => `<div class="cov-${k}"><span class="num">${n(k)}</span><span>${COVN[k]}</span></div>`).join('');
+  $('#gaps').innerHTML = I.entities.filter(e => e.hact.coverage !== 'detailed').map(e => `<li><b>${esc(e.name)}</b>: ${esc(e.hact.note || 'partly covered')}</li>`).join('');
+}
+
+function pick(id) { sel = sel === id ? null : id; renderGroups(); renderSide(); $$('#mx tbody tr').forEach(r => r.classList.toggle('sel', r.dataset.id === sel)); }
+$('#groups').addEventListener('click', e => { const b = e.target.closest('.ent'); if (b) pick(b.dataset.id); });
+$('#mx').addEventListener('click', e => { const r = e.target.closest('tr[data-id]'); if (r) { pick(r.dataset.id); if (innerWidth <= 980) $('#side').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } });
+$('#side').addEventListener('click', e => { if (e.target.id === 'clr') pick(sel); });
+renderGroups(); renderSide(); renderMatrix(); renderHandoffs(); renderCoverage();
+</script>
+</body>
+</html>

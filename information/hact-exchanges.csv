@@ -1,0 +1,65 @@
+exchange,hact_module,operating_model_functions
+CustomerData,Customer data,01.4;01.1;01.7
+CustomerNeedsAssessment,Customer data,02.3;08.3;08.5
+CustomerRiskAssessment,Customer data,02.3;08.2;06.7
+AffordabilityStatement,Voids and allocations,02.3;07.3;08.1
+Nominations,Voids and allocations,02.1
+PropertyMarketingInformation,Voids and allocations,02.2;02.4
+PropertyTypes,Voids and allocations,13.2
+CreateRentAccount,Voids and allocations,02.5;07.1
+VoidIncomeLossStatement,Voids and allocations,03.6;07.1
+RaiseRepair,Reactive repairs,11.1;11.4;03.2
+ScheduleRepair,Reactive repairs,11.2;11.7
+RequestAvailableAppointments,Reactive repairs,11.2
+AvailableAppointments,Reactive repairs,11.2
+RequestAppointment,Reactive repairs,11.2
+RequestAppointmentResponse,Reactive repairs,11.2
+JobStatusUpdate,Reactive repairs,11.3;11.7
+RequestAdditionalWorkApproval,Reactive repairs,11.3;11.7
+WorkOrderComplete,Reactive repairs,11.3;11.8;18.4
+CareReferral,Care and support,08.3;09.2;09.3
+CareReferralResponse,Care and support,08.3;09.3
+CareReferralOutcomeFeedback,Care and support,08.3;09.3
+CareCaseFile,Care and support,08.3;08.5;09.2
+CareServices,Care and support,09.2;09.3;09.5
+ArrearsReport,Income and service charges,07.3;07.4
+RentStatement,Income and service charges,07.1
+ServiceChargeEstimates,Income and service charges,07.9;10.6
+LeaseOrFreeholdResponsibilities,Income and service charges,10.4;10.6;04.2
+AssetInventory,Planned maintenance,13.2;13.1
+AssetList,Planned maintenance,13.2
+ProgramOfWork,Planned maintenance,13.3;13.4;13.5
+ProgramOfWorkInstruction,Planned maintenance,13.4;13.5;21.3
+PlannedMaintenanceDataMigration,Planned maintenance,13.2;20.5
+ComponentCertificates,Planned maintenance,12.1;12.2;12.10
+ComponentCertification,Planned maintenance,12.1;12.2;12.4;12.10
+UpdateComponentAccounting,Planned maintenance,18.9;13.2
+DevelopmentHandoverFile,Development handover,15.7;13.2;12.7
+DevelopmentHandoverConveyance,Development handover,15.7;22.1
+DevelopmentBenchmarking,Development handover,15.8
+BIM4HAAssetInformationModel,Development handover,13.2;15.7;12.7
+InitialComplaint,Resident feedback and complaints,14.1
+ComplaintAcknowledgement,Resident feedback and complaints,14.1
+ComplaintCaseFile,Resident feedback and complaints,14.1;14.2
+EvidenceRelatingToComplaint,Resident feedback and complaints,14.1;14.2
+ComplaintCompensationAndResolutionOffer,Resident feedback and complaints,14.4
+ComplaintDecisionCommunication,Resident feedback and complaints,14.1;14.2
+OmbudsmanInteractionAndDetermination,Resident feedback and complaints,14.3
+LearningActions,Resident feedback and complaints,14.5
+AggregateCaseMetrics,Resident feedback and complaints,14.5;17.2
+CommissionSurvey,Resident feedback and complaints,14.7;01.8
+SurveySpecification,Resident feedback and complaints,14.7
+SurveyResults,Resident feedback and complaints,14.7;01.8
+SurveyDashboardAndReportingDataset,Resident feedback and complaints,14.7;17.3
+EnvironmentalRiskRegister,Environmental,13.6;16.3
+CollectESGDataFromFunctionalOwners,Environmental,13.6;17.2
+CollectESGDataFromSupplyChain,Environmental,13.6;21.6
+ESGSocialHousingSRS,Environmental,17.6;16.5
+TaskForceOnClimateRelatedFinancialDisclosures,Environmental,18.3;16.3
+RegulatoryReturnSpecification,Regulatory returns,16.2
+DataRequirementsForRegulatoryReturn,Regulatory returns,16.2;20.5
+CollectDataForRegulatoryReturn,Regulatory returns,16.2;17.3
+RegulatoryReturnAuditCheckList,Regulatory returns,16.2;16.4
+UploadRegulatoryReturn,Regulatory returns,16.2
+RegulatoryReturnIssueReport,Regulatory returns,16.2
+RegulatorEnquiries,Regulatory returns,16.2

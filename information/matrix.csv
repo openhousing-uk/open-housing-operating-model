@@ -1,0 +1,83 @@
+function,entity,use,note
+01.4,person,CU,Identity and contact details
+01.4,household,CU,
+01.4,vulnerability,CU,Vulnerabilities and reasonable adjustments
+01.4,contact-preference,CU,
+02.1,application,CU,
+02.1,person,CU,Applicants and their household members
+02.1,household,C,The household to be housed
+02.1,organisation,R,Nominating council
+02.1,vulnerability,C,Needs declared on the application
+02.1,document,C,Proofs and supporting evidence
+02.2,home,R,
+02.2,void,R,When the home will be ready
+02.2,application,RU,Shortlist and priority checks
+02.2,document,C,The advert
+02.3,person,U,Identity and right to rent verified
+02.3,household,R,
+02.3,application,U,Affordability and readiness recorded
+02.3,vulnerability,CU,Support needs
+02.3,document,C,References and checks
+02.4,offer,CU,Offer made and accepted or refused
+02.4,application,U,
+02.4,appointment,C,Accompanied viewing
+02.4,home,R,
+02.5,tenancy,C,
+02.5,offer,U,Accepted
+02.5,rent-account,C,
+02.5,person,U,
+02.5,household,U,Moves into the home
+02.5,contact-preference,C,
+02.5,void,U,Void ends
+02.5,document,C,Tenancy agreement and welcome pack
+02.6,tenancy,R,
+02.6,household,U,
+02.6,vulnerability,U,
+02.6,appointment,C,New tenancy visit
+02.6,case,C,Early tenancy issues
+02.6,survey,C,Six-week satisfaction check
+03.1,tenancy,U,Notice and end date
+03.1,person,R,
+03.1,household,R,
+03.1,home,R,
+03.1,appointment,C,Pre-termination inspection
+03.1,inspection,C,Pre-termination inspection
+03.1,void,C,The void starts when the keys are returned
+03.1,document,C,Notice to end the tenancy
+03.2,void,U,Works specified and costed
+03.2,home,R,
+03.2,component,R,
+03.2,inspection,C,Void inspection
+03.2,document,C,Void works specification
+03.3,work-order,CU,
+03.3,organisation,R,Void works contractor
+03.3,void,U,Works progress
+03.4,certificate,C,Void gas and electrical checks
+03.4,inspection,C,Asbestos survey
+03.4,work-order,C,Securing and clearance
+03.4,component,R,
+03.4,void,U,
+12.8,certificate,C,Smoke and carbon monoxide alarms fitted before letting
+12.8,component,U,
+03.5,inspection,C,Post-works inspection
+03.5,void,U,Ready to let
+03.5,home,U,Property attributes
+03.5,component,U,
+03.5,certificate,RU,Energy performance certificate
+03.6,void,R,
+03.6,work-order,R,
+03.6,transaction,R,Rent lost while empty
+13.2,home,CU,
+13.2,building,CU,
+13.2,site,CU,
+13.2,component,CU,
+07.8,home,R,
+07.8,rent-account,U,Rent and charges set for the new letting
+07.1,rent-account,U,
+07.1,transaction,C,Debits and payments
+07.1,tenancy,R,
+07.2,rent-account,U,Payment method
+07.2,transaction,C,
+07.7,transaction,C,Recharges and former tenant arrears
+07.7,rent-account,U,Former tenant account
+07.7,organisation,R,Debt collection agency

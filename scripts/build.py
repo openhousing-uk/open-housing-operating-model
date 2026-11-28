@@ -497,6 +497,7 @@ PAGES = [  # (output file, template, label, section). Section "tool" pages share
     ("patterns.html", "pages/patterns.html", "Patterns & components", "tool"),
     ("pressure.html", "pages/pressure.html", "Pressure map", "tool"),
     ("assess.html", "pages/assess.html", "Assess", "tool"),
+    ("information.html", "pages/information.html", "Information model", "tool"),
     ("data.html", "pages/data.html", "Data", "data"),
     ("accessibility.html", "pages/accessibility.html", "Accessibility statement", "about"),
 ]
@@ -518,9 +519,10 @@ def nav_html(out, section, repo):
     return links, sub
 
 
-def render_pages(compact):
+def render_pages(compact, info=None):
     """Every page shares base.css, nav.html and the same data, so the site stays consistent and each page works offline."""
     data = json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
+    info_data = json.dumps(info or {}, ensure_ascii=False, separators=(",", ":"))  # only the information page uses it
     base_css = (SITE / "partials" / "base.css").read_text(encoding="utf-8")
     nav_tpl = (SITE / "partials" / "nav.html").read_text(encoding="utf-8")
     common_js = (SITE / "partials" / "common.js").read_text(encoding="utf-8")
@@ -551,13 +553,86 @@ def render_pages(compact):
         raw = raw.replace("</head>", head + "</head>", 1)
         raw = raw.replace("</body>", foot_tpl.replace("__REPO__", repo) + "</body>", 1)  # the same footer on every page
         html = (raw.replace("/*__BASE_CSS__*/", base_css).replace("<!--__NAV__-->", nav)
-                .replace("/*__COMMON_JS__*/", common_js).replace("__DATA__", data))
+                .replace("/*__COMMON_JS__*/", common_js).replace("__INFO__", info_data).replace("__DATA__", data))
         (SITE / out).write_text(html, encoding="utf-8")
 
 
 def replace_block(text, name, body):
     pat = re.compile(rf"(<!-- BEGIN:{name} -->).*?(<!-- END:{name} -->)", re.S)
     return pat.sub(lambda m: m.group(1) + "\n" + body + "\n" + m.group(2), text)
+
+
+INFO = ROOT / "information"
+CRU = {"C": "create", "R": "read", "U": "update"}
+
+
+def load_information(fn_index):
+    """The information model: entities, which functions create, read or update them, and flows of work.
+    Returns None if there's no information/ folder."""
+    if not (INFO / "entities.yaml").exists():
+        return None
+    src = "information/entities.yaml"
+    raw = load(INFO / "entities.yaml") or {}
+    groups = raw.get("groups") or []
+    gids = [g["id"] for g in groups]
+    ents = raw.get("entities") or []
+    eids = [e.get("id") for e in ents]
+    if len(set(eids)) != len(eids):
+        err(src, "entity ids must be unique")
+    for e in ents:
+        if e.get("group") not in gids:
+            err(f"{src} › {e.get('id')}", f"group '{e.get('group')}' is not one of {', '.join(gids)}")
+        cov = (e.get("hact") or {}).get("coverage")
+        if cov not in ("detailed", "partial", "gap"):
+            err(f"{src} › {e.get('id')}", "hact.coverage must be detailed, partial or gap")
+    matrix = []
+    with open(INFO / "matrix.csv", encoding="utf-8") as fh:
+        for i, row in enumerate(csv.DictReader(fh), start=2):
+            where = f"information/matrix.csv line {i}"
+            f, e, use = row["function"].strip(), row["entity"].strip(), row["use"].strip().upper()
+            if f not in fn_index:
+                err(where, f"'{f}' is not a function code")
+            if e not in eids:
+                err(where, f"'{e}' is not an entity in entities.yaml")
+            if not use or set(use) - set(CRU):
+                err(where, "use must be made of C (create), R (read) and U (update)")
+            matrix.append({"function": f, "entity": e, "use": "".join(c for c in "CRU" if c in use), "note": (row.get("note") or "").strip()})
+    flows = (load(INFO / "flows.yaml") or {}).get("flows") or [] if (INFO / "flows.yaml").exists() else []
+    mapped = {m["function"] for m in matrix}
+    for fl in flows:
+        for st in fl.get("stages") or []:
+            for f in st.get("functions") or []:
+                if f not in fn_index:
+                    err(f"information/flows.yaml › {fl.get('id')}", f"'{f}' is not a function code")
+                elif f not in mapped:
+                    warn(f"information/flows.yaml › {fl.get('id')}", f"{f} is in the flow but not in the matrix yet")
+        fl["handoffs"] = flow_handoffs(fl, matrix)
+    return {"version": str(raw.get("version", "")), "hact_version": str(raw.get("hact_version", "")),
+            "groups": groups, "entities": ents, "matrix": matrix, "flows": flows}
+
+
+def flow_handoffs(fl, matrix):
+    """Where a record written by one function area is next used by another, in the order of the flow."""
+    order = [f for st in fl.get("stages") or [] for f in st.get("functions") or []]
+    pos = {f: i for i, f in enumerate(order)}
+    for f in fl.get("supporting") or []:
+        pos.setdefault(f, -1)  # supporting functions keep records the whole flow relies on
+    uses = defaultdict(list)
+    for m in matrix:
+        if m["function"] in pos:
+            uses[m["entity"]].append(m)
+    out = []
+    for e, ms in uses.items():
+        ms.sort(key=lambda m: pos[m["function"]])
+        last = None
+        for m in ms:
+            # A handoff is reading or updating a record another area wrote. Creating a new one (a new tenancy) isn't
+            if (last and set(m["use"]) & {"R", "U"} and pos[m["function"]] > pos[last["function"]]
+                    and m["function"].split(".")[0] != last["function"].split(".")[0]):
+                out.append({"entity": e, "from": last["function"], "to": m["function"], "use": m["use"]})
+            if set(m["use"]) & {"C", "U"}:
+                last = m
+    return sorted(out, key=lambda h: (pos[h["to"]], h["entity"]))
 
 
 def main(check_only):
@@ -593,6 +668,7 @@ def main(check_only):
             check_spec(f"services.yaml › {r['code']}", r)
     comps = load_components(svc)
     layers = load_layers(act_index, fn_index)
+    info = load_information(fn_index)
 
     for m in warnings:
         print("warning:", m)
@@ -622,6 +698,9 @@ def main(check_only):
           f"{n_f} functions, {n_a} activities | {n_used} activities support a service (v{meta.get('version')})")
     for ly in layers:
         print(f"Layer '{ly['id']}' v{ly.get('version')}: values for {len(ly['_values'])} of {n_a} activities")
+    if info:
+        print(f"Information model v{info['version']}: {len(info['entities'])} entities, {len(info['matrix'])} links from "
+              f"{len({m['function'] for m in info['matrix']})} functions, {len(info['flows'])} flow(s)")
     if check_only:
         return
 
@@ -753,7 +832,32 @@ def main(check_only):
         for ext in ("json", "csv"):
             (SITE / "layers" / f"{ly['id']}.{ext}").write_bytes((DIST / "layers" / f"{ly['id']}.{ext}").read_bytes())
 
-    render_pages(compact)
+    # Information model: JSON with everything, CSVs for the entities and the matrix
+    info_compact = {}
+    if info:
+        (DIST / "information").mkdir(exist_ok=True)
+        (SITE / "information").mkdir(exist_ok=True)
+        fname = {f: fn_index[f][1]["name"] for f in fn_index}
+        aname = {a["code"]: a["name"] for a in areas}
+        (DIST / "information" / "information-model.json").write_text(json.dumps(info, indent=1, ensure_ascii=False), encoding="utf-8")
+        with open(DIST / "information" / "entities.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["id", "entity", "group", "description", "hact_coverage", "hact_entities", "hact_modules", "hact_note"])
+            for e in info["entities"]:
+                h = e.get("hact") or {}
+                w.writerow([e["id"], e["name"], e["group"], e.get("description", ""), h.get("coverage", ""),
+                            "; ".join(h.get("entities") or []), "; ".join(h.get("modules") or []), h.get("note", "")])
+        with open(DIST / "information" / "matrix.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["function", "function_name", "function_area", "entity", "create", "read", "update", "note"])
+            for m in info["matrix"]:
+                w.writerow([m["function"], fname[m["function"]], aname[m["function"].split(".")[0]], m["entity"],
+                            *["yes" if c in m["use"] else "" for c in "CRU"], m["note"]])
+        for name in ("information-model.json", "entities.csv", "matrix.csv"):
+            (SITE / "information" / name).write_bytes((DIST / "information" / name).read_bytes())
+        info_compact = {**info, "fn": {f: [fname[f], f.split(".")[0]] for f in {m["function"] for m in info["matrix"]}},
+                        "areas": {a["code"]: a["name"] for a in areas}}
+    render_pages(compact, info_compact)
     for name in (f"{SLUG}.csv", f"{SLUG}.json", "open-housing-services.csv", "open-housing-components.csv"):
         (SITE / name).write_bytes((DIST / name).read_bytes())
 

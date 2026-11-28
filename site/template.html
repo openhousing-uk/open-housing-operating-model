@@ -497,6 +497,8 @@ const LCOL = {
   'results': ['--q0', '--q1', '--q2', '--q3', '--lnone'],
   'role': ['--l0', '--l1', '--t2c', '--lnone'],
   'audience': ['--l0', '--l2', '--l4', '--l3', '--lnone'],
+  'coverage': ['--l0', '--t1c', '--lnone'],
+  'hact_area': ['--l1', '--l0', '--l3', '--l2', '--l4', '--l5', '--lnone'],
 };
 const LENSES = (D.layers || []).flatMap(ly => ly.fields.map((f, fi) => ({ key: `${ly.id}:${f.id}`, ly, f, fi })).filter(x => x.f.vals.length > 2));
 let lens = null;
