@@ -1,0 +1,9 @@
+# Who is asked to review changes. See GOVERNANCE.md.
+# The last matching line wins, so the general rule comes first.
+
+# Every change: the stewards
+*                     @openhousing-uk/stewards
+
+# Stewards can look after particular parts of the project. For example:
+# /layers/tsm/        @openhousing-uk/stewards @a-github-username
+# /layers/regulation/ @openhousing-uk/stewards @another-username

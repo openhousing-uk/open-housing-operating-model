@@ -19,12 +19,12 @@ It gives people across social housing a shared vocabulary for the work: for desi
 
 ## Explore it
 
-- **Interactive atlas:** [richardsage.github.io/open-housing-operating-model](https://richardsage.github.io/open-housing-operating-model/). Browse the services, see what sits behind each one, and explore every activity.
-- **Use the tools:** the [Tools](https://richardsage.github.io/open-housing-operating-model/tools.html) page lists them all, with who each one is for.
-  - [Patterns & components](https://richardsage.github.io/open-housing-operating-model/patterns.html): which shared building blocks would serve the most services, so you build them once.
-  - [Pressure map](https://richardsage.github.io/open-housing-operating-model/pressure.html): where regulatory change and AI opportunity land on the same work.
-  - [Assess](https://richardsage.github.io/open-housing-operating-model/assess.html): rate your organisation's capability, or [map your products' coverage](https://richardsage.github.io/open-housing-operating-model/assess.html?mode=product), against the model. Add several products to see what they cover between them, where they overlap and where the gaps are. Everything stays in your browser, and you can download it as a CSV.
-- **Download the data:** from the [Data](https://richardsage.github.io/open-housing-operating-model/data.html) page. `open-housing-services.csv` (one row per request), `open-housing-operating-model.csv` (one row per activity), `open-housing-components.csv` (which shared components each request uses) and the full `open-housing-operating-model.json` are published alongside the atlas and attached to each [release](../../releases).
+- **Interactive atlas:** [operating-model.openhousing.org.uk](https://operating-model.openhousing.org.uk/). Browse the services, see what sits behind each one, and explore every activity.
+- **Use the tools:** the [Tools](https://operating-model.openhousing.org.uk/tools.html) page lists them all, with who each one is for.
+  - [Patterns & components](https://operating-model.openhousing.org.uk/patterns.html): which shared building blocks would serve the most services, so you build them once.
+  - [Pressure map](https://operating-model.openhousing.org.uk/pressure.html): where regulatory change and AI opportunity land on the same work.
+  - [Assess](https://operating-model.openhousing.org.uk/assess.html): rate your organisation's capability, or [map your products' coverage](https://operating-model.openhousing.org.uk/assess.html?mode=product), against the model. Add several products to see what they cover between them, where they overlap and where the gaps are. Everything stays in your browser, and you can download it as a CSV.
+- **Download the data:** from the [Data](https://operating-model.openhousing.org.uk/data.html) page. `open-housing-services.csv` (one row per request), `open-housing-operating-model.csv` (one row per activity), `open-housing-components.csv` (which shared components each request uses) and the full `open-housing-operating-model.json` are published alongside the atlas and attached to each [release](../../releases).
 - **Read the source:** the service list is in [`model/services.yaml`](model/services.yaml), and there's one file per function area in [`model/function-areas/`](model/function-areas).
 
 ## How the model is structured
@@ -61,7 +61,7 @@ Requests that share an interaction pattern need many of the same building blocks
 
 Not every housing association does everything. Services, requests and functions that only some providers offer are tagged as **specialist**, in four kinds: retirement and extra care, supported housing, shared ownership and sales, and commercial property. Everything else applies to every provider.
 
-In the atlas you can untick any kind your organisation doesn't provide, and it drops out of every figure. Links can open that way too, for example [without retirement and extra care](https://richardsage.github.io/open-housing-operating-model/?without=older-people). The kinds are listed in [`model/specialist.yaml`](model/specialist.yaml).
+In the atlas you can untick any kind your organisation doesn't provide, and it drops out of every figure. Links can open that way too, for example [without retirement and extra care](https://operating-model.openhousing.org.uk/?without=older-people). The kinds are listed in [`model/specialist.yaml`](model/specialist.yaml).
 
 Codes are **permanent identifiers**: once published, a code always means the same thing, even if the item later moves or is retired. That lets other people's spreadsheets, products and analyses link to the model safely.
 
@@ -151,7 +151,7 @@ Layers add a point of view on top of the model without changing it. In the atlas
 
 There are four layers so far:
 - [`regulation`](layers/regulation): a register of the laws, regulatory standards and codes that apply to registered providers in England, linked to the activities they require or shape. It shows the **legal basis** for each activity and **what's changing**, with a "Coming up" timeline of dated changes. A [weekly watcher](layers/regulation/WATCH.md) flags changes to its sources for review. Not legal advice.
-- [`tsm`](layers/tsm): the 22 Tenant Satisfaction Measures every landlord in England reports, linked to the work that **drives** or **influences** each one. It shows which TSM theme each activity serves and whether it's measured by the tenant survey, landlord records or both. Pick a landlord and the atlas shows its published results against other landlords, and colours the model by the measures each activity drives ([try it](https://richardsage.github.io/open-housing-operating-model/?layer=tsm%3Aresults)).
+- [`tsm`](layers/tsm): the 22 Tenant Satisfaction Measures every landlord in England reports, linked to the work that **drives** or **influences** each one. It shows which TSM theme each activity serves and whether it's measured by the tenant survey, landlord records or both. Pick a landlord and the atlas shows its published results against other landlords, and colours the model by the measures each activity drives ([try it](https://operating-model.openhousing.org.uk/?layer=tsm%3Aresults)).
 - [`ai-impact`](layers/ai-impact): where AI could change each activity and how carefully to approach it, drawing on the NHF's AI code of practice and the Regulator's statements. An independent judgement for discussion, not compliance advice.
 - [`communications`](layers/communications): where communications **leads** the work, **shapes** the messages other teams send, or needs to plan how a change is **explained**, and who the audience is. A first draft for review, suggested by a communications manager.
 
@@ -178,6 +178,8 @@ You don't need to know Git or code to help. New to this? Start with the step-by-
 3. **Edit directly:** open `model/services.yaml` or a file in `model/function-areas/`, click the pencil icon, make your change and propose it. An automatic check confirms everything still fits together.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for naming rules and how codes work, and [GOVERNANCE.md](GOVERNANCE.md) for how decisions and versions are handled.
+
+The model is one of the projects of [Open Housing](https://openhousing.org.uk), and is looked after by a group of stewards from across the sector. If you'd like to help steer it, see [Stewards](GOVERNANCE.md#stewards).
 
 ## Ideas for where it could go
 

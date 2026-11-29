@@ -3,5 +3,6 @@ version: "0.3.0"
 released: "2026-11-21"
 licence: CC-BY-4.0
 scope: A generic housing association in England
-# Set this once the repository exists, e.g. https://github.com/your-name/open-housing-operating-model
-repo_url: "https://github.com/RichardSage/open-housing-operating-model"
+# Where the code lives, and where the atlas is published
+repo_url: "https://github.com/openhousing-uk/open-housing-operating-model"
+site_url: "https://operating-model.openhousing.org.uk/"

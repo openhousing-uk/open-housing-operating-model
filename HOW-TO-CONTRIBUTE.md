@@ -4,8 +4,8 @@ A step-by-step guide for first-time contributors. **You don't need to be technic
 
 ## The easy way: suggest a change (about 5 minutes)
 
-1. **Find where your idea fits.** Open the [atlas](https://richardsage.github.io/open-housing-operating-model/) and find the closest service, such as "Repair my home", or the closest function area, such as "Responsive Repairs".
-2. **Click "Suggest a change"** on that service or area. The form opens with that part of the model already filled in. You can also start from the [blank form](https://github.com/RichardSage/open-housing-operating-model/issues/new/choose).
+1. **Find where your idea fits.** Open the [atlas](https://operating-model.openhousing.org.uk/) and find the closest service, such as "Repair my home", or the closest function area, such as "Responsive Repairs".
+2. **Click "Suggest a change"** on that service or area. The form opens with that part of the model already filled in. You can also start from the [blank form](https://github.com/openhousing-uk/open-housing-operating-model/issues/new/choose).
 3. **Sign in to GitHub.** If you don't have an account, creating one is free and takes a couple of minutes at [github.com](https://github.com/signup). You only need an email address.
 4. **Fill in the form:**
    - **What kind of change?** For example, adding something, renaming something or moving something.
@@ -27,7 +27,7 @@ A step-by-step guide for first-time contributors. **You don't need to be technic
 
 Once you're comfortable, you can make a change directly:
 
-1. On the [repository](https://github.com/RichardSage/open-housing-operating-model), open the `model` folder.
+1. On the [repository](https://github.com/openhousing-uk/open-housing-operating-model), open the `model` folder.
    - Services are in `services.yaml`.
    - The operating model has one file per area in `function-areas`.
 2. Click the **pencil icon** to edit.
@@ -42,4 +42,4 @@ For naming rules, how codes work and the full file format, see [CONTRIBUTING.md]
 
 ## Bigger ideas
 
-For larger ideas, such as a version for Scotland or Wales, services for councils and contractors, or a new layer on top of the model, start a conversation in [Discussions](https://github.com/RichardSage/open-housing-operating-model/discussions).
+For larger ideas, such as a version for Scotland or Wales, services for councils and contractors, or a new layer on top of the model, start a conversation in [Discussions](https://github.com/openhousing-uk/open-housing-operating-model/discussions).
