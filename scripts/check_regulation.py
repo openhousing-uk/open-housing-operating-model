@@ -42,7 +42,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 REG_DIR = ROOT / "layers" / "regulation"
 LABEL = "regulation-watch"
-UA = "open-housing-operating-model regulation-watch (+https://github.com/RichardSage/open-housing-operating-model)"
+UA = "open-housing-operating-model regulation-watch (+https://github.com/openhousing-uk/open-housing-operating-model)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 UKM = "{http://www.legislation.gov.uk/namespaces/metadata}"
 LEG_TYPES = {"ukpga", "uksi", "asp", "anaw", "asc", "wsi", "nisr", "nia", "ukla"}

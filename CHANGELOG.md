@@ -4,6 +4,10 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**A new home**
+- The project has moved to the [Open Housing](https://github.com/openhousing-uk) organisation on GitHub, so it can be looked after by stewards from across the sector rather than one person. The atlas is now at [operating-model.openhousing.org.uk](https://operating-model.openhousing.org.uk/). Old links to the repository and the atlas redirect to the new addresses.
+- [GOVERNANCE.md](GOVERNANCE.md) now explains the stewards, how to become one, who owns what, and the rules that protect the main branch. A `CODEOWNERS` file asks the stewards to review every change.
+
 **Accessibility**
 - **Accessibility statement:** a new page saying how accessible the site is, what doesn't work well yet, how it was tested, and how to report a problem. Linked from a new footer on every page.
 - **Tooltips work without a mouse.** Tap something on a touchscreen, or move to it with the keyboard, to see its tooltip; Escape or tapping elsewhere closes it. Screen readers hear the same text in place.
@@ -26,7 +30,7 @@ All notable changes to the model are recorded here. Versions follow the rules in
 **Layers**
 - New layer `tsm` v2026.11: the 22 Tenant Satisfaction Measures, linked to the work that drives or influences each one. Three lenses (TSM theme, link strength and how it's measured), and a list of the measures in the atlas's layer panel. Adds a third layer kind, `measures`.
 - **Landlord results in the atlas:** with the TSM layer on, pick any landlord to see its published results for each measure, the middle result of the landlords it's compared with, its quartile and the change on last year. Compare with all landlords, the same size band or the same type of landlord, for tenants or shared owners, in any published year. A fourth lens, **Landlord results**, colours each activity by the weakest result among the measures it drives. Links can name a landlord (`?layer=tsm:results&landlord=L4240`). The build writes the results to `layers/tsm-results.json`, which the atlas loads only when needed.
-- New layer `communications` v2026.11: where communications leads the work, shapes the messages other teams send, or needs to plan how a change is explained, and who the audience is. Two lenses: role of communications and audience. A first draft, suggested in [issue #2](https://github.com/RichardSage/open-housing-operating-model/issues/2).
+- New layer `communications` v2026.11: where communications leads the work, shapes the messages other teams send, or needs to plan how a change is explained, and who the audience is. Two lenses: role of communications and audience. A first draft, suggested in [issue #2](https://github.com/openhousing-uk/open-housing-operating-model/issues/2).
 - `regulation`: Awaab's Law phase 2 and the electrical safety amendments are now made and come into force on 30 November 2026. The Leasehold and Freehold Reform Act's service charge dates are confirmed (1 April 2027, 1 November 2027, and 1 November 2028 for social landlords). New entry for the Commonhold and Leasehold Reform Bill, linked to leasehold, sales and development. The watcher now leaves out the Regulator's judgements about individual landlords, and local orders that only apply the Planning Act to a single scheme.
 
 **TSM data**

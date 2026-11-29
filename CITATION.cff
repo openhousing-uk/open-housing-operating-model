@@ -5,6 +5,8 @@ type: dataset
 version: "0.3.0"
 date-released: "2026-11-21"
 license: CC-BY-4.0
+url: "https://operating-model.openhousing.org.uk/"
+repository-code: "https://github.com/openhousing-uk/open-housing-operating-model"
 authors:
   - name: "Open Housing Operating Model contributors"
 abstract: "An open map of a housing association in England: the services residents and colleagues use, and the function areas, functions and activities behind them."

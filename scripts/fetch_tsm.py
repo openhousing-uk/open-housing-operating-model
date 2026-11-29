@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "tsm"
 COLLECTION = "/government/collections/transparency-influence-and-accountability-including-tenant-satisfaction-measures"
 STATS_PAGE = "/government/statistics/tenant-satisfaction-measures-"
-UA = "open-housing-operating-model tsm-fetch (+https://github.com/RichardSage/open-housing-operating-model)"
+UA = "open-housing-operating-model tsm-fetch (+https://github.com/openhousing-uk/open-housing-operating-model)"
 CODE_RE = re.compile(r"\b(TP(?:0[1-9]|1[0-2])|CH0[12]|NM01|RP0[12]|BS0[1-5])\b", re.I)
 ID_HINTS = [("provider_code", re.compile(r"(registration|provider code|rp code|org(anisation)? code|landlord code|\bcode\b|\bid\b|lad|ons)", re.I)),
             ("provider_name", re.compile(r"(provider|landlord|organisation|organization|name)", re.I))]
