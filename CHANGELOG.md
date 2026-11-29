@@ -4,6 +4,13 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Accessibility**
+- **Tooltips work without a mouse.** Tap something on a touchscreen, or move to it with the keyboard, to see its tooltip; Escape or tapping elsewhere closes it. Screen readers hear the same text in place.
+- **The whole-model view works with a keyboard:** it's one tab stop, then the arrow keys, Home and End move between the 673 squares. Each square is named for screen readers, including its value in the layer that's on.
+- **Changes are announced:** switching a layer or choosing a service tells screen reader users what changed, and choosing a service moves focus to its detail.
+- **Colours that work with colour-blindness:** new colours for the six-colour layers and the governance tiers, and an orange-to-blue scale for TSM quartiles, tested for deuteranopia, protanopia and tritanopia in light and dark mode. Squares have a faint edge so light colours stand out.
+- Fixes from an automated WCAG 2.2 AA check, which now passes on every page in light and dark mode: page header and main landmarks, valid states on the layer buttons, a unique name for every "See what's behind it" button, contrast on the "Pay" labels and high-pressure tags, the pressure map's chart and table semantics, and a labelled table header on the patterns page. Function area headings read "01 Customer Contact & Access" rather than "01Customer".
+
 **Faster pages**
 - **Fonts are hosted with the site** instead of loaded from Google Fonts. Pages no longer wait on two other servers before showing anything, visitors' details aren't sent to Google, and the font download is about 70 KB smaller: Latin characters only, and Literata without its optical-size axis. See `site/fonts/README.md`.
 - **The TSM results load only when the TSM view is on.** Before, anyone who had picked a landlord downloaded the 200 KB results file on every visit to the atlas.

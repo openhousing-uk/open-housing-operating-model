@@ -141,7 +141,7 @@ function renderBars() {
 function renderGrid() {
   const ss = D.services.filter(s => audOk(s, aud));
   const cs = C.filter(c => ss.some(s => s.r.some(r => c.r.includes(r.c))));
-  const head = `<thead><tr><th></th>${cs.map(c => `<th class="${c.id === selComp ? 'sel' : ''}" scope="col" data-tip="${esc(`<b>${esc(c.n)}</b><small>${esc(c.desc)}</small>`)}"><span>${esc(c.n)}</span></th>`).join('')}</tr></thead>`;
+  const head = `<thead><tr><th><span class="vh">Request</span></th>${cs.map(c => `<th class="${c.id === selComp ? 'sel' : ''}" scope="col" data-tip="${esc(`<b>${esc(c.n)}</b><small>${esc(c.desc)}</small>`)}"><span>${esc(c.n)}</span></th>`).join('')}</tr></thead>`;
   const body = D.groups.map(g => { const gs = ss.filter(s => s.g === g.id); if (!gs.length) return ''; return `<tr class="gh"><th colspan="${cs.length + 1}">${esc(g.n)}</th></tr>` + gs.map(s => { const uses = selComp && !s.r.some(r => C.find(c => c.id === selComp).r.includes(r.c)); return `<tr class="${uses ? 'dim' : ''}"><th scope="row"><span class="num">${s.c}</span>${esc(s.n)}</th>${cs.map(c => { const n = s.r.filter(r => c.r.includes(r.c)).length; const share = n / s.r.length; const cls = (n ? 'v' : '') + (n && share < .45 ? ' lo' : '') + (c.id === selComp ? ' selc' : ''); return `<td class="${cls}"${n ? ` style="--pc2:${Math.round(25 + 75 * share)}%"` : ''} data-tip="${esc(`<b>${esc(s.c + ' ' + s.n)}</b><small>${esc(c.n)}: ${n} of ${s.r.length} request${s.r.length === 1 ? '' : 's'}</small>`)}">${n || ''}</td>`; }).join('')}</tr>`; }).join(''); }).join('');
   $('#grid').innerHTML = `<table class="gx">${head}<tbody>${body}</tbody></table>`;
   $('#capP3').textContent = `${ss.length} services · ${cs.length} components · darker means more of the service's requests`;

@@ -52,7 +52,7 @@ table.data tbody tr{cursor:pointer}
 table.data tbody tr:hover{background:var(--faint)}
 table.data tbody tr.sel{background:var(--homes-soft)}
 table.data th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;font-weight:600}
-table.data th button[aria-sort]::after{content:" ↓"}
+table.data th[aria-sort] button::after{content:" ↓"}
 .tblwrap{overflow-x:auto}
 .qtag{font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .qtag.hot{border-color:var(--l5);color:var(--l5);font-weight:600}
@@ -138,7 +138,7 @@ function render() {
   const rr = n => rMin + (rMax - rMin) * Math.sqrt(n / maxN);
   const step = (hi, lo) => (hi - lo) > .6 ? .2 : .1;
   const tk = (lo, hi) => { const st = step(hi, lo), out = []; for (let t = Math.max(0, Math.ceil(lo / st - 1e-9) * st); t <= Math.min(1, hi) + 1e-9; t += st) out.push(+t.toFixed(2)); return out; };
-  let s = `<svg class="pm" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`Bubble chart: ${yLab()} against ${xLab()}`)}">`;
+  let s = `<svg class="pm" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(`Bubble chart: ${yLab()} against ${xLab()}. Each bubble can be selected; the table below has the same figures`)}">`;
   s += `<rect class="qbg" x="${sx(a.x)}" y="${T}" width="${L + w - sx(a.x)}" height="${sy(a.y) - T}"/>`;
   s += tk(x0, x1).map(t => `<line class="grid" x1="${sx(t)}" x2="${sx(t)}" y1="${T}" y2="${T + h}"/><text class="tick" x="${sx(t)}" y="${T + h + 18}" text-anchor="middle">${Math.round(t * 100)}%</text>`).join('');
   s += tk(y0, y1).map(t => `<line class="grid" x1="${L}" x2="${L + w}" y1="${sy(t)}" y2="${sy(t)}"/><text class="tick" x="${L - 8}" y="${sy(t) + 4}" text-anchor="end">${Math.round(t * 100)}%</text>`).join('');
@@ -192,7 +192,7 @@ function renderSide(its, a, areas) {
 function renderTable(its, a) {
   const keys = { name: x => x.id, n: x => -x.n, y: x => -x.y, x: x => -x.x, t3: x => -x.t3, both: x => -(x.x + x.y) };
   const rows = [...its].sort((p, q) => { const f = keys[sortKey]; const u = f(p), v = f(q); return u < v ? -1 : u > v ? 1 : 0; });
-  const th = (k, t, n) => `<th class="${n ? 'n' : ''}" scope="col"><button type="button" data-sort="${k}"${sortKey === k ? ' aria-sort="descending"' : ''}>${t}</button></th>`;
+  const th = (k, t, n) => `<th class="${n ? 'n' : ''}" scope="col"${sortKey === k ? ' aria-sort="descending"' : ''}><button type="button" data-sort="${k}">${t}</button></th>`;
   $('#lvlname').textContent = lvl === 'area' ? 'function area' : 'function';
   $('#tbl').innerHTML = `<table class="data"><thead><tr>${th('name', lvl === 'area' ? 'Function area' : 'Function')}${lvl === 'fn' ? '<th scope="col">Area</th>' : ''}${th('n', 'Activities', 1)}${th('y', 'Facing change', 1)}${th('x', 'AI', 1)}${th('t3', 'Tier 3', 1)}${th('both', 'Where it sits')}</tr></thead><tbody>${rows.map(i => { const [qn, hot] = quad(i, a); return `<tr data-id="${i.id}" class="${i.id === sel ? 'sel' : ''}"><td><span class="num" style="color:var(--muted)">${i.id}</span> ${esc(i.name)}</td>${lvl === 'fn' ? `<td class="note">${esc(i.sub)}</td>` : ''}<td class="n">${i.n}</td><td class="n">${pct(i.ny, i.n)}%</td><td class="n">${pct(i.nx, i.n)}%</td><td class="n">${pct(i.t3 * 100, 100)}%</td><td><span class="qtag${hot ? ' hot' : ''}">${qn}</span></td></tr>`; }).join('')}</tbody></table>`;
 }
