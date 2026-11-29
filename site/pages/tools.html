@@ -10,7 +10,7 @@
 .wrap{max-width:1280px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
 .sec{display:grid;gap:14px}
 .sec>p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
 .tcard{display:grid;gap:10px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:var(--ink)}
 a.tcard:hover{border-color:var(--ink)}
 .tcard:focus-visible{outline:2px solid var(--homes);outline-offset:2px}

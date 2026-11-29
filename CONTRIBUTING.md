@@ -136,6 +136,8 @@ Layers such as `layers/ai-impact/` add a point of view about the activities with
 
 **Locally:** `pip install pyyaml`, then `python scripts/build.py --check`. Running `python scripts/build.py` without `--check` also builds the CSVs, JSON and atlas page (open `site/index.html`) and refreshes the tables in the README.
 
+**Site checks:** the validate workflow also opens every page in a browser and fails if an automated WCAG 2.2 AA check finds a serious problem, in light or dark mode, or if a page is wider than a 320px or 390px phone screen. To run it yourself after building: `pip install playwright`, `python -m playwright install chromium`, `npm install --no-save axe-core@4`, then `python scripts/check_site.py`. Automated checks catch some problems, not all: if you change how something works, try it with a keyboard and on a phone too.
+
 Only edit files in `model/`. Everything in `dist/` and `site/index.html` is generated.
 
 ## How codes work

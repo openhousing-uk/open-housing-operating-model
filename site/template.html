@@ -11,7 +11,7 @@
 /*__BASE_CSS__*/
 .usemodel{display:grid;gap:12px}
 .ushead{display:grid;gap:4px}
-.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.ucards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
 .ucard{display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .ucard:hover{border-color:var(--ink)}
 .ucard:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
@@ -26,12 +26,12 @@
 .sgroup>h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:4px}
 .svc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:6px;background:var(--surface)}
 .svc .top{display:flex;gap:8px;align-items:baseline}
-.svc .top .num{font-size:11px;color:var(--muted)}
+.svc .top .num{font-size:12px;color:var(--muted)}
 .svc .top b{font-size:15px;font-weight:600;line-height:1.3}
 .svc .goal{font-size:12.5px;color:var(--muted);line-height:1.4}
 .svc ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;font-size:13px;line-height:1.35}
-.svc .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--faint);padding-top:6px}
+.svc .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--faint);padding-top:6px}
 .svc .meta a{color:var(--muted)}
 
 /* Fig 2 matrix */
@@ -39,12 +39,12 @@
 table.mx{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:980px}
 .mx thead th{font-weight:500;color:var(--muted);vertical-align:bottom}
 .mx thead th.ar{padding:4px 0;text-align:center;width:40px;min-width:40px;max-width:40px}
-.mx thead th.ar span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);max-height:170px;white-space:normal;text-align:left;font-size:11px;line-height:1.15}
-.mx thead th.ar span.num{color:var(--dc);font-size:10.5px;margin-top:4px}
+.mx thead th.ar span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);max-height:170px;white-space:normal;text-align:left;font-size:12px;line-height:1.15}
+.mx thead th.ar span.num{color:var(--dc);font-size:12px;margin-top:4px}
 .mx tbody th{text-align:left;white-space:nowrap;padding-right:10px;font-weight:500;color:var(--ink);font-size:12.5px}
 .mx tbody th .num{color:var(--muted);margin-right:6px;font-weight:500}
-.mx tbody tr.gh th{padding-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.mx td{width:40px;height:24px;text-align:center;border-radius:3px;font-family:var(--mono);font-size:10.5px;background:var(--faint);color:var(--ink)}
+.mx tbody tr.gh th{padding-top:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mx td{width:40px;height:24px;text-align:center;border-radius:3px;font-family:var(--mono);font-size:12px;background:var(--faint);color:var(--ink)}
 .mx td.v{color:var(--on-heat)}
 .mx td.tot{background:none;color:var(--muted);width:44px}
 .mx tfoot td{background:none;color:var(--muted);height:auto;padding-top:6px}
@@ -60,38 +60,38 @@ table.mx{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:98
 .tleft{display:grid;gap:14px;position:sticky;top:12px}
 @media (max-width:820px){.tleft{position:static}}
 .tcard{border:2px solid var(--ink);border-radius:10px;padding:14px;display:grid;gap:6px}
-.tcard .lvl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tcard .lvl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .tcard b{font-family:var(--display);font-size:22px;line-height:1.2}
 .tcard .goal{font-size:13.5px;color:var(--muted)}
 .tcard .who{font-size:12px;color:var(--muted)}
 .tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-top:1px solid var(--faint);padding-top:8px;margin-top:2px}
 .tstats div{display:grid}
 .tstats .num{font-size:20px;line-height:1.1}
-.tstats span:last-child{font-size:11px;color:var(--muted);line-height:1.2}
+.tstats span:last-child{font-size:12px;color:var(--muted);line-height:1.2}
 .treqs{display:grid;gap:6px}
-.treqs .lvl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.treqs .lvl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
 .treqs .lvl button{all:unset;cursor:pointer;font-size:12px;letter-spacing:0;text-transform:none;text-decoration:underline;color:var(--ink);font-weight:500}
 .rq{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:start;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:6px;padding:8px 10px;background:var(--surface);font-size:13.5px;line-height:1.3}
 .rq:hover{border-color:var(--ink);border-left-color:var(--pc)}
 .rq:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
 .rq[aria-pressed="true"]{background:var(--faint);border-color:var(--ink);border-left-color:var(--pc)}
-.rq .num{font-size:10.5px;color:var(--muted);grid-column:1/-1}
+.rq .num{font-size:12px;color:var(--muted);grid-column:1/-1}
 .tright{display:grid;gap:12px;min-width:0}
-.tright>.lvl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tright>.lvl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .tarea{border:1px solid var(--line);border-top:4px solid var(--dc);border-radius:8px;padding:10px 14px 12px;display:grid;gap:10px;transition:opacity .15s}
 .tarea h3{font-size:14.5px;font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.tarea h3 .num{font-size:11px;color:var(--dc)}
-.tarea h3 .dom{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto}
+.tarea h3 .num{font-size:12px;color:var(--dc)}
+.tarea h3 .dom{font-size:12px;color:var(--muted);font-weight:500;margin-left:auto}
 .tfn{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:6px 16px;align-items:start;transition:opacity .15s}
 @media (max-width:620px){.tfn{grid-template-columns:1fr}}
 .tfn .fname{display:grid;gap:3px;font-size:13.5px;font-weight:600;line-height:1.3}
-.tfn .fname .num{font-size:10.5px;color:var(--muted);font-weight:500}
+.tfn .fname .num{font-size:12px;color:var(--muted);font-weight:500}
 .tfn .tags{display:flex;flex-wrap:wrap;gap:3px}
-.tag{font-family:var(--mono);font-size:10px;padding:0 5px;border-radius:3px;border:1px solid var(--pc);color:var(--pc);line-height:1.6}
+.tag{font-family:var(--mono);font-size:11.5px;padding:0 5px;border-radius:3px;border:1px solid var(--pc);color:var(--pc);line-height:1.6}
 .tacts{display:flex;flex-wrap:wrap;gap:5px;align-content:start}
 .tact{font-size:12.5px;border:1px solid var(--line);border-left:3px solid var(--dc);border-radius:4px;padding:3px 8px;background:var(--surface);display:inline-flex;gap:6px;align-items:baseline;transition:opacity .15s}
-.tact .num{font-size:10.5px;color:var(--muted)}
-.tmore{font-size:11.5px;color:var(--muted);align-self:center}
+.tact .num{font-size:12px;color:var(--muted)}
+.tmore{font-size:12px;color:var(--muted);align-self:center}
 .dim{opacity:.3}
 .svc .trace-btn{all:unset;cursor:pointer;text-decoration:underline;color:var(--muted)}
 .svc .trace-btn:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
@@ -106,10 +106,26 @@ table.mx{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:98
 .cards{columns:4 250px;column-gap:12px}
 .card{break-inside:avoid;margin:0 0 12px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:6px;background:var(--surface)}
 .card h3{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:baseline;line-height:1.3}
-.card h3 .num{font-size:11px;color:var(--dc);font-weight:500}
-.card .meta{font-size:11px;color:var(--muted);font-family:var(--mono)}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11.5px;line-height:1.25;color:var(--muted)}
+.card h3 .num{font-size:12px;color:var(--dc);font-weight:500}
+.card .meta{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;line-height:1.25;color:var(--muted)}
 .dots{display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end;max-width:96px}
+.howread{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;max-width:80ch}
+.howread summary{cursor:pointer;font-weight:600;font-size:15px}
+.howread dl{display:grid;gap:8px;margin:12px 0 6px}
+.howread dl div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+@media (max-width:560px){.howread dl div{grid-template-columns:1fr;gap:0}}
+.howread dt{font-weight:600}
+.howread dd{margin:0;color:var(--muted)}
+.howread p{font-size:14px;color:var(--muted);margin:6px 0 2px}
+.ixwrap>summary{cursor:pointer;font-weight:600;font-size:15px;padding:8px 0;min-height:24px}
+.ixwrap[open]>summary{margin-bottom:10px}
+.tosec{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:15;background:var(--ink);color:var(--surface);text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tosec:focus-visible{outline:2px solid var(--homes);outline-offset:3px}
+@media print{.tosec{display:none}}
+.svc .trace-btn{display:inline-block;padding:4px 0;min-height:24px;line-height:16px}
+.svc .meta a{display:inline-block;padding:4px 0;min-height:24px}
+.ushead>a{display:inline-block;padding:4px 0}
 .dot{width:10px;height:10px;border-radius:2px;background:var(--dc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
 .dot.off{background:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
 .dot:hover,.dot:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
@@ -121,7 +137,7 @@ select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line)
 .branch{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:0 28px;align-items:start}
 @media (max-width:700px){.branch{grid-template-columns:1fr;gap:14px}}
 .root{border:2px solid var(--dc);border-radius:8px;padding:14px;display:grid;gap:6px}
-.lvl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lvl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .root b{font-family:var(--display);font-size:20px;line-height:1.2}
 .root a{font-size:13px}
 .svclist{display:grid;gap:10px;border-left:2px solid var(--dc);padding-left:22px}
@@ -132,22 +148,22 @@ select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line)
 .svcbox span:last-child{font-weight:600;font-size:14px}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
 .act{font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:var(--surface);display:inline-flex;gap:6px;align-items:baseline}
-.act .num{font-size:10.5px;color:var(--muted)}
+.act .num{font-size:12px;color:var(--muted)}
 .act.sv{border-color:var(--dc)}
 
 /* Fig 5 index */
 .index{columns:4 240px;column-gap:24px}
 .ix{break-inside:avoid;margin:0 0 18px;display:grid;gap:4px}
 .ix h3{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:baseline;border-bottom:2px solid var(--dc);padding-bottom:3px}
-.ix h3 .num{font-size:11px;color:var(--dc);font-weight:500}
+.ix h3 .num{font-size:12px;color:var(--dc);font-weight:500}
 .ix ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 .ix li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:12.5px;line-height:1.35}
-.ix li .num{font-size:11px;color:var(--muted)}
+.ix li .num{font-size:12px;color:var(--muted)}
 .ixdom{column-span:all;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dc);margin:4px 0 12px}
 
 /* Contribute */
 .contribute{display:grid;gap:16px}
-.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .route{display:grid;gap:6px;align-content:start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 a.route:hover{border-color:var(--ink)}
 .route b{font-size:16px}
@@ -170,7 +186,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .spoff{opacity:.28}
 .dot.spoff{opacity:.18}
 .coming{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px 24px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px 24px}
 .mlist b{font-size:13px;display:block;margin-bottom:4px}
 .mlist ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .mlist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;font-size:13px;line-height:1.35}
@@ -179,11 +195,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
    Only the height is estimated: an estimated width would push the page wider than a phone screen */
 #fig2,#fig3,#fig4,#fig5,#contribute{content-visibility:auto;contain-intrinsic-block-size:auto 1200px}
 #fig4,#contribute{contain-intrinsic-block-size:auto 700px}
-.mlist small{display:block;color:var(--muted);font-size:11.5px}
+.mlist small{display:block;color:var(--muted);font-size:12px}
 .lpick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:6px 0 4px;font-size:13px}
 .lpick label{display:grid;gap:3px;color:var(--muted)}
 .lpick input,.lpick select{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.lpick .lwho{flex:1 1 280px}
+.lpick .lwho{flex:1 1 220px;min-width:0}
 .lpick .lwho input{width:100%}
 .lclear{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
 .lwhohead{margin:6px 0 2px}
@@ -192,7 +208,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mres{display:grid;gap:2px;margin-top:3px}
 .mres>span{font-size:12.5px}
 .mres.none{color:var(--muted);font-size:12px}
-.qchip{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:0 6px;border:1.5px solid var(--lc);border-radius:9px;font-size:11px;line-height:16px;color:var(--ink)}
+.qchip{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:0 6px;border:1.5px solid var(--lc);border-radius:9px;font-size:12px;line-height:16px;color:var(--ink)}
 .qchip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lc)}
 .coming li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:6px;padding:7px 10px;font-size:13px}
 .coming li .num{font-size:12px}
@@ -202,10 +218,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lensbar .key{flex-basis:100%}
 .lensbar .key:empty{display:none}
 .lsw{width:11px;height:11px;border-radius:2px;flex:none;background:var(--lc)}
-.lenspanel{background:var(--lens-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.lenspanel{background:var(--lens-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .lenspanel h2{font-size:20px}
 .lenspanel p{font-size:14px}
-.lenspanel .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.lenspanel .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px}
 .lenspanel .val{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 8px;align-items:start;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 .lenspanel .val .lsw{margin-top:4px}
 .lenspanel .val small{grid-column:2/-1;color:var(--muted);font-size:12px;line-height:1.35}
@@ -228,7 +244,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="stats" id="stats"></div>
     <div class="licence"><b>CC BY 4.0</b><span>Free to reuse, adapt and build on, including commercially, with credit. It's a starting point built on judgement, and it's meant to be improved.</span></div>
     <div class="links" id="links"><a href="open-housing-services.csv" download>Services CSV</a><a class="alt" href="open-housing-operating-model.csv" download>Activities CSV</a><a class="alt" href="open-housing-operating-model.json" download>Full model (JSON)</a></div>
-    <nav class="toc" aria-label="Figures">
+    <nav class="toc" id="toc" aria-label="Figures">
       <a href="#fig1">1 · The services people use</a>
       <a href="#fig2">2 · What sits behind each service</a>
       <a href="#fig3">3 · The whole operating model</a>
@@ -236,6 +252,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#fig5">5 · Every function, indexed</a>
       <a href="#contribute">Help improve it</a>
     </nav>
+    <details class="howread">
+      <summary>New here? How to read the atlas</summary>
+      <dl>
+        <div><dt>Service</dt><dd>Something residents, communities or colleagues want to get done, such as "Rent a home" or "Get a repair done".</dd></div>
+        <div><dt>Request</dt><dd>One specific thing someone asks for within a service, such as "Report a repair". Each has a <b>pattern</b>: apply, book, pay, request, tell or check.</dd></div>
+        <div><dt>Function area</dt><dd>A broad area of work in the organisation, such as Responsive Repairs. There are 22.</dd></div>
+        <div><dt>Function</dt><dd>A part of a function area, such as Repairs reporting and diagnosis.</dd></div>
+        <div><dt>Activity</dt><dd>One piece of work within a function, such as "Triage and prioritise repair reports". Figure 3 shows every one as a small square.</dd></div>
+        <div><dt>Layer</dt><dd>An optional way to colour the model, such as where AI could help or where the law is changing. Choose one under "Colour the model by". The key shows what each colour means.</dd></div>
+        <div><dt>Specialist provision</dt><dd>Work only some providers do, such as extra care. Untick what your organisation doesn't do and it drops out of the figures.</dd></div>
+      </dl>
+      <p>Hover over, tap, or move with the keyboard to a label, a key or a coloured square to see more about it. In figure 3, the arrow keys move between the squares.</p>
+    </details>
   </header>
 
   <section class="usemodel" aria-labelledby="hu">
@@ -249,7 +278,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </section>
 
   <div class="lensbar" id="lensbar" role="region" aria-label="Optional layers">
-    <span class="lbl">Layer</span>
+    <span class="lbl">Colour the model by</span>
     <div class="lseg" role="group" aria-label="Apply an optional layer" id="lensSeg"></div>
     <span class="opt">Optional layers add a point of view on top of the model. They're not part of it.</span>
     <div class="key" id="lensKey"></div>
@@ -349,7 +378,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <h2>Every function, indexed</h2>
       <p id="p5"></p>
     </div>
+    <details class="ixwrap" id="ixwrap"><summary>Show every function and its activities</summary>
     <div class="index" id="index"></div>
+    </details>
     <figcaption><span>Open Housing Operating Model (CC BY 4.0).</span><span>Number = activities in the function</span></figcaption>
   </figure>
 
@@ -366,6 +397,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p>I was originally inspired to create this after reading Rannoch Associates' paper "The impact of AI on Housing Associations" (October 2026). That model wasn't published, but it did make me think that a common and open model for services could be useful for others in the sector, so this is an independent attempt, not their work. I was also inspired by Dave Skinner's work around Housing Service Patterns: the service names and interaction patterns are adapted from the <a href="https://www.designpatternsforsocialhousing.co.uk/Social-housing-service-list-89c36fb8921944f79088b03c830c8584">social housing service list</a> by Design Patterns for Social Housing, whose pattern groups were mapped from TPXImpact's work on local government services. Several requests were added after a review of Anchor Housing's customer journey catalogue, with thanks. Every name and grouping is a judgement about a generic association. Real organisations differ, and that's what makes it worth improving together.</p>
   </footer>
 </main>
+<a class="tosec" id="tosec" href="#toc" hidden>↑ Sections</a>
 <div class="tip" id="tip" hidden></div>
 
 <script>
@@ -550,18 +582,18 @@ function comingUp(ly) {
 function renderLensUI() {
   $('#lensbar').hidden = !LENSES.length;
   $('#lensbar').classList.toggle('active', !!lens);
-  $('#lensSeg').innerHTML = `<div class="seg"><button type="button" data-lens="" aria-pressed="${!lens}">Model only</button></div>` + (D.layers || []).map(ly => { const ls = LENSES.filter(L => L.ly === ly); return ls.length ? `<span class="lgrp">${esc(ly.n)}</span><div class="seg">${ls.map(L => `<button type="button" class="on" data-lens="${L.key}" aria-pressed="${!!(lens && lens.key === L.key)}">${esc(L.f.n)}</button>`).join('')}</div>` : ''; }).join('');
+  $('#lensSeg').innerHTML = `<div class="seg"><button type="button" data-lens="" aria-pressed="${!lens}">No layer</button></div>` + (D.layers || []).map(ly => { const ls = LENSES.filter(L => L.ly === ly); return ls.length ? `<span class="lgrp">${esc(ly.n)}</span><div class="seg">${ls.map(L => `<button type="button" class="on" data-lens="${L.key}" aria-pressed="${!!(lens && lens.key === L.key)}">${esc(L.f.n)}</button>`).join('')}</div>` : ''; }).join('');
   if (!lens) { $('#lensKey').innerHTML = ''; $('#lensPanel').hidden = true; return; }
   const all = Object.keys(lens.ly.data); const counts = lens.f.vals.map((_, i) => all.filter(c => lensIdx(c) === i).length);
   $('#lensKey').innerHTML = `<div class="key">${lens.f.vals.map((v, i) => `<span tabindex="0" style="--lc:${lensCol(i)}" data-tip="${esc(`<b>${esc(v.n)}</b><small>${esc(v.desc)}</small>`)}"><span class="lsw"></span>${esc(v.n)}</span>`).join('')}</div>`;
   const ly = lens.ly;
   $('#lensPanel').hidden = false;
-  $('#lensPanel').innerHTML = `<span class="eyebrow">Optional layer · version ${esc(ly.v)}</span><h2>${esc(ly.n)}: ${esc(lens.f.n)}</h2><p>${esc(ly.summary)} Activities in every figure below are now coloured by <strong>${esc(lens.f.n.toLowerCase())}</strong>. Switch back to "Model only" to hide it.</p>${resPicker(ly)}<div class="vals">${lens.f.vals.map((v, i) => `<div class="val" style="--lc:${lensCol(i)}"><span class="lsw"></span><b>${esc(v.n)}</b><span class="num">${counts[i]}</span>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}</div>`).join('')}</div>${measureList(ly) + comingUp(ly)}<p class="src">${ly.asOf ? `Worked out as at ${esc(ly.asOf)}. ` : ''}<strong>${esc(ly.caveat)}</strong> Sources: ${ly.sources.map(x => x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join('; ')}. <a href="layers/${esc(ly.id)}.csv" download>Download this layer (CSV)</a>${D.repo ? ` · <a href="${esc(D.repo)}/tree/main/layers/${esc(ly.id)}">See or improve it on GitHub</a>` : ''}</p>`;
+  $('#lensPanel').innerHTML = `<span class="eyebrow">Optional layer · version ${esc(ly.v)}</span><h2>${esc(ly.n)}: ${esc(lens.f.n)}</h2><p>${esc(ly.summary)} Activities in every figure below are now coloured by <strong>${esc(lens.f.n.toLowerCase())}</strong>. Choose "No layer" to turn it off.</p>${resPicker(ly)}<div class="vals">${lens.f.vals.map((v, i) => `<div class="val" style="--lc:${lensCol(i)}"><span class="lsw"></span><b>${esc(v.n)}</b><span class="num">${counts[i]}</span>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}</div>`).join('')}</div>${measureList(ly) + comingUp(ly)}<p class="src">${ly.asOf ? `Worked out as at ${esc(ly.asOf)}. ` : ''}<strong>${esc(ly.caveat)}</strong> Sources: ${ly.sources.map(x => x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join('; ')}. <a href="layers/${esc(ly.id)}.csv" download>Download this layer (CSV)</a>${D.repo ? ` · <a href="${esc(D.repo)}/tree/main/layers/${esc(ly.id)}">See or improve it on GitHub</a>` : ''}</p>`;
 }
 function setLens(key, push) {
   lens = LENSES.find(L => L.key === key) || null;
   renderLensUI(); renderServices(aud1); renderTrace(); renderMosaic(); renderBranch();
-  if (push) say(lens ? `The model is now coloured by ${lens.ly.n}: ${lens.f.n}. The key is in the panel below the layer buttons.` : 'Layer turned off. Showing the model only.');
+  if (push) say(lens ? `The model is now coloured by ${lens.ly.n}: ${lens.f.n}. The key is in the panel below the layer buttons.` : 'Layer turned off. The model is shown without colouring.');
   if (push) { try { const u = new URL(location.href); if (lens) u.searchParams.set('layer', lens.key); else u.searchParams.delete('layer'); history.replaceState(null, '', u); } catch (e) {} }
 }
 $('#lensSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLens(b.dataset.lens, true); });
@@ -674,6 +706,11 @@ renderBranch();
 
 // Fig 5: index
 $('#p5').textContent = `All ${NF} functions by function area, with the number of activities in each.`;
+// Long page: the function index starts open on wider screens and closed on phones, and a "Sections" link
+// appears once you've scrolled past the contents
+if (matchMedia('(min-width: 760px)').matches) $('#ixwrap').open = true;
+const tosec = $('#tosec');
+new IntersectionObserver(es => es.forEach(e => { tosec.hidden = e.isIntersecting || e.boundingClientRect.top > 0; }), { threshold: 0 }).observe($('#toc'));
 const renderIndex = () => { $('#index').innerHTML = D.domains.map((dn, di) => `<div class="ixdom ${dc(di)}">${esc(dn)}</div>` + D.areas.filter(a => a.d === di).map(a => `<div class="ix ${dc(di)}"><h3><span class="num">${a.c}</span> <span>${esc(a.n)}</span></h3><ol>${a.s.map(f => `<li class="${spOff(f.sp) ? 'spoff' : ''}"><span>${esc(f.n)}${f.sp.length ? ' <span class="spb">S</span>' : ''}</span><span class="num">${f.a.length}</span></li>`).join('')}</ol></div>`).join('')).join(''); };
 renderIndex();
 

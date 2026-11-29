@@ -16,3 +16,12 @@ jobs:
       - run: pip install pyyaml
       - name: Check structure, codes and names
         run: python scripts/build.py --check
+      - name: Build the site
+        run: python scripts/build.py
+      - name: Install the browser checks
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --no-save axe-core@4
+      - name: Check accessibility and phone widths
+        run: python scripts/check_site.py
