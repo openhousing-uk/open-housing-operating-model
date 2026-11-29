@@ -5,6 +5,7 @@ All notable changes to the model are recorded here. Versions follow the rules in
 ## Unreleased
 
 **Accessibility**
+- **Accessibility statement:** a new page saying how accessible the site is, what doesn't work well yet, how it was tested, and how to report a problem. Linked from a new footer on every page.
 - **Tooltips work without a mouse.** Tap something on a touchscreen, or move to it with the keyboard, to see its tooltip; Escape or tapping elsewhere closes it. Screen readers hear the same text in place.
 - **The whole-model view works with a keyboard:** it's one tab stop, then the arrow keys, Home and End move between the 673 squares. Each square is named for screen readers, including its value in the layer that's on.
 - **Changes are announced:** switching a layer or choosing a service tells screen reader users what changed, and choosing a service moves focus to its detail.

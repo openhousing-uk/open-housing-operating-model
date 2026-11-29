@@ -498,6 +498,7 @@ PAGES = [  # (output file, template, label, section). Section "tool" pages share
     ("pressure.html", "pages/pressure.html", "Pressure map", "tool"),
     ("assess.html", "pages/assess.html", "Assess", "tool"),
     ("data.html", "pages/data.html", "Data", "data"),
+    ("accessibility.html", "pages/accessibility.html", "Accessibility statement", "about"),
 ]
 
 
@@ -524,6 +525,8 @@ def render_pages(compact):
     nav_tpl = (SITE / "partials" / "nav.html").read_text(encoding="utf-8")
     common_js = (SITE / "partials" / "common.js").read_text(encoding="utf-8")
     head_tpl = (SITE / "partials" / "head.html").read_text(encoding="utf-8")
+    foot_path = SITE / "partials" / "footer.html"
+    foot_tpl = foot_path.read_text(encoding="utf-8") if foot_path.exists() else ""
     meta = load(MODEL / "meta.yaml") or {}
     site_url = meta.get("site_url") or ""
     if not site_url:  # https://github.com/owner/repo -> https://owner.github.io/repo/
@@ -546,6 +549,7 @@ def render_pages(compact):
                 .replace("__PAGE_URL__", site_url + ("" if out == "index.html" else out))
                 .replace("__SITE_URL__", site_url))
         raw = raw.replace("</head>", head + "</head>", 1)
+        raw = raw.replace("</body>", foot_tpl.replace("__REPO__", repo) + "</body>", 1)  # the same footer on every page
         html = (raw.replace("/*__BASE_CSS__*/", base_css).replace("<!--__NAV__-->", nav)
                 .replace("/*__COMMON_JS__*/", common_js).replace("__DATA__", data))
         (SITE / out).write_text(html, encoding="utf-8")

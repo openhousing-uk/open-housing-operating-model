@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility statement · Open Housing Operating Model</title>
+<meta name="description" content="How accessible the Open Housing Operating Model website is, what doesn't work yet, and how to tell us about a problem.">
+<style>
+/*__BASE_CSS__*/
+.wrap{max-width:820px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+.sec{display:grid;gap:12px}
+.sec h2{font-family:var(--display);font-size:24px;font-weight:650;line-height:1.25;margin:0}
+.sec h3{font-size:17px;margin:8px 0 0}
+.sec p,.sec li{font-size:16px;line-height:1.6;max-width:70ch}
+.sec ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.status{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--t2c);border-radius:8px;padding:12px 16px}
+.meta{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!--__NAV__-->
+<main class="wrap" id="main">
+  <header class="pagehead">
+    <span class="eyebrow">About this website</span>
+    <h1>Accessibility statement</h1>
+    <p class="lede">How accessible the Open Housing Operating Model website is, what doesn't work well yet, and how to tell us about a problem.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="h-scope">
+    <p id="h-scope">This statement covers this website: the atlas, the tools (patterns and components, the pressure map, Assess and the information model), and the data page.</p>
+    <p>It doesn't cover GitHub, where the model's files are kept and where you can raise issues or suggest changes. GitHub has its own <a href="https://accessibility.github.com/">accessibility statement</a>.</p>
+    <p>The Open Housing Operating Model is an independent, open project, not a public sector website, so the Public Sector Bodies Accessibility Regulations 2018 don't apply to it. We aim to meet the same standard anyway, because the model is for everyone who works in or with social housing, and many of the councils and housing associations who use it do have to meet it.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-using">
+    <h2 id="h-using">Using this website</h2>
+    <p>We want as many people as possible to be able to use this website. You should be able to:</p>
+    <ul>
+      <li>zoom in up to 400% without the text spilling off the screen</li>
+      <li>use it on a phone, down to a screen 320 pixels wide, without scrolling sideways</li>
+      <li>get around it using just a keyboard, including moving between the squares in the whole-model view with the arrow keys</li>
+      <li>see the details behind anything with a tooltip by hovering over it, tapping it, or moving to it with a keyboard</li>
+      <li>use it with a screen reader, which will read tooltips in place and tell you when the view changes</li>
+      <li>use it in light or dark mode, following your device's setting</li>
+      <li>read it without motion: there are no animations, and scrolling respects your device's reduced-motion setting</li>
+      <li>download all of the model as CSV and JSON files, to use in your own tools</li>
+    </ul>
+    <p>We've also tried to keep the language plain. The atlas has a short guide, "New here? How to read the atlas", which explains the terms the model uses. Some housing terms can't be avoided, and we explain them where they first appear.</p>
+    <p><a href="https://mcmw.abilitynet.org.uk/">AbilityNet</a> has advice on making your device easier to use if you have a disability.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <h2 id="h-how">How accessible this website is</h2>
+    <p>We know some parts of this website aren't fully accessible yet:</p>
+    <ul>
+      <li><b>Colour carries a lot of meaning in the figures.</b> When you colour the model by a layer, each activity's square shows its value by colour alone. The value is also in each square's tooltip and its name for screen readers, and the key lists every colour. We've chosen colours that work for most types of colour-blindness, but in layers with six colours, some pairs are still hard to tell apart for people with deuteranopia or protanopia.</li>
+      <li><b>The squares in the whole-model view are small,</b> 10 pixels across. They're harder to use if you have limited dexterity. The same activities are listed as text in figure 5, "Every function, indexed".</li>
+      <li><b>Some figures are wide.</b> The service × function matrix, the patterns table and the information model's matrix scroll sideways inside their own box on a small screen.</li>
+      <li><b>The charts are visual first.</b> The pressure map's bubble chart has a table with the same figures underneath it. Figure 3 is a picture of the whole model, and figure 5 lists the same content as text.</li>
+      <li><b>We haven't yet tested with disabled people or with real screen readers.</b> We've tested with automated tools and by hand (see below), but not yet with VoiceOver, NVDA, JAWS, Dragon or screen magnification, or with people who use them every day.</li>
+      <li><b>We've only tested in Chrome's engine.</b> We expect Safari, Firefox and Edge to work, but haven't checked them all.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-contact">
+    <h2 id="h-contact">Feedback and contact information</h2>
+    <p>If you find a problem, or need any part of the model in a different format, please tell us:</p>
+    <ul>
+      <li><a href="https://github.com/RichardSage/open-housing-operating-model/issues/new?title=Accessibility%3A%20">raise an issue on GitHub</a>, starting the title with "Accessibility"</li>
+      <li>or get in touch through <a href="https://richardsage.com">richardsage.com</a></li>
+    </ul>
+    <p>We'll aim to reply within 10 working days. This is a small, volunteer-run project, so we can't promise to fix everything quickly, but we'll tell you what we can do and when.</p>
+    <p>If you can't use part of the website, the <a href="data.html">data page</a> has every part of the model as CSV and JSON files, which work in a spreadsheet or with assistive technology. We can also send you a particular part in another format if that would help.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-tech">
+    <h2 id="h-tech">Technical information about this website's accessibility</h2>
+    <p>We're committed to making this website accessible, and we use version 2.2 of the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG)</a>, level AA, as our standard.</p>
+    <h3>Compliance status</h3>
+    <p class="status">This website is <b>partially compliant</b> with WCAG 2.2 AA, because of the issues listed below.</p>
+    <h3>Content that isn't accessible</h3>
+    <ul>
+      <li><b>Use of colour (1.4.1).</b> In the figures, a layer's value for each activity is shown visually by colour only. It's available as text in the square's tooltip and accessible name, but not as a visible pattern or label on the square.</li>
+      <li><b>Non-text contrast (1.4.11).</b> Some of the lighter layer colours, and the grey used for "no value", are below 3:1 against the page background. The squares have a faint edge to help, but it doesn't fully meet the standard.</li>
+      <li><b>Target size (2.5.8).</b> The squares in the whole-model view are smaller than 24 by 24 pixels. They only show information, which is also listed as text in figure 5, so we believe the "equivalent" exception applies, but they are still harder to use with limited dexterity.</li>
+    </ul>
+    <p>We plan to deal with the first two by adding an optional pattern or symbol for each colour, and by reviewing the lighter colours, in a coming release.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-test">
+    <h2 id="h-test">How we tested this website</h2>
+    <p>We last tested this website on 29 November 2026. We tested every page of the site, in light and dark mode:</p>
+    <ul>
+      <li>with the automated axe-core tool, against WCAG 2.2 A and AA. Every page passes with no serious or critical problems</li>
+      <li>with a keyboard only: every control can be reached and used, focus is always visible, and nothing covers it</li>
+      <li>on simulated phone screens 320 and 390 pixels wide, including tapping tooltips</li>
+      <li>with simulations of deuteranopia, protanopia and tritanopia, to check that the colours used together can be told apart</li>
+    </ul>
+    <p>Every proposed change to the website is now checked automatically for accessibility problems, and for pages wider than a phone screen, before it can be published.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-plans">
+    <h2 id="h-plans">What we're doing to improve accessibility</h2>
+    <ul>
+      <li>testing with screen readers (VoiceOver, NVDA and JAWS), voice control and screen magnification</li>
+      <li>inviting people who use assistive technology, including tenants and residents, to try the atlas and tell us what doesn't work</li>
+      <li>adding a pattern or symbol option for layer colours, so they don't rely on colour alone</li>
+      <li>testing in Safari, Firefox and Edge</li>
+      <li>reviewing this statement with each release of the model</li>
+    </ul>
+    <p class="meta">This statement was prepared on 29 November 2026. It was last reviewed on 29 November 2026.</p>
+  </section>
+</main>
+<script>
+const D = __DATA__;
+/*__COMMON_JS__*/
+</script>
+</body>
+</html>
