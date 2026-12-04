@@ -4,6 +4,13 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**One repairs journey, including new homes**
+- **Retired S11 "Fix problems in my new home"** and merged it into **S08 Repair my home**. From a resident's point of view, a defect in a new home is just something broken that needs fixing, and treating it as a separate journey built the landlord's internal split into the customer's view. Thanks to the colleague who raised this.
+- **S08.1 Repair my home** now also uses 15.7.2 *Manage defects liability period* and 15.7.3 *Manage new home warranty claims*, so the atlas shows the handoff to development when a home is still in its defects period. It has "Fix problems in my new home" as an alias.
+- **New activity 11.1.6** *Identify homes in a defects or warranty period and route reports*, used by S08.1 and S08.3 (emergency repairs). In the AI layer it's rated like 11.1.4 (a rules lookup that can be automated with safeguards); it has no communications role.
+- **S08 is now for shared owners and leaseholders as well as tenants**, as S11 was.
+- The model now has 41 services, 116 requests and 674 activities. This will be released as 0.4.0.
+
 **A new home**
 - The project has moved to the [Open Housing](https://github.com/openhousing-uk) organisation on GitHub, so it can be looked after by stewards from across the sector rather than one person. The atlas is now at [operating-model.openhousing.org.uk](https://operating-model.openhousing.org.uk/). Old links to the repository and the atlas redirect to the new addresses.
 - [GOVERNANCE.md](GOVERNANCE.md) now explains the stewards, how to become one, who owns what, and the rules that protect the main branch. A `CODEOWNERS` file asks the stewards to review every change.

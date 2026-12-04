@@ -205,13 +205,18 @@ services:
 - code: "S08"
   name: Repair my home
   group: my-home
-  users: [tenants]
+  users: [tenants, owners]
   goal: Get things fixed properly, first time
+  notes: >-
+    One journey for anything that's broken, including problems in a newly built home. Whether a home is
+    still in its defects or warranty period is worked out at triage (11.1.6) and changes who does the work,
+    not how the resident reports it. This replaced the separate service "Fix problems in my new home" (S11).
   requests:
   - code: "S08.1"
     name: Repair my home
     pattern: book
-    uses: ["11.1", "11.2", "11.3", "11.7.1", "11.7.2", "11.8"]
+    aliases: ["Fix problems in my new home", "Report a defect in my new home"]
+    uses: ["11.1", "11.2", "11.3", "11.7.1", "11.7.2", "11.8", "15.7.2", "15.7.3"]
   - code: "S08.2"
     name: Repair a minor issue in my home
     pattern: book
@@ -219,7 +224,7 @@ services:
   - code: "S08.3"
     name: Report an emergency repair
     pattern: tell
-    uses: ["01.6", "11.4"]
+    uses: ["01.6", "11.1.6", "11.4"]
   - code: "S08.4"
     name: Repair damp and mould
     pattern: book
@@ -306,17 +311,6 @@ services:
     name: Get permission to improve my home
     pattern: request
     uses: ["04.5.1", "04.5.3"]
-
-- code: "S11"
-  name: Fix problems in my new home
-  group: my-home
-  users: [owners, tenants]
-  goal: Get defects in a newly built home put right
-  requests:
-  - code: "S11.1"
-    name: Fix problems in my new home
-    pattern: book
-    uses: ["15.7.2", "15.7.3"]
 
 - code: "S12"
   name: Make an insurance claim
