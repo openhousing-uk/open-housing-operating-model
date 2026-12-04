@@ -87,7 +87,7 @@ table.mx{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:98
 .tfn .fname{display:grid;gap:3px;font-size:13.5px;font-weight:600;line-height:1.3}
 .tfn .fname .num{font-size:12px;color:var(--muted);font-weight:500}
 .tfn .tags{display:flex;flex-wrap:wrap;gap:3px}
-.tag{font-family:var(--mono);font-size:11.5px;padding:0 5px;border-radius:3px;border:1px solid var(--pc);color:var(--pc);line-height:1.6}
+.tag{font-family:var(--mono);font-size:12px;padding:0 5px;border-radius:3px;border:1px solid var(--pc);color:var(--pc);line-height:1.6}
 .tacts{display:flex;flex-wrap:wrap;gap:5px;align-content:start}
 .tact{font-size:12.5px;border:1px solid var(--line);border-left:3px solid var(--dc);border-radius:4px;padding:3px 8px;background:var(--surface);display:inline-flex;gap:6px;align-items:baseline;transition:opacity .15s}
 .tact .num{font-size:12px;color:var(--muted)}
@@ -126,8 +126,37 @@ table.mx{border-collapse:separate;border-spacing:2px;font-size:12px;min-width:98
 .svc .trace-btn{display:inline-block;padding:4px 0;min-height:24px;line-height:16px}
 .svc .meta a{display:inline-block;padding:4px 0;min-height:24px}
 .ushead>a{display:inline-block;padding:4px 0}
-.dot{width:10px;height:10px;border-radius:2px;background:var(--dc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
-.dot.off{background:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
+.dot{width:10px;height:10px;border-radius:2px;position:relative;background:var(--lc,var(--dc));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc,var(--dc)) 50%,var(--ink))}
+.dot.off{background:var(--faint);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 55%,transparent)}
+/* Symbols: a shape for each layer value, so colour isn't the only cue; squares grow to 18px, 24px apart */
+.symbtn{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 12px 4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);cursor:pointer}
+.symbtn .tg{width:30px;height:18px;border-radius:9px;background:color-mix(in srgb,var(--ink) 45%,transparent);position:relative;flex:none}
+.symbtn .tg::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:left .15s}
+.symbtn[aria-pressed="true"] .tg{background:var(--homes)}
+.symbtn[aria-pressed="true"] .tg::after{left:14px}
+.symbtn:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
+.sym .dots{gap:6px;max-width:none;justify-content:flex-start}
+.sym .srow{grid-template-columns:minmax(0,1fr);gap:4px}
+.sym .dot{width:18px;height:18px;border-radius:3px}
+.sym .lsw{width:18px;height:18px;border-radius:3px}
+.sym .lenspanel .val{grid-template-columns:18px minmax(0,1fr) auto}
+.sym .lenspanel .val .lsw{margin-top:0}
+.lsw{position:relative;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 50%,var(--ink))}
+.lsw.inl{display:none}
+.sym .lsw.inl{display:inline-block;width:14px;height:14px;align-self:center}
+.sym .lbar,.sym .tlens .lbar{height:14px}
+.lbar i{position:relative;min-width:2px}
+.sym [data-g]::after{content:"";position:absolute;inset:3px;background:var(--gk);-webkit-mask:var(--gm) center/contain no-repeat;mask:var(--gm) center/contain no-repeat}
+.sym .lsw.inl[data-g]::after,.sym .lbar [data-g]::after{inset:2px}
+[data-g="0"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='2.8'/%3E%3C/svg%3E")}
+[data-g="1"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='1.2' y='3.7' width='7.6' height='2.6'/%3E%3C/svg%3E")}
+[data-g="2"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.2L9 8.6H1z'/%3E%3C/svg%3E")}
+[data-g="3"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3.8 1h2.4v2.8H9v2.4H6.2V9H3.8V6.2H1V3.8h2.8z'/%3E%3C/svg%3E")}
+[data-g="4"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='3' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E")}
+[data-g="5"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 7.6L7.6 1L9 2.4L2.4 9z'/%3E%3C/svg%3E")}
+[data-g="6"]{--gm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 .8L9.2 5L5 9.2L.8 5z'/%3E%3C/svg%3E")}
+/* Windows high contrast and other forced colours: keep the layer colours, and the symbols on */
+@media (forced-colors:active){.dot,.lsw,.lbar i{forced-color-adjust:none}}
 .dot:hover,.dot:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .dot:focus{outline:2px solid var(--ink);outline-offset:1px}
 #lensKey [tabindex]:focus-visible,#pkey [tabindex]:focus-visible{outline:2px solid var(--homes);outline-offset:2px;border-radius:4px}
@@ -281,6 +310,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <span class="lbl">Colour the model by</span>
     <div class="lseg" role="group" aria-label="Apply an optional layer" id="lensSeg"></div>
     <span class="opt">Optional layers add a point of view on top of the model. They're not part of it.</span>
+    <button type="button" class="symbtn" id="symBtn" aria-pressed="false"><span class="tg" aria-hidden="true"></span>Show symbols and larger squares</button>
     <div class="key" id="lensKey"></div>
   </div>
   <div class="lenspanel" id="lensPanel" hidden></div>
@@ -471,12 +501,16 @@ const LCOL = {
 const LENSES = (D.layers || []).flatMap(ly => ly.fields.map((f, fi) => ({ key: `${ly.id}:${f.id}`, ly, f, fi })).filter(x => x.f.vals.length > 2));
 let lens = null;
 const lensIdx = code => { if (!lens) return -1; const v = lens.ly.data[code]; return v ? v[lens.fi] : -1; };
-const lensCol = i => { const pal = LCOL[lens.f.id] || ['--l0', '--l1', '--l2', '--l3', '--l4', '--l5']; const none = /^(none|no-change|no|stable)$/.test(lens.f.vals[i]?.id || ''); return `var(${none ? '--lnone' : (pal[i] || '--l' + (i % 6))})`; };
+const lensNone = i => i < 0 || /^(none|no-change|no|stable)$/.test(lens.f.vals[i]?.id || '');
+const lensVar = i => { if (lensNone(i)) return '--lnone'; const pal = LCOL[lens.f.id] || ['--l0', '--l1', '--l2', '--l3', '--l4', '--l5']; return pal[i] || '--l' + (i % 6); };
+const lensCol = i => `var(${lensVar(i)})`;
+// The colour, symbol colour and symbol for a value. "None" and "no value" have no symbol: a plain square
+const lensSym = i => { const v = lensVar(i); if (lensNone(i)) return ` style="--lc:var(${v})"`; const g = lens.f.vals.slice(0, i).filter((_, j) => !lensNone(j)).length % 7; return ` style="--lc:var(${v});--gk:var(${v}k)" data-g="${g}"`; };
 const lensName = code => { const i = lensIdx(code); return i < 0 ? 'No value' : lens.f.vals[i].n; };
 const oblList = (code, rel) => (lens.ly.links?.[code] || []).filter(x => x[1] === rel).map(x => lens.ly.register[x[0]].n);
 const lensTip = code => { if (!lens) return ''; let t = `<br>${esc(lens.f.n)}: <b>${esc(lensName(code))}</b>`;
   if (lens.f.id === 'results' && RES.who && RES.data) { const ms = (lens.ly.links[code] || []).filter(x => x[1] === 0).map(x => lens.ly.register[x[0]]); return t + ms.map(m => { const xs = resMeasure(m.id); return `<br>${esc(m.id)}: ${xs.length ? xs.map(x => `${fmtV(x.k, x.v)}${x.q != null ? ` (${QN[x.q].toLowerCase()})` : ''}`).join(', ') : 'no result'}`; }).join(''); } if (lens.ly.links) { const r = oblList(code, 0), sh = oblList(code, 1); const RL = lens.ly.rel || ['Required by', 'Shaped by']; if (r.length) t += `<br>${RL[0]}: ${r.slice(0, 4).map(esc).join('; ')}${r.length > 4 ? ` +${r.length - 4} more` : ''}`; if (sh.length) t += `<br>${RL[1]}: ${sh.slice(0, 4).map(esc).join('; ')}${sh.length > 4 ? ` +${sh.length - 4} more` : ''}`; } return t; };
-const lensBar = codes => { if (!lens || !codes.length) return ''; const c = new Map(); codes.forEach(x => { const i = lensIdx(x); c.set(i, (c.get(i) || 0) + 1); }); return `<span class="lbar">${[...c.keys()].sort((a, b) => a - b).map(i => `<i style="flex:${c.get(i)};--lc:${i < 0 ? 'var(--lnone)' : lensCol(i)}" data-tip="${esc(`${i < 0 ? 'No value' : esc(lens.f.vals[i].n)}: ${c.get(i)} activit${c.get(i) === 1 ? 'y' : 'ies'}`)}"></i>`).join('')}</span>`; };
+const lensBar = codes => { if (!lens || !codes.length) return ''; const c = new Map(); codes.forEach(x => { const i = lensIdx(x); c.set(i, (c.get(i) || 0) + 1); }); return `<span class="lbar">${[...c.keys()].sort((a, b) => a - b).map(i => `<i${lensSym(i).replace(' style="', ` style="flex:${c.get(i)};`)} data-tip="${esc(`${i < 0 ? 'No value' : esc(lens.f.vals[i].n)}: ${c.get(i)} activit${c.get(i) === 1 ? 'y' : 'ies'}`)}"></i>`).join('')}</span>`; };
 // TSM results: one landlord's published results, compared with other landlords and shown on the model
 const TSMLY = (D.layers || []).find(l => l.kind === 'measures' && l.res);
 const RES = { data: null, loading: null, err: '', who: null, year: null, ten: 'R', cmp: 'all' };
@@ -585,10 +619,10 @@ function renderLensUI() {
   $('#lensSeg').innerHTML = `<div class="seg"><button type="button" data-lens="" aria-pressed="${!lens}">No layer</button></div>` + (D.layers || []).map(ly => { const ls = LENSES.filter(L => L.ly === ly); return ls.length ? `<span class="lgrp">${esc(ly.n)}</span><div class="seg">${ls.map(L => `<button type="button" class="on" data-lens="${L.key}" aria-pressed="${!!(lens && lens.key === L.key)}">${esc(L.f.n)}</button>`).join('')}</div>` : ''; }).join('');
   if (!lens) { $('#lensKey').innerHTML = ''; $('#lensPanel').hidden = true; return; }
   const all = Object.keys(lens.ly.data); const counts = lens.f.vals.map((_, i) => all.filter(c => lensIdx(c) === i).length);
-  $('#lensKey').innerHTML = `<div class="key">${lens.f.vals.map((v, i) => `<span tabindex="0" style="--lc:${lensCol(i)}" data-tip="${esc(`<b>${esc(v.n)}</b><small>${esc(v.desc)}</small>`)}"><span class="lsw"></span>${esc(v.n)}</span>`).join('')}</div>`;
+  $('#lensKey').innerHTML = `<div class="key">${lens.f.vals.map((v, i) => `<span tabindex="0" data-tip="${esc(`<b>${esc(v.n)}</b><small>${esc(v.desc)}</small>`)}"><span class="lsw"${lensSym(i)}></span>${esc(v.n)}</span>`).join('')}</div>`;
   const ly = lens.ly;
   $('#lensPanel').hidden = false;
-  $('#lensPanel').innerHTML = `<span class="eyebrow">Optional layer · version ${esc(ly.v)}</span><h2>${esc(ly.n)}: ${esc(lens.f.n)}</h2><p>${esc(ly.summary)} Activities in every figure below are now coloured by <strong>${esc(lens.f.n.toLowerCase())}</strong>. Choose "No layer" to turn it off.</p>${resPicker(ly)}<div class="vals">${lens.f.vals.map((v, i) => `<div class="val" style="--lc:${lensCol(i)}"><span class="lsw"></span><b>${esc(v.n)}</b><span class="num">${counts[i]}</span>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}</div>`).join('')}</div>${measureList(ly) + comingUp(ly)}<p class="src">${ly.asOf ? `Worked out as at ${esc(ly.asOf)}. ` : ''}<strong>${esc(ly.caveat)}</strong> Sources: ${ly.sources.map(x => x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join('; ')}. <a href="layers/${esc(ly.id)}.csv" download>Download this layer (CSV)</a>${D.repo ? ` · <a href="${esc(D.repo)}/tree/main/layers/${esc(ly.id)}">See or improve it on GitHub</a>` : ''}</p>`;
+  $('#lensPanel').innerHTML = `<span class="eyebrow">Optional layer · version ${esc(ly.v)}</span><h2>${esc(ly.n)}: ${esc(lens.f.n)}</h2><p>${esc(ly.summary)} Activities in every figure below are now coloured by <strong>${esc(lens.f.n.toLowerCase())}</strong>. Choose "No layer" to turn it off.</p>${resPicker(ly)}<div class="vals">${lens.f.vals.map((v, i) => `<div class="val"><span class="lsw"${lensSym(i)}></span><b>${esc(v.n)}</b><span class="num">${counts[i]}</span>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}</div>`).join('')}</div>${measureList(ly) + comingUp(ly)}<p class="src">${ly.asOf ? `Worked out as at ${esc(ly.asOf)}. ` : ''}<strong>${esc(ly.caveat)}</strong> Sources: ${ly.sources.map(x => x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join('; ')}. <a href="layers/${esc(ly.id)}.csv" download>Download this layer (CSV)</a>${D.repo ? ` · <a href="${esc(D.repo)}/tree/main/layers/${esc(ly.id)}">See or improve it on GitHub</a>` : ''}</p>`;
 }
 function setLens(key, push) {
   lens = LENSES.find(L => L.key === key) || null;
@@ -627,7 +661,7 @@ function renderTrace() {
   const tags = set => [...set].sort().map(c => `<span class="tag p-${RQ[c].p}" data-tip="${esc(`<b>${esc(RQ[c].n)}</b><small>${esc(P[RQ[c].p].n)}</small>`)}">${c}</span>`).join('');
   const link = suggest(`${s.c} ${s.n}`);
   $('#cap2').textContent = `${s.c} ${s.n}: ${rs.length} requests · ${areas.length} function areas · ${nFn} functions · ${nAc} activities`;
-  $('#trace').innerHTML = `<div class="trace"><div class="tleft"><div class="tcard"><span class="lvl">${esc(D.groups.find(g => g.id === s.g).n)} › Service ${s.c}</span><b>${esc(s.n)}${spBadge(s.sp)}</b>${s.goal ? `<span class="goal">${esc(s.goal)}</span>` : ''}<span class="who">For: ${s.u.map(u => esc(U[u])).join(', ')}</span><div class="tstats"><div><span class="num">${rs.length}</span><span>requests</span></div><div><span class="num">${areas.length}</span><span>function areas</span></div><div><span class="num">${nFn}</span><span>functions</span></div><div><span class="num">${nAc}</span><span>activities</span></div></div>${lens ? `<div class="tlens"><span>${esc(lens.f.n)} across these ${nAc} activities</span>${lensBar([...new Set(rs.flatMap(r => r.a.map(x => x[1])))])}</div>` : ''}${link ? `<a href="${esc(link)}" style="font-size:13px">Suggest a change to this service</a>` : ''}</div><div class="treqs"><span class="lvl"><span>Requests</span>${focusReq ? '<button type="button" id="showAll">Show all</button>' : ''}</span>${rs.map(r => `<button type="button" class="rq p-${r.p}" data-req="${r.c}" aria-pressed="${focusReq === r.c}"><span class="num">${r.c}</span><span>${esc(r.n)}${spBadge(r.sp)}</span><span class="pill p-${r.p}">${esc(P[r.p].n)}</span></button>`).join('')}</div></div><div class="tright"><span class="lvl">Delivered through</span>${areas.map(ai => { const a = D.areas[ai]; const fm = byArea.get(ai); const areaReqs = new Set([...fm.values()].flatMap(am => [...am.values()].flatMap(x => [...x]))); const aDim = focusReq && !areaReqs.has(focusReq); return `<section class="tarea ${dc(a.d)}${aDim ? ' dim' : ''}"><h3><span class="num">${a.c}</span> <span>${esc(a.n)}</span><span class="dom">${esc(D.domains[a.d])}</span></h3>${[...fm.keys()].sort((x, y) => x - y).map(fi => { const f = a.s[fi]; const am = fm.get(fi); const fReqs = new Set([...am.values()].flatMap(x => [...x])); const ks = [...am.keys()].sort((x, y) => x - y); const rest = f.a.length - ks.length; const fDim = !aDim && focusReq && !fReqs.has(focusReq); return `<div class="tfn${fDim ? ' dim' : ''}"><div class="fname"><span class="num">Function ${f.c}</span><span>${esc(f.n)}${spBadge(f.sp)}</span><span class="tags">${tags(fReqs)}</span></div><div class="tacts">${ks.map(k => { const rs = am.get(k); const ac = `${f.c}.${k + 1}`; const li = lensIdx(ac); return `<span class="tact${!aDim && !fDim && focusReq && !rs.has(focusReq) ? ' dim' : ''}"${lens ? ` style="border-left:5px solid ${li < 0 ? 'var(--lnone)' : lensCol(li)}"` : ''} data-tip="${esc(`<b>${esc(f.a[k])}</b><small>Used by ${[...rs].sort().map(c => esc(c + ' ' + RQ[c].n)).join('<br>')}${lensTip(ac)}</small>`)}"><span class="num">${f.c}.${k + 1}</span>${esc(f.a[k])}</span>`; }).join('')}${rest ? `<span class="tmore">+${rest} other activit${rest === 1 ? 'y' : 'ies'} in this function</span>` : ''}</div></div>`; }).join('')}</section>`; }).join('')}</div></div>`;
+  $('#trace').innerHTML = `<div class="trace"><div class="tleft"><div class="tcard"><span class="lvl">${esc(D.groups.find(g => g.id === s.g).n)} › Service ${s.c}</span><b>${esc(s.n)}${spBadge(s.sp)}</b>${s.goal ? `<span class="goal">${esc(s.goal)}</span>` : ''}<span class="who">For: ${s.u.map(u => esc(U[u])).join(', ')}</span><div class="tstats"><div><span class="num">${rs.length}</span><span>requests</span></div><div><span class="num">${areas.length}</span><span>function areas</span></div><div><span class="num">${nFn}</span><span>functions</span></div><div><span class="num">${nAc}</span><span>activities</span></div></div>${lens ? `<div class="tlens"><span>${esc(lens.f.n)} across these ${nAc} activities</span>${lensBar([...new Set(rs.flatMap(r => r.a.map(x => x[1])))])}</div>` : ''}${link ? `<a href="${esc(link)}" style="font-size:13px">Suggest a change to this service</a>` : ''}</div><div class="treqs"><span class="lvl"><span>Requests</span>${focusReq ? '<button type="button" id="showAll">Show all</button>' : ''}</span>${rs.map(r => `<button type="button" class="rq p-${r.p}" data-req="${r.c}" aria-pressed="${focusReq === r.c}"><span class="num">${r.c}</span><span>${esc(r.n)}${spBadge(r.sp)}</span><span class="pill p-${r.p}">${esc(P[r.p].n)}</span></button>`).join('')}</div></div><div class="tright"><span class="lvl">Delivered through</span>${areas.map(ai => { const a = D.areas[ai]; const fm = byArea.get(ai); const areaReqs = new Set([...fm.values()].flatMap(am => [...am.values()].flatMap(x => [...x]))); const aDim = focusReq && !areaReqs.has(focusReq); return `<section class="tarea ${dc(a.d)}${aDim ? ' dim' : ''}"><h3><span class="num">${a.c}</span> <span>${esc(a.n)}</span><span class="dom">${esc(D.domains[a.d])}</span></h3>${[...fm.keys()].sort((x, y) => x - y).map(fi => { const f = a.s[fi]; const am = fm.get(fi); const fReqs = new Set([...am.values()].flatMap(x => [...x])); const ks = [...am.keys()].sort((x, y) => x - y); const rest = f.a.length - ks.length; const fDim = !aDim && focusReq && !fReqs.has(focusReq); return `<div class="tfn${fDim ? ' dim' : ''}"><div class="fname"><span class="num">Function ${f.c}</span><span>${esc(f.n)}${spBadge(f.sp)}</span><span class="tags">${tags(fReqs)}</span></div><div class="tacts">${ks.map(k => { const rs = am.get(k); const ac = `${f.c}.${k + 1}`; const li = lensIdx(ac); return `<span class="tact${!aDim && !fDim && focusReq && !rs.has(focusReq) ? ' dim' : ''}"${lens ? ` style="border-left:5px solid ${li < 0 ? 'var(--lnone)' : lensCol(li)}"` : ''} data-tip="${esc(`<b>${esc(f.a[k])}</b><small>Used by ${[...rs].sort().map(c => esc(c + ' ' + RQ[c].n)).join('<br>')}${lensTip(ac)}</small>`)}">${lens ? `<span class="lsw inl"${lensSym(li)} aria-hidden="true"></span>` : ''}<span class="num">${f.c}.${k + 1}</span>${esc(f.a[k])}</span>`; }).join('')}${rest ? `<span class="tmore">+${rest} other activit${rest === 1 ? 'y' : 'ies'} in this function</span>` : ''}</div></div>`; }).join('')}</section>`; }).join('')}</div></div>`;
 }
 function selectService(code, scroll) {
   if (!SV[code]) return; cur = code; focusReq = null; setView('trace'); renderTrace();
@@ -666,6 +700,15 @@ renderMatrix('public');
 const h = (location.hash || '').slice(1).toUpperCase();
 selectService(SV[h] ? h : 'S08', false);
 
+// Symbols and larger squares: remembered for next time, and on by default for people who ask their device for more contrast
+const symWant = () => { try { const q = new URL(location.href).searchParams.get('symbols'); if (q) return q === '1'; const s = localStorage.getItem('ohom-sym'); if (s) return s === '1'; } catch (e) {} return matchMedia('(prefers-contrast: more), (forced-colors: active)').matches; };
+const setSym = (on, push) => {
+  document.documentElement.classList.toggle('sym', on); $('#symBtn').setAttribute('aria-pressed', String(on));
+  if (push) { try { localStorage.setItem('ohom-sym', on ? '1' : '0'); } catch (e) {} say(on ? 'Symbols on. Each layer value now has a shape as well as a colour, and the squares are larger.' : 'Symbols off. Squares are shown by colour only, at their smaller size.'); }
+};
+$('#symBtn').addEventListener('click', () => setSym(!document.documentElement.classList.contains('sym'), true));
+setSym(symWant(), false);
+
 // Fig 3: mosaic
 // Each square's tooltip is built when it's hovered, not up front: there are hundreds of them
 const DOTS = {}; D.areas.forEach(a => a.s.forEach(f => f.a.forEach((x, k) => { DOTS[`${f.c}.${k + 1}`] = { x, f, u: f.u[k] }; })));
@@ -679,7 +722,7 @@ function renderMosaic() {
   if (lens) $('#key3').innerHTML = `<span>Coloured by the optional layer: <strong>${esc(lens.f.n)}</strong>. See the key at the top of the page.</span>`; else $('#key3').innerHTML = mode === 'domain' ? D.domains.map((d, i) => `<span class="${dc(i)}"><span class="sw"></span>${esc(d)}</span>`).join('') : `<span class="homes"><span class="sw"></span>Supports a service (${NUSED})</span><span><span class="sw dot off"></span>Backstage (${NA - NUSED})</span>`;
   $('#mosaic').innerHTML = D.domains.map((dn, di) => {
     const as = D.areas.filter(a => a.d === di);
-    return `<section class="dom ${dc(di)}"><div class="domhead"><span>${esc(dn)}</span><span class="num">${as.length} function areas · ${as.reduce((n, a) => n + a.s.length, 0)} functions · ${as.reduce((n, a) => n + nAct(a), 0)} activities</span></div><div class="cards">${as.map(a => `<div class="card"><h3><span class="num">${a.c}</span> <span>${esc(a.n)}</span></h3><div class="meta">${a.s.length} functions · ${nAct(a)} activities</div>${a.s.map(f => `<div class="srow${spOff(f.sp) ? ' spoff' : ''}"><span>${esc(f.n)}${f.sp.length ? ' <span class="spb" data-tip="' + esc(`<b>Specialist: ${esc(spNames(f.sp))}</b><small>Only some providers do this</small>`) + '">S</span>' : ''}</span><span class="dots">${f.a.map((x, k) => { const u = f.u[k]; const off = mode === 'svc' && !u.length; const ac = `${f.c}.${k + 1}`; const li = lensIdx(ac); const st = lens ? ` style="background:${li < 0 ? 'var(--lnone)' : lensCol(li)}"` : ''; return `<i class="dot${off && !lens ? ' off' : ''}"${st} data-ac="${ac}" tabindex="-1" role="img" aria-label="${esc(`${ac} ${x}${lens ? `. ${lens.f.n}: ${lensName(ac)}` : ''}`)}"></i>`; }).join('')}</span></div>`).join('')}</div>`).join('')}</div></section>`;
+    return `<section class="dom ${dc(di)}"><div class="domhead"><span>${esc(dn)}</span><span class="num">${as.length} function areas · ${as.reduce((n, a) => n + a.s.length, 0)} functions · ${as.reduce((n, a) => n + nAct(a), 0)} activities</span></div><div class="cards">${as.map(a => `<div class="card"><h3><span class="num">${a.c}</span> <span>${esc(a.n)}</span></h3><div class="meta">${a.s.length} functions · ${nAct(a)} activities</div>${a.s.map(f => `<div class="srow${spOff(f.sp) ? ' spoff' : ''}"><span>${esc(f.n)}${f.sp.length ? ' <span class="spb" data-tip="' + esc(`<b>Specialist: ${esc(spNames(f.sp))}</b><small>Only some providers do this</small>`) + '">S</span>' : ''}</span><span class="dots">${f.a.map((x, k) => { const u = f.u[k]; const off = mode === 'svc' && !u.length; const ac = `${f.c}.${k + 1}`; const li = lensIdx(ac); const st = lens ? lensSym(li) : ''; return `<i class="dot${off && !lens ? ' off' : ''}"${st} data-ac="${ac}" tabindex="-1" role="img" aria-label="${esc(`${ac} ${x}${lens ? `. ${lens.f.n}: ${lensName(ac)}` : ''}`)}"></i>`; }).join('')}</span></div>`).join('')}</div>`).join('')}</div></section>`;
   }).join('');
   mosaicFirst();
 }
@@ -699,7 +742,7 @@ renderMosaic();
 $('#areaSel').innerHTML = D.areas.map((a, i) => `<option value="${i}"${a.c === '11' ? ' selected' : ''}>${a.c} · ${esc(a.n)}</option>`).join('');
 function renderBranch() {
   const a = D.areas[+$('#areaSel').value]; const link = suggest(`${a.c} ${a.n}`);
-  $('#branch').innerHTML = `<div class="branch ${dc(a.d)}"><div class="root"><span class="lvl">${esc(D.domains[a.d])} › Function area ${a.c}</span><b>${esc(a.n)}</b><span style="font-size:13px;color:var(--muted)">${esc(a.desc)}.</span><span class="num" style="font-size:12px">${a.s.length} functions · ${nAct(a)} activities</span>${link ? `<a href="${esc(link)}">Suggest a change to this area</a>` : ''}</div><div class="svclist">${a.s.map(f => `<div class="svcn${spOff(f.sp) ? ' spoff' : ''}"><div class="svcbox"><span class="lvl num">Function ${f.c}</span><span>${esc(f.n)}${spBadge(f.sp)}</span></div><div class="acts">${f.a.map((x, k) => { const u = f.u[k]; const ac = `${f.c}.${k + 1}`; const li = lensIdx(ac); const tipTxt = (u.length ? `<b>Supports</b><small>${u.map(c => esc(c + ' ' + SV[c].n)).join('<br>')}${lensTip(ac)}</small>` : (lens ? `<small>${lensTip(ac).slice(4)}</small>` : '')); return `<span class="act${u.length ? ' sv' : ''}"${lens ? ` style="border-left:5px solid ${li < 0 ? 'var(--lnone)' : lensCol(li)}"` : ''}${tipTxt ? ` data-tip="${esc(tipTxt)}"` : ''}><span class="num">${f.c}.${k + 1}</span>${esc(x)}</span>`; }).join('')}</div></div>`).join('')}</div></div>`;
+  $('#branch').innerHTML = `<div class="branch ${dc(a.d)}"><div class="root"><span class="lvl">${esc(D.domains[a.d])} › Function area ${a.c}</span><b>${esc(a.n)}</b><span style="font-size:13px;color:var(--muted)">${esc(a.desc)}.</span><span class="num" style="font-size:12px">${a.s.length} functions · ${nAct(a)} activities</span>${link ? `<a href="${esc(link)}">Suggest a change to this area</a>` : ''}</div><div class="svclist">${a.s.map(f => `<div class="svcn${spOff(f.sp) ? ' spoff' : ''}"><div class="svcbox"><span class="lvl num">Function ${f.c}</span><span>${esc(f.n)}${spBadge(f.sp)}</span></div><div class="acts">${f.a.map((x, k) => { const u = f.u[k]; const ac = `${f.c}.${k + 1}`; const li = lensIdx(ac); const tipTxt = (u.length ? `<b>Supports</b><small>${u.map(c => esc(c + ' ' + SV[c].n)).join('<br>')}${lensTip(ac)}</small>` : (lens ? `<small>${lensTip(ac).slice(4)}</small>` : '')); return `<span class="act${u.length ? ' sv' : ''}"${lens ? ` style="border-left:5px solid ${li < 0 ? 'var(--lnone)' : lensCol(li)}"` : ''}${tipTxt ? ` data-tip="${esc(tipTxt)}"` : ''}>${lens ? `<span class="lsw inl"${lensSym(li)} aria-hidden="true"></span>` : ''}<span class="num">${f.c}.${k + 1}</span>${esc(x)}</span>`; }).join('')}</div></div>`).join('')}</div></div>`;
 }
 $('#areaSel').addEventListener('change', renderBranch);
 renderBranch();

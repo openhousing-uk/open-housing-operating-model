@@ -8,6 +8,13 @@ All notable changes to the model are recorded here. Versions follow the rules in
 - The project has moved to the [Open Housing](https://github.com/openhousing-uk) organisation on GitHub, so it can be looked after by stewards from across the sector rather than one person. The atlas is now at [operating-model.openhousing.org.uk](https://operating-model.openhousing.org.uk/). Old links to the repository and the atlas redirect to the new addresses.
 - [GOVERNANCE.md](GOVERNANCE.md) now explains the stewards, how to become one, who owns what, and the rules that protect the main branch. A `CODEOWNERS` file asks the stewards to review every change.
 
+**Accessibility: shapes as well as colours**
+- **"Show symbols and larger squares"**, a new switch next to "Colour the model by". It gives every layer value its own shape (dot, bar, triangle, cross, ring, slash or diamond) as well as its colour, in the squares, the key, the layer panel and the activity lists, so the layers no longer rely on colour alone. It also makes the whole-model squares 18 pixels across and 24 pixels apart, so they're easier to point at. It's on automatically if your device asks for more contrast or uses forced colours, it remembers your choice, and `?symbols=1` in a link turns it on.
+- **Every square has a visible edge,** in a darker shade of its own colour (lighter in dark mode), with at least 4:1 contrast against the page. Pale colours such as the TSM "upper middle" blue and the "no value" grey were below 3:1 before.
+- **No text smaller than 12px:** the specialist "S" badges and request tags were 10.5px and 11.5px.
+- **The automatic checks now run in Firefox and WebKit (Safari's engine)** as well as Chromium. They report problems without blocking a pull request until they've run cleanly for a while.
+- **The accessibility statement** now says the site is fully compliant with WCAG 2.2 AA as far as we know, explains how the figures meet the colour, contrast and target size criteria, and is still clear that it hasn't been tested by disabled people yet.
+
 **Accessibility**
 - **Accessibility statement:** a new page saying how accessible the site is, what doesn't work well yet, how it was tested, and how to report a problem. Linked from a new footer on every page.
 - **Tooltips work without a mouse.** Tap something on a touchscreen, or move to it with the keyboard, to see its tooltip; Escape or tapping elsewhere closes it. Screen readers hear the same text in place.

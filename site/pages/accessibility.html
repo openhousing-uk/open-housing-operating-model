@@ -39,6 +39,7 @@
       <li>zoom in up to 400% without the text spilling off the screen</li>
       <li>use it on a phone, down to a screen 320 pixels wide, without scrolling sideways</li>
       <li>get around it using just a keyboard, including moving between the squares in the whole-model view with the arrow keys</li>
+      <li>turn on <b>"Show symbols and larger squares"</b>, next to "Colour the model by", so that every layer value has a shape as well as a colour, and the squares are bigger and easier to point at. It's switched on for you if your device asks for more contrast, and the atlas remembers your choice</li>
       <li>see the details behind anything with a tooltip by hovering over it, tapping it, or moving to it with a keyboard</li>
       <li>use it with a screen reader, which will read tooltips in place and tell you when the view changes</li>
       <li>use it in light or dark mode, following your device's setting</li>
@@ -53,12 +54,11 @@
     <h2 id="h-how">How accessible this website is</h2>
     <p>We know some parts of this website aren't fully accessible yet:</p>
     <ul>
-      <li><b>Colour carries a lot of meaning in the figures.</b> When you colour the model by a layer, each activity's square shows its value by colour alone. The value is also in each square's tooltip and its name for screen readers, and the key lists every colour. We've chosen colours that work for most types of colour-blindness, but in layers with six colours, some pairs are still hard to tell apart for people with deuteranopia or protanopia.</li>
-      <li><b>The squares in the whole-model view are small,</b> 10 pixels across. They're harder to use if you have limited dexterity. The same activities are listed as text in figure 5, "Every function, indexed".</li>
-      <li><b>Some figures are wide.</b> The service × function matrix, the patterns table and the information model's matrix scroll sideways inside their own box on a small screen.</li>
+      <li><b>Colour still comes first.</b> Unless you turn on symbols, the squares show a layer's values by colour, with the value in each square's tooltip and its name for screen readers. The symbols show which value a square has, not an order: in the TSM landlord results, for example, use the key to see which shape is the bottom quarter.</li>
+      <li><b>Some figures are wide.</b> The service × function matrix, the patterns table and the information model's matrix scroll sideways inside their own box on a small screen. They're tables that need both directions to make sense, which WCAG allows.</li>
       <li><b>The charts are visual first.</b> The pressure map's bubble chart has a table with the same figures underneath it. Figure 3 is a picture of the whole model, and figure 5 lists the same content as text.</li>
       <li><b>We haven't yet tested with disabled people or with real screen readers.</b> We've tested with automated tools and by hand (see below), but not yet with VoiceOver, NVDA, JAWS, Dragon or screen magnification, or with people who use them every day.</li>
-      <li><b>We've only tested in Chrome's engine.</b> We expect Safari, Firefox and Edge to work, but haven't checked them all.</li>
+      <li><b>We haven't tested by hand in every browser.</b> The automatic checks run in the engines behind Chrome and Edge, Firefox and Safari, but we've only tested by hand in Chrome.</li>
     </ul>
   </section>
 
@@ -77,26 +77,26 @@
     <h2 id="h-tech">Technical information about this website's accessibility</h2>
     <p>We're committed to making this website accessible, and we use version 2.2 of the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG)</a>, level AA, as our standard.</p>
     <h3>Compliance status</h3>
-    <p class="status">This website is <b>partially compliant</b> with WCAG 2.2 AA, because of the issues listed below.</p>
-    <h3>Content that isn't accessible</h3>
+    <p class="status">As far as we know, this website is <b>fully compliant</b> with WCAG 2.2 AA. We haven't yet had it checked by disabled people or an independent auditor, so please tell us if you find a problem.</p>
+    <h3>How the figures meet the standard</h3>
     <ul>
-      <li><b>Use of colour (1.4.1).</b> In the figures, a layer's value for each activity is shown visually by colour only. It's available as text in the square's tooltip and accessible name, but not as a visible pattern or label on the square.</li>
-      <li><b>Non-text contrast (1.4.11).</b> Some of the lighter layer colours, and the grey used for "no value", are below 3:1 against the page background. The squares have a faint edge to help, but it doesn't fully meet the standard.</li>
-      <li><b>Target size (2.5.8).</b> The squares in the whole-model view are smaller than 24 by 24 pixels. They only show information, which is also listed as text in figure 5, so we believe the "equivalent" exception applies, but they are still harder to use with limited dexterity.</li>
+      <li><b>Use of colour (1.4.1).</b> With "Show symbols and larger squares" on, every layer value has its own shape as well as its colour, in the squares, the key and the activity lists. "None" and "no value" are plain squares. The switch is on every page that has layers, and stays on once chosen.</li>
+      <li><b>Non-text contrast (1.4.11).</b> Every square has an edge in a darker shade of its own colour (lighter in dark mode), with at least 4:1 contrast against the page, so each square stands out even when its colour is pale.</li>
+      <li><b>Target size (2.5.8).</b> With the switch on, the squares are 18 pixels across and 24 pixels apart, which meets the spacing rule. With it off, they're 10 pixels; they only show information that's also listed as text in figure 5.</li>
     </ul>
-    <p>We plan to deal with the first two by adding an optional pattern or symbol for each colour, and by reviewing the lighter colours, in a coming release.</p>
   </section>
 
   <section class="sec" aria-labelledby="h-test">
     <h2 id="h-test">How we tested this website</h2>
-    <p>We last tested this website on 29 November 2026. We tested every page of the site, in light and dark mode:</p>
+    <p>We last tested this website on 4 December 2026. We tested every page of the site, in light and dark mode:</p>
     <ul>
       <li>with the automated axe-core tool, against WCAG 2.2 A and AA. Every page passes with no serious or critical problems</li>
       <li>with a keyboard only: every control can be reached and used, focus is always visible, and nothing covers it</li>
       <li>on simulated phone screens 320 and 390 pixels wide, including tapping tooltips</li>
       <li>with simulations of deuteranopia, protanopia and tritanopia, to check that the colours used together can be told apart</li>
+      <li>by measuring the contrast of every layer colour, its edge and its symbol</li>
     </ul>
-    <p>Every proposed change to the website is now checked automatically for accessibility problems, and for pages wider than a phone screen, before it can be published.</p>
+    <p>Every proposed change to the website is checked automatically for accessibility problems, and for pages wider than a phone screen, before it can be published: in Chromium (the engine behind Chrome and Edge), and also in Firefox and WebKit (the engine behind Safari).</p>
   </section>
 
   <section class="sec" aria-labelledby="h-plans">
@@ -104,11 +104,10 @@
     <ul>
       <li>testing with screen readers (VoiceOver, NVDA and JAWS), voice control and screen magnification</li>
       <li>inviting people who use assistive technology, including tenants and residents, to try the atlas and tell us what doesn't work</li>
-      <li>adding a pattern or symbol option for layer colours, so they don't rely on colour alone</li>
-      <li>testing in Safari, Firefox and Edge</li>
+      <li>testing by hand in Safari, Firefox and Edge</li>
       <li>reviewing this statement with each release of the model</li>
     </ul>
-    <p class="meta">This statement was prepared on 29 November 2026. It was last reviewed on 29 November 2026.</p>
+    <p class="meta">This statement was prepared on 29 November 2026. It was last reviewed on 4 December 2026.</p>
   </section>
 </main>
 <script>

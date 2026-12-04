@@ -21,7 +21,15 @@ jobs:
       - name: Install the browser checks
         run: |
           pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
           npm install --no-save axe-core@4
-      - name: Check accessibility and phone widths
-        run: python scripts/check_site.py
+      - name: Check accessibility and phone widths (Chrome and Edge's engine)
+        run: python scripts/check_site.py --browser chromium
+      # Firefox and Safari's engine are new to these checks. They report problems without blocking a
+      # pull request until they've run cleanly for a while; then remove continue-on-error.
+      - name: Check accessibility and phone widths (Firefox)
+        run: python scripts/check_site.py --browser firefox
+        continue-on-error: true
+      - name: Check accessibility and phone widths (Safari's engine, WebKit)
+        run: python scripts/check_site.py --browser webkit
+        continue-on-error: true

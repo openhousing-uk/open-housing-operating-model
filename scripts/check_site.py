@@ -21,7 +21,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-PAGES = ["index.html", "index.html?layer=tsm:theme", "index.html?layer=regulation:changing", "tools.html",
+PAGES = ["index.html", "index.html?layer=tsm:theme", "index.html?layer=regulation:changing",
+         "index.html?layer=ai-impact:route&symbols=1", "tools.html",
          "patterns.html", "pressure.html", "assess.html", "assess.html?mode=product", "data.html", "information.html", "accessibility.html"]
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
@@ -39,13 +40,15 @@ def serve():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--axe", default=str(ROOT / "node_modules" / "axe-core" / "axe.min.js"))
+    ap.add_argument("--browser", choices=["chromium", "firefox", "webkit"], default="chromium",
+                    help="browser engine to test in: chromium (Chrome, Edge), firefox, or webkit (Safari)")
     args = ap.parse_args()
     axe = Path(args.axe).read_text(encoding="utf-8")
     pages = [p for p in PAGES if (SITE / p.split("?")[0]).exists()]
     srv, base = serve()
     problems = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = getattr(pw, args.browser).launch()
         for scheme in ("light", "dark"):
             ctx = browser.new_context(viewport={"width": 1300, "height": 900}, color_scheme=scheme)
             page = ctx.new_page()
@@ -64,7 +67,8 @@ def main():
                 problems += [f"{p} ({scheme}): script error: {e}" for e in errors]
             ctx.close()
         for width in (320, 390):
-            ctx = browser.new_context(viewport={"width": width, "height": 800}, is_mobile=True, has_touch=True)
+            phone = {} if args.browser == "firefox" else {"is_mobile": True}  # Firefox can't emulate a phone, only its width
+            ctx = browser.new_context(viewport={"width": width, "height": 800}, has_touch=True, **phone)
             page = ctx.new_page()
             for p in pages:
                 page.goto(base + p)
@@ -85,7 +89,7 @@ def main():
         for m in problems:
             print("  -", m)
         return 1
-    print(f"Site checks passed: {len(pages)} pages, light and dark, at 1300px, 390px and 320px wide.")
+    print(f"Site checks passed in {args.browser}: {len(pages)} pages, light and dark, at 1300px, 390px and 320px wide.")
     return 0
 
 

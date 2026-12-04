@@ -9,6 +9,8 @@
   --homes:#1f6a5f; --homes-soft:#dcebe7; --enable:#a0600f; --enable-soft:#f3e6d4; --heat:#1f6a5f; --on-heat:#ffffff;
   --p-apply:#1f7a6c; --p-book:#3366b0; --p-pay:#8a5e0b; --p-request:#7d4fae; --p-tell:#b8455f; --p-check:#56687a;
   --l0:#2a7f6f; --l1:#1f5fa8; --l2:#b36aa8; --l3:#c9920f; --l4:#5e4022; --l5:#bf4a1c; --lnone:#c4ccc9; --t1c:#7fb8ab; --t2c:#e0a640; --t3c:#8e2a3f; --q0:#c4501e; --q1:#e9a03b; --q2:#8ec3d9; --q3:#1f5f8b; --lens-bg:#f0ecf7;
+  /* symbol colour on each layer colour: whichever of white or ink contrasts more */
+  --l0k:#fff; --l1k:#fff; --l2k:#17221e; --l3k:#17221e; --l4k:#fff; --l5k:#fff; --lnonek:#17221e; --t1ck:#17221e; --t2ck:#17221e; --t3ck:#fff; --q0k:#fff; --q1k:#17221e; --q2k:#17221e; --q3k:#fff;
   --display:"Literata",Georgia,"Times New Roman",serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -17,12 +19,12 @@
   --bg:#101715; --surface:#17201d; --ink:#e3ebe7; --muted:#97a7a1; --line:#2a3732; --faint:#1f2a26;
   --homes:#6cc2b3; --homes-soft:#1c332e; --enable:#e2a65c; --enable-soft:#372919; --heat:#6cc2b3; --on-heat:#10241f;
   --p-apply:#5fc0ad; --p-book:#7fa8e6; --p-pay:#e2b45a; --p-request:#c49be0; --p-tell:#ec8aa0; --p-check:#a3b4c4;
-  --l0:#5fc0ad; --l1:#6f9ff0; --l2:#e8a0d6; --l3:#f0c45a; --l4:#a98663; --l5:#ff7f50; --lnone:#46524e; --t1c:#5d9c8f; --t2c:#f0d27a; --t3c:#e2675a; --q0:#f47a3c; --q1:#f3cf86; --q2:#a9dcf2; --q3:#3d86c6; --lens-bg:#262036; color-scheme:dark}}
+  --l0:#5fc0ad; --l1:#6f9ff0; --l2:#e8a0d6; --l3:#f0c45a; --l4:#a98663; --l5:#ff7f50; --lnone:#46524e; --t1c:#5d9c8f; --t2c:#f0d27a; --t3c:#e2675a; --q0:#f47a3c; --q1:#f3cf86; --q2:#a9dcf2; --q3:#3d86c6; --lens-bg:#262036; --l0k:#17221e; --l1k:#17221e; --l2k:#17221e; --l3k:#17221e; --l4k:#17221e; --l5k:#17221e; --lnonek:#fff; --t1ck:#17221e; --t2ck:#17221e; --t3ck:#17221e; --q0k:#17221e; --q1k:#17221e; --q2k:#17221e; --q3k:#17221e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#101715; --surface:#17201d; --ink:#e3ebe7; --muted:#97a7a1; --line:#2a3732; --faint:#1f2a26;
   --homes:#6cc2b3; --homes-soft:#1c332e; --enable:#e2a65c; --enable-soft:#372919; --heat:#6cc2b3; --on-heat:#10241f;
   --p-apply:#5fc0ad; --p-book:#7fa8e6; --p-pay:#e2b45a; --p-request:#c49be0; --p-tell:#ec8aa0; --p-check:#a3b4c4;
-  --l0:#5fc0ad; --l1:#6f9ff0; --l2:#e8a0d6; --l3:#f0c45a; --l4:#a98663; --l5:#ff7f50; --lnone:#46524e; --t1c:#5d9c8f; --t2c:#f0d27a; --t3c:#e2675a; --q0:#f47a3c; --q1:#f3cf86; --q2:#a9dcf2; --q3:#3d86c6; --lens-bg:#262036; color-scheme:dark}
+  --l0:#5fc0ad; --l1:#6f9ff0; --l2:#e8a0d6; --l3:#f0c45a; --l4:#a98663; --l5:#ff7f50; --lnone:#46524e; --t1c:#5d9c8f; --t2c:#f0d27a; --t3c:#e2675a; --q0:#f47a3c; --q1:#f3cf86; --q2:#a9dcf2; --q3:#3d86c6; --lens-bg:#262036; --l0k:#17221e; --l1k:#17221e; --l2k:#17221e; --l3k:#17221e; --l4k:#17221e; --l5k:#17221e; --lnonek:#fff; --t1ck:#17221e; --t2ck:#17221e; --t3ck:#17221e; --q0k:#17221e; --q1k:#17221e; --q2k:#17221e; --q3k:#17221e; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
@@ -77,7 +79,7 @@ figcaption{font-size:12px;color:var(--muted);border-top:1px solid var(--faint);p
 .chip[aria-pressed="true"]::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--surface)}
 .chip[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
 .chip:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
-.spb{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:0 4px;border-radius:3px;border:1px dashed var(--muted);color:var(--muted);line-height:1.6;white-space:nowrap;vertical-align:middle;margin-left:4px}
+.spb{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:0 4px;border-radius:3px;border:1px dashed var(--muted);color:var(--muted);line-height:1.6;white-space:nowrap;vertical-align:middle;margin-left:4px}
 .tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;line-height:1.35;padding:7px 10px;border-radius:6px;max-width:300px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .tip small{display:block;opacity:.75;font-size:12px}
 footer{display:grid;gap:10px;font-size:14px;color:var(--muted);max-width:80ch}
