@@ -18,6 +18,8 @@ functions:
     name: Confirm landlord or tenant responsibility
   - code: "11.1.5"
     name: Capture photos and video of reported repairs
+  - code: "11.1.6"
+    name: Identify homes in a defects or warranty period and route reports
 - code: "11.2"
   name: Scheduling & appointments
   activities:
