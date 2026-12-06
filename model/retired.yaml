@@ -4,14 +4,4 @@
 #   name: Old activity name
 #   retired_in: "0.2.0"
 #   reason: Merged into 11.3.2
-retired:
-- code: "S11"
-  name: Fix problems in my new home
-  retired_in: "0.4.0"
-  reason: >-
-    Merged into S08 Repair my home. From the resident's point of view a defect in a new home is a repair,
-    and the journey should be the same; whether the home is in its defects period is decided at triage (11.1.6).
-- code: "S11.1"
-  name: Fix problems in my new home
-  retired_in: "0.4.0"
-  reason: Merged into S08.1 Repair my home, which now also uses 15.7.2 and 15.7.3
+retired: []
