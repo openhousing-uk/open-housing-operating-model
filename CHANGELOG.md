@@ -54,6 +54,12 @@ All notable changes to the model are recorded here. Versions follow the rules in
 - **Assess:** product coverage now handles several products. Add, rename and remove products, and rate one at a time. The results combine them (the best support any product gives), with a new Figure A3 comparing every product function by function and filters for gaps and overlaps. You can also view the results for one product. Downloads gain a `product` column, and older single-product saves and CSVs still load.
 - **Assess:** add a product by typing its name and selecting Add product, rather than getting a numbered placeholder. Each product has its own colour. While you rate, a bar stays at the top of the screen showing which product you're rating, with a quick way to switch, and the function list is edged in that product's colour.
 
+**Information model**
+- New `information/` folder: the 28 main records a housing association keeps, in seven groups, each mapped to the HACT UK Housing Data Standard (v3.5) as covered in detail (19), in part (8) or not at all (1). A matrix of which functions create, read and update each record, mapped so far for one flow, void to re-let (19 functions). The build works out the handoffs: in void to re-let, records change hands 16 times between 6 function areas.
+- New tool page, **Information model**: the records and their HACT coverage, the void to re-let matrix, the handoffs, and how far the HACT standard reaches. Downloads on the Data page.
+- `.github/CODEOWNERS` has entries for the information model and the data standards layer, ready for a data steward.
+- New layer `data-standards` v2026.11: where HACT has a data exchange for the work, where it covers neighbouring work, and where there's no sector standard, built from a crosswalk of HACT's 64 exchanges to the model's functions.
+
 **Model**
 - Function 17.6 Communications has six new activities (17.6.5 to 17.6.10): planning communications for service changes and rent increases, writing and reviewing resident letters and templates, awareness campaigns, communicating during major incidents, measuring whether communications worked, and brand. Seven requests now link to them, including S14.3 Understand my rent increase and S20.3 Respond to a major works consultation. 673 activities.
 

@@ -1,0 +1,21 @@
+# Flows: a sequence of functions that together deliver one outcome, used to show where records pass
+# from one part of the organisation to another. The matrix covers every function in these flows.
+
+flows:
+- id: void-to-relet
+  name: Void to re-let
+  summary: From a tenant giving notice to a new tenant settled in the home.
+  stages:
+  - name: End of tenancy
+    functions: ["03.1"]
+  - name: Void works
+    functions: ["03.2", "03.4", "12.8", "03.3"]
+  - name: Ready to let
+    functions: ["03.5", "13.2", "07.8"]
+  - name: Letting
+    functions: ["02.1", "02.2", "02.3", "02.4"]
+  - name: New tenancy
+    functions: ["02.5", "07.2", "07.1", "02.6"]
+  - name: Learning
+    functions: ["03.6"]
+  supporting: ["01.4", "07.7"]

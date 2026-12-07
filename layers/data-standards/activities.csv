@@ -1,0 +1,674 @@
+code,activity,coverage,hact_area
+01.1.1,Answer and triage inbound calls,exchange,people
+01.1.2,Log and route service requests,exchange,people
+01.1.3,Resolve enquiries at first point of contact,exchange,people
+01.1.4,Manage call-back and missed contact queues,exchange,people
+01.1.5,Forecast call volumes and staffing,exchange,people
+01.2.1,Manage customer portal registration and verification,nearby,none
+01.2.2,Monitor and respond to web chat and messaging,nearby,none
+01.2.3,Maintain online forms and self-service content,nearby,none
+01.2.4,Analyse portal usage and drop-off,nearby,none
+01.3.1,Triage the shared mailbox,nearby,none
+01.3.2,Draft and send responses to written enquiries,nearby,none
+01.3.3,Track correspondence against response targets,nearby,none
+01.3.4,Scan and index incoming documents,nearby,none
+01.4.1,Verify identity of customers and representatives,exchange,people
+01.4.2,Maintain household and contact records,exchange,people
+01.4.3,Record vulnerabilities and reasonable adjustments,exchange,people
+01.4.4,Manage consent and communication preferences,exchange,people
+01.5.1,Run reception and drop-in sessions,nearby,none
+01.5.2,Book appointments with specialist officers,nearby,none
+01.5.3,Process post and documents received,nearby,none
+01.5.4,Visit customers unable to use other channels,nearby,none
+01.6.1,Triage out-of-hours emergencies,nearby,none
+01.6.2,Dispatch emergency contractors,nearby,none
+01.6.3,Hand over overnight incidents to day teams,nearby,none
+01.7.1,Arrange interpreters and translation,exchange,people
+01.7.2,Provide information in accessible formats,exchange,people
+01.7.3,Maintain accessible communication standards,exchange,people
+01.8.1,Run transactional satisfaction surveys,exchange,feedback
+01.8.2,Analyse contact drivers and failure demand,exchange,feedback
+01.8.3,Report customer service performance,exchange,feedback
+01.8.4,Record and share compliments and feedback,exchange,feedback
+02.1.1,Receive and process local authority nominations,exchange,people
+02.1.2,Assess housing applications and eligibility,exchange,people
+02.1.3,Maintain the housing register,exchange,people
+02.1.4,Review and close inactive applications,exchange,people
+02.2.1,Prepare property adverts,exchange,people
+02.2.2,Publish properties on choice-based lettings schemes,exchange,people
+02.2.3,Shortlist applicants against the allocations policy,exchange,people
+02.2.4,Verify bidder priority and banding,exchange,people
+02.3.1,Verify applicant identity and right to rent,exchange,several
+02.3.2,Carry out affordability and income checks,exchange,several
+02.3.3,Assess support needs and tenancy readiness,exchange,several
+02.3.4,Obtain references and previous landlord history,exchange,several
+02.4.1,Arrange accompanied viewings,exchange,people
+02.4.2,Make and record formal offers,exchange,people
+02.4.3,Manage refusals and re-offers,exchange,people
+02.4.4,Handle offer appeals and reviews,exchange,people
+02.5.1,Prepare tenancy agreement and welcome pack,exchange,people
+02.5.2,Conduct sign-up meeting,exchange,people
+02.5.3,Set up rent account and payment method,exchange,people
+02.5.4,Notify utilities and council tax of new tenancy,exchange,people
+02.6.1,Carry out new tenancy visit,nearby,none
+02.6.2,Resolve early tenancy issues,nearby,none
+02.6.3,Check new tenant satisfaction after six weeks,nearby,none
+02.7.1,Process mutual exchange applications,nearby,none
+02.7.2,Inspect properties for mutual exchange,nearby,none
+02.7.3,Manage internal transfer and management move requests,nearby,none
+02.7.4,Carry out exchange checks with other landlords,nearby,none
+02.8.1,Maintain allocations and lettings policy,nearby,none
+02.8.2,Monitor relet times and lettings outcomes,nearby,none
+02.8.3,Agree and review local lettings plans,nearby,none
+03.1.1,Receive and acknowledge notice to end tenancy,nearby,none
+03.1.2,Carry out pre-termination inspection,nearby,none
+03.1.3,Agree recharges and clearance with outgoing tenant,nearby,none
+03.1.4,Collect keys and confirm end of tenancy,nearby,none
+03.2.1,Inspect empty property,exchange,homes
+03.2.2,Specify works against the lettable standard,exchange,homes
+03.2.3,Estimate void works cost,exchange,homes
+03.3.1,Raise and issue void works orders,nearby,none
+03.3.2,Monitor contractor progress on voids,nearby,none
+03.3.3,Manage major void works,nearby,none
+03.3.4,Agree variations to void works,nearby,none
+03.4.1,Complete void gas and electrical safety checks,nearby,none
+03.4.2,Commission asbestos surveys for void works,nearby,none
+03.4.3,Secure empty properties,nearby,none
+03.4.4,Clear items left in empty homes,nearby,none
+03.5.1,Carry out post-works void inspection,nearby,none
+03.5.2,Confirm lettable standard and hand over to lettings,nearby,none
+03.5.3,Update property attributes and EPC data,nearby,none
+03.5.4,Manage void utility accounts and meter readings,nearby,none
+03.5.5,Notify council tax of empty periods,nearby,none
+03.6.1,Track void durations and costs,exchange,people
+03.6.2,Analyse void causes and recurring defects,exchange,people
+03.6.3,Report rent loss from voids,exchange,people
+03.6.4,Agree void targets with contractors,exchange,people
+04.1.1,Manage starter tenancy reviews,nearby,none
+04.1.2,Manage fixed-term tenancy reviews,nearby,none
+04.1.3,Extend or end probationary tenancies,nearby,none
+04.1.4,Maintain tenancy agreement templates,nearby,none
+04.2.1,Process succession requests,exchange,money
+04.2.2,Process assignments and joint-to-sole changes,exchange,money
+04.2.3,Update household composition,exchange,money
+04.2.4,Approve lodgers and subletting of rooms,exchange,money
+04.3.1,Investigate tenancy breaches,nearby,none
+04.3.2,Issue warnings and agreements,nearby,none
+04.3.3,Serve notices for breach,nearby,none
+04.3.4,Prepare breach cases for court,nearby,none
+04.4.1,Investigate subletting and fraud referrals,nearby,none
+04.4.2,Carry out tenancy audits,nearby,none
+04.4.3,Recover unlawfully occupied properties,nearby,none
+04.4.4,Run data-matching exercises,nearby,none
+04.5.1,Process requests for tenant alterations,nearby,none
+04.5.2,Process pet and parking permissions,nearby,none
+04.5.3,Inspect completed tenant alterations,nearby,none
+04.5.4,Remove unauthorised alterations,nearby,none
+04.6.1,Investigate suspected abandonment,nearby,none
+04.6.2,End tenancies following a death,nearby,none
+04.6.3,Liaise with next of kin and executors,nearby,none
+04.6.4,Clear and secure the property,nearby,none
+04.7.1,Plan patch officer caseloads,nearby,none
+04.7.2,Carry out tenancy visits,nearby,none
+04.7.3,Record visit outcomes and household data,nearby,none
+04.7.4,Provide tenancy advice and information,nearby,none
+04.8.1,Obtain possession orders,nearby,none
+04.8.2,Apply for bailiff warrants,nearby,none
+04.8.3,Carry out eviction and secure the property,nearby,none
+05.1.1,Carry out scheduled estate inspections,none,none
+05.1.2,Record and action estate defects,none,none
+05.1.3,Run resident estate walkabouts,none,none
+05.1.4,Publish estate inspection results to residents,none,none
+05.2.1,Schedule communal cleaning,none,none
+05.2.2,Monitor cleaning quality,none,none
+05.2.3,Manage caretaking rotas,none,none
+05.2.4,Arrange deep cleans and graffiti removal,none,none
+05.3.1,Schedule grounds maintenance,none,none
+05.3.2,Monitor grounds contractor quality,none,none
+05.3.3,Manage tree surveys and works,none,none
+05.4.1,Manage bin stores and waste contracts,none,none
+05.4.2,Remove fly-tipping and bulky items,none,none
+05.4.3,Recharge waste removal costs,none,none
+05.5.1,Manage community room bookings,none,none
+05.5.2,Maintain communal facilities,none,none
+05.5.3,Manage door entry and fob access,none,none
+05.5.4,Inspect play areas,none,none
+05.6.1,Manage garage lettings,none,none
+05.6.2,Manage parking permits and enforcement,none,none
+05.6.3,Remove abandoned vehicles,none,none
+05.6.4,Manage visitor parking,none,none
+05.7.1,Log pest control requests,none,none
+05.7.2,Arrange pest treatments,none,none
+05.7.3,Prevent recurring infestations,none,none
+05.8.1,Identify community needs,none,none
+05.8.2,Deliver community projects and grants,none,none
+05.8.3,Manage local partnerships,none,none
+05.8.4,Measure social value,none,none
+05.8.5,Apply for external community funding,none,none
+06.1.1,Receive and log ASB reports,nearby,none
+06.1.2,Risk-assess victims and cases,nearby,none
+06.1.3,Categorise cases and set response targets,nearby,none
+06.1.4,Close cases and record outcomes,nearby,none
+06.2.1,Gather evidence and witness statements,nearby,none
+06.2.2,Interview alleged perpetrators,nearby,none
+06.2.3,Review noise monitoring and CCTV evidence,nearby,none
+06.2.4,Maintain case action plans,nearby,none
+06.3.1,Agree support plans with victims,nearby,none
+06.3.2,Keep complainants updated,nearby,none
+06.3.3,Refer to victim support services,nearby,none
+06.3.4,Survey complainant satisfaction,nearby,none
+06.4.1,Issue warning letters,nearby,none
+06.4.2,Agree acceptable behaviour contracts,nearby,none
+06.4.3,Arrange mediation,nearby,none
+06.4.4,Carry out joint visits with police,nearby,none
+06.5.1,Apply for injunctions,nearby,none
+06.5.2,Seek closure orders,nearby,none
+06.5.3,Pursue possession on ASB grounds,nearby,none
+06.5.4,Monitor and enforce court orders,nearby,none
+06.6.1,Attend community safety partnership meetings,nearby,none
+06.6.2,Share information with police and council,nearby,none
+06.6.3,Manage ASB case reviews,nearby,none
+06.6.4,Coordinate with youth services and community groups,nearby,none
+06.7.1,Respond to hate crime reports,exchange,people
+06.7.2,Respond to domestic abuse disclosures,exchange,people
+06.7.3,Arrange management transfers and sanctuary measures,exchange,people
+06.7.4,Refer high-risk cases to MARAC,exchange,people
+07.1.1,Post rent and service charge debits,exchange,several
+07.1.2,Allocate payments to accounts,exchange,several
+07.1.3,Process adjustments and refunds,exchange,several
+07.1.4,Reconcile rent accounts,exchange,several
+07.2.1,Set up direct debits,nearby,none
+07.2.2,Manage payment cards and channels,nearby,none
+07.2.3,Process failed payments,nearby,none
+07.2.4,Monitor payment channel costs,nearby,none
+07.3.1,Identify tenants at risk before arrears build,exchange,several
+07.3.2,Contact new tenants at risk,exchange,several
+07.3.3,Run predictive arrears analysis,exchange,several
+07.3.4,Support residents moving onto Universal Credit,exchange,several
+07.4.1,Contact tenants in arrears,exchange,money
+07.4.2,Agree repayment arrangements,exchange,money
+07.4.3,Monitor arrangements,exchange,money
+07.4.4,Escalate arrears cases,exchange,money
+07.4.5,Segment arrears caseloads and prioritise contact,exchange,money
+07.5.1,Verify Universal Credit housing costs,nearby,none
+07.5.2,Apply for managed payments to landlord,nearby,none
+07.5.3,Reconcile Housing Benefit schedules,nearby,none
+07.5.4,Process third-party deductions,nearby,none
+07.5.5,Challenge Housing Benefit overpayments,nearby,none
+07.6.1,Serve notices for arrears,nearby,none
+07.6.2,Prepare possession claims,nearby,none
+07.6.3,Attend court hearings,nearby,none
+07.6.4,Enforce suspended possession orders,nearby,none
+07.7.1,Pursue former tenant arrears,nearby,none
+07.7.2,Raise and collect recharges,nearby,none
+07.7.3,Write off irrecoverable debt,nearby,none
+07.7.4,Instruct debt collection agencies,nearby,none
+07.8.1,Calculate annual rent increase,nearby,none
+07.8.2,Apply rent standard and caps,nearby,none
+07.8.3,Issue rent increase notices,nearby,none
+07.8.4,Set rents for new lettings,nearby,none
+07.9.1,Calculate service charge estimates,exchange,money
+07.9.2,Reconcile estimates with actuals,exchange,money
+07.9.3,Issue service charge statements and credits,exchange,money
+07.9.4,Identify service charges eligible for Housing Benefit,exchange,money
+08.1.1,Carry out benefit checks,exchange,people
+08.1.2,Support benefit applications,exchange,people
+08.1.3,Provide budgeting advice,exchange,people
+08.1.4,Refer to debt advice services,exchange,people
+08.1.5,Administer hardship funds,exchange,people
+08.1.6,Provide fuel vouchers,exchange,people
+08.1.7,Advise on energy use,exchange,people
+08.1.8,Run financial inclusion campaigns,exchange,people
+08.1.9,Promote home contents insurance,exchange,people
+08.2.1,Identify and raise safeguarding concerns,exchange,people
+08.2.2,Make safeguarding referrals,exchange,people
+08.2.3,Manage safeguarding cases,exchange,people
+08.2.4,Train colleagues on safeguarding,exchange,people
+08.3.1,Assess support needs,exchange,several
+08.3.2,Maintain support plans,exchange,several
+08.3.3,Coordinate with health and social care,exchange,several
+08.3.4,Review vulnerability records,exchange,several
+08.4.1,Deliver employment support,nearby,none
+08.4.2,Run training and digital inclusion programmes,nearby,none
+08.4.3,Manage resident apprenticeships,nearby,none
+08.4.4,Track employment outcomes,nearby,none
+08.5.1,Respond to mental health crises,exchange,several
+08.5.2,Coordinate multi-agency support,exchange,several
+08.5.3,Refer to specialist services,exchange,several
+08.5.4,Hold multi-agency case conferences,exchange,several
+08.6.1,Identify hoarding cases,nearby,none
+08.6.2,Agree hoarding intervention plans,nearby,none
+08.6.3,Coordinate clearance and support,nearby,none
+08.7.1,Receive adaptation requests and OT assessments,nearby,none
+08.7.2,Approve and order adaptations,nearby,none
+08.7.3,Install minor adaptations,nearby,none
+08.7.4,Manage Disabled Facilities Grant cases,nearby,none
+08.7.5,Inspect completed adaptations,nearby,none
+09.1.1,Carry out wellbeing checks,nearby,none
+09.1.2,Manage scheme communal facilities,nearby,none
+09.1.3,Run social activities,nearby,none
+09.1.4,Carry out scheme health and safety checks,nearby,none
+09.2.1,Manage referrals to supported schemes,exchange,people
+09.2.2,Deliver key working and support plans,exchange,people
+09.2.3,Plan move-on,exchange,people
+09.2.4,Assess referral risk and suitability,exchange,people
+09.3.1,Manage commissioned support contracts,exchange,people
+09.3.2,Report outcomes to commissioners,exchange,people
+09.3.3,Bid for support contracts,exchange,people
+09.4.1,Monitor alarm calls,nearby,none
+09.4.2,Install and maintain telecare equipment,nearby,none
+09.4.3,Respond to alarm activations,nearby,none
+09.4.4,Migrate alarm equipment to digital lines,nearby,none
+09.5.1,Coordinate with care providers,exchange,people
+09.5.2,Manage extra care allocations,exchange,people
+09.5.3,Manage care and support charges,exchange,people
+09.5.4,Review care quality with providers,exchange,people
+09.6.1,Oversee managing agents,nearby,none
+09.6.2,Audit managing agent compliance,nearby,none
+09.6.3,Manage leases with support providers,nearby,none
+09.7.1,Evidence enhanced Housing Benefit claims,nearby,none
+09.7.2,Maintain exempt accommodation standards,nearby,none
+09.7.3,Report to local authorities,nearby,none
+09.7.4,Evidence the support provided,nearby,none
+10.1.1,Market shared ownership homes,nearby,none
+10.1.2,Assess purchaser eligibility,nearby,none
+10.1.3,Progress sales,nearby,none
+10.1.4,Complete sales,nearby,none
+10.1.5,Respond to sales enquiries,nearby,none
+10.2.1,Process staircasing applications,nearby,none
+10.2.2,Arrange valuations,nearby,none
+10.2.3,Complete staircasing transactions,nearby,none
+10.2.4,Calculate staircasing premiums,nearby,none
+10.3.1,Manage resales and nominations,nearby,none
+10.3.2,Process lease extensions,nearby,none
+10.3.3,Respond to enfranchisement claims,nearby,none
+10.4.1,Respond to leasehold enquiries,exchange,money
+10.4.2,Issue pre-sale information packs,exchange,money
+10.4.3,Process leaseholder consents,exchange,money
+10.4.4,Investigate lease breaches,exchange,money
+10.5.1,Issue notices of intention,nearby,none
+10.5.2,Consider leaseholder observations,nearby,none
+10.5.3,Issue estimates and award notices,nearby,none
+10.5.4,Consult on long-term agreements,nearby,none
+10.6.1,Prepare leasehold service charge budgets,exchange,money
+10.6.2,Issue service charge demands,exchange,money
+10.6.3,Respond to service charge challenges,exchange,money
+10.6.4,Collect ground rent,exchange,money
+10.6.5,Pursue leasehold arrears,exchange,money
+10.6.6,Pursue forfeiture,exchange,money
+10.6.7,Prepare year-end service charge accounts,exchange,money
+10.7.1,Recover remediation costs,nearby,none
+10.7.2,Issue building safety information,nearby,none
+10.7.3,Apply leaseholder protections,nearby,none
+10.7.4,Respond to leaseholder building safety queries,nearby,none
+10.8.1,Receive and acknowledge Right to Buy and Right to Acquire applications,nearby,none
+10.8.2,Check eligibility and calculate discount,nearby,none
+10.8.3,Arrange valuations for Right to Buy sales,nearby,none
+10.8.4,Issue offer notices,nearby,none
+10.8.5,Complete Right to Buy and Right to Acquire sales,nearby,none
+10.8.6,Recover discount on early resale,nearby,none
+10.9.1,Market homes for outright sale,nearby,none
+10.9.2,Progress outright sales,nearby,none
+10.9.3,Let Rent to Buy homes,nearby,none
+10.9.4,Manage Rent to Buy purchase options,nearby,none
+11.1.1,Take repair reports,exchange,homes
+11.1.2,Diagnose repair and determine trade,exchange,homes
+11.1.3,Assign priority and target time,exchange,homes
+11.1.4,Confirm landlord or tenant responsibility,exchange,homes
+11.1.5,Capture photos and video of reported repairs,exchange,homes
+11.2.1,Book repair appointments,exchange,homes
+11.2.2,Optimise operative schedules,exchange,homes
+11.2.3,Send appointment reminders,exchange,homes
+11.2.4,Rearrange missed appointments,exchange,homes
+11.3.1,Attend and complete repairs,exchange,homes
+11.3.2,Order materials and manage van stock,exchange,homes
+11.3.3,Raise follow-on works,exchange,homes
+11.3.4,Record job completion,exchange,homes
+11.3.5,Monitor operative productivity,exchange,homes
+11.4.1,Make safe emergency repairs,exchange,homes
+11.4.2,Monitor emergency response times,exchange,homes
+11.4.3,Manage major incidents such as floods and fires,exchange,homes
+11.4.4,Arrange temporary accommodation during major incidents,exchange,homes
+11.5.1,Triage damp and mould reports,nearby,none
+11.5.2,Inspect and diagnose cause,nearby,none
+11.5.3,Complete remedial works,nearby,none
+11.5.4,Monitor against Awaab's Law timescales,nearby,none
+11.5.5,Keep residents updated throughout damp cases,nearby,none
+11.6.1,Receive pre-action protocol letters,nearby,none
+11.6.2,Inspect and schedule disrepair works,nearby,none
+11.6.3,Manage claims to settlement,nearby,none
+11.6.4,Analyse root causes of disrepair claims,nearby,none
+11.7.1,Issue works orders to contractors,exchange,homes
+11.7.2,Validate contractor invoices against schedule of rates,exchange,homes
+11.7.3,Monitor contractor KPIs,exchange,homes
+11.7.4,Approve subcontractors,exchange,homes
+11.8.1,Carry out post-inspections,exchange,homes
+11.8.2,Manage recalls and right-first-time,exchange,homes
+11.8.3,Collect repairs satisfaction,exchange,homes
+11.8.4,Analyse repeat repairs,exchange,homes
+11.9.1,Identify rechargeable repairs,nearby,none
+11.9.2,Calculate and raise recharges,nearby,none
+11.9.3,Recover recharge debts,nearby,none
+12.1.1,Schedule annual gas safety checks,exchange,homes
+12.1.2,Manage access and no-access process,exchange,homes
+12.1.3,Record gas safety certificates,exchange,homes
+12.1.4,Manage gas servicing contractor,exchange,homes
+12.1.5,Carry out gas cappings and uncappings,exchange,homes
+12.2.1,Schedule electrical installation testing,exchange,homes
+12.2.2,Action electrical remedial works,exchange,homes
+12.2.3,Test communal electrics,exchange,homes
+12.2.4,Record electrical certificates,exchange,homes
+12.3.1,Commission fire risk assessments,nearby,none
+12.3.2,Action fire risk assessment recommendations,nearby,none
+12.3.3,Inspect fire doors,nearby,none
+12.3.4,Maintain fire alarms and emergency lighting,nearby,none
+12.3.5,Maintain fire-stopping and compartmentation,nearby,none
+12.4.1,Maintain asbestos register,exchange,homes
+12.4.2,Commission asbestos surveys,exchange,homes
+12.4.3,Manage asbestos removal,exchange,homes
+12.4.4,Re-inspect asbestos-containing materials,exchange,homes
+12.5.1,Commission legionella risk assessments,nearby,none
+12.5.2,Carry out water temperature monitoring,nearby,none
+12.5.3,Manage water hygiene remedial actions,nearby,none
+12.5.4,Inspect and clean water tanks,nearby,none
+12.6.1,Schedule LOLER inspections,nearby,none
+12.6.2,Manage lift servicing and breakdowns,nearby,none
+12.6.3,Action lift inspection findings,nearby,none
+12.6.4,Service stairlifts and hoists,nearby,none
+12.7.1,Register higher-risk buildings,exchange,homes
+12.7.2,Maintain safety case reports,exchange,homes
+12.7.3,Maintain golden thread information,exchange,homes
+12.7.4,Run resident engagement for higher-risk buildings,exchange,homes
+12.7.5,Submit mandatory occurrence reports,exchange,homes
+12.8.1,Install and test smoke and carbon monoxide alarms,nearby,none
+12.8.2,Record alarm compliance,nearby,none
+12.8.3,Fit alarms in empty homes before letting,nearby,none
+12.9.1,Carry out HHSRS assessments,nearby,none
+12.9.2,Remedy category 1 hazards,nearby,none
+12.9.3,Train colleagues on hazard identification,nearby,none
+12.10.1,Maintain compliance data and certificates,exchange,homes
+12.10.2,Report compliance to board,exchange,homes
+12.10.3,Audit compliance contractors,exchange,homes
+12.10.4,Investigate compliance failures,exchange,homes
+13.1.1,Plan stock condition surveys,exchange,homes
+13.1.2,Carry out stock condition surveys,exchange,homes
+13.1.3,Validate and load survey data,exchange,homes
+13.1.4,Commission specialist structural surveys,exchange,homes
+13.2.1,Maintain asset register and attributes,exchange,several
+13.2.2,Maintain component lifecycle data,exchange,several
+13.2.3,Maintain property hierarchy,exchange,several
+13.2.4,Monitor property data quality,exchange,several
+13.3.1,Develop 30-year investment plan,exchange,homes
+13.3.2,Prioritise investment programmes,exchange,homes
+13.3.3,Model investment scenarios,exchange,homes
+13.3.4,Align investment plan with financial plan,exchange,homes
+13.4.1,Programme planned component replacements,exchange,homes
+13.4.2,Consult residents on planned works,exchange,homes
+13.4.3,Manage planned works contractors,exchange,homes
+13.4.4,Hand over completed planned works,exchange,homes
+13.4.5,Carry out pre-works surveys,exchange,homes
+13.5.1,Schedule cyclical decorations,exchange,homes
+13.5.2,Schedule gutter clearance and roof inspections,exchange,homes
+13.6.1,Assess energy performance,exchange,reporting
+13.6.2,Plan retrofit programmes,exchange,reporting
+13.6.3,Bid for decarbonisation funding,exchange,reporting
+13.6.4,Monitor post-retrofit performance,exchange,reporting
+13.6.5,Engage residents on retrofit,exchange,reporting
+13.7.1,Evaluate asset performance,nearby,none
+13.7.2,Identify homes for disposal or regeneration,nearby,none
+13.7.3,Maintain asset management strategy,nearby,none
+13.7.4,Carry out option appraisals for poor-performing homes,nearby,none
+13.8.1,Develop regeneration masterplans,nearby,none
+13.8.2,Consult residents on regeneration,nearby,none
+13.8.3,Manage decanting and rehousing,nearby,none
+13.8.4,Manage leaseholder buybacks,nearby,none
+13.9.1,Appraise stock acquisitions,nearby,none
+13.9.2,Manage property disposals,nearby,none
+13.9.3,Manage stock transfers,nearby,none
+13.10.1,Let commercial units,nearby,none
+13.10.2,Manage commercial leases,nearby,none
+13.10.3,Collect commercial rent and charges,nearby,none
+13.10.4,Arrange repairs to commercial property,nearby,none
+14.1.1,Receive and log complaints,exchange,feedback
+14.1.2,Acknowledge and assess complaints,exchange,feedback
+14.1.3,Investigate stage 1 complaints,exchange,feedback
+14.1.4,Issue stage 1 responses,exchange,feedback
+14.1.5,Agree complaint extensions with residents,exchange,feedback
+14.2.1,Review escalation requests,exchange,feedback
+14.2.2,Investigate stage 2 complaints,exchange,feedback
+14.2.3,Issue final responses,exchange,feedback
+14.3.1,Respond to Ombudsman information requests,exchange,feedback
+14.3.2,Implement Ombudsman determinations,exchange,feedback
+14.3.3,Publish self-assessment against the Complaint Handling Code,exchange,feedback
+14.4.1,Calculate compensation,exchange,feedback
+14.4.2,Approve and pay remedies,exchange,feedback
+14.4.3,Track remedy actions,exchange,feedback
+14.4.4,Record goodwill payments,exchange,feedback
+14.5.1,Analyse complaint themes,exchange,feedback
+14.5.2,Implement service improvements,exchange,feedback
+14.5.3,Report learning to board,exchange,feedback
+14.5.4,Track improvement actions to completion,exchange,feedback
+14.6.1,Recruit involved residents,nearby,none
+14.6.2,Support resident panels and scrutiny groups,nearby,none
+14.6.3,Run resident consultations,nearby,none
+14.6.4,Respond to scrutiny recommendations,nearby,none
+14.6.5,Report the impact of resident involvement,nearby,none
+14.7.1,Run TSM perception survey,exchange,feedback
+14.7.2,Calculate TSM results,exchange,feedback
+14.7.3,Publish TSM results,exchange,feedback
+14.7.4,Analyse drivers of satisfaction,exchange,feedback
+14.8.1,Log MP and councillor enquiries,nearby,none
+14.8.2,Respond to member enquiries,nearby,none
+14.9.1,Maintain and publish the information publication scheme,nearby,none
+14.9.2,"Receive, log and acknowledge tenant information requests",nearby,none
+14.9.3,Locate and collate requested information,nearby,none
+14.9.4,Assess requests against refusal grounds,nearby,none
+14.9.5,Redact and issue responses within 30 days,nearby,none
+14.9.6,Review challenges to information decisions,nearby,none
+14.9.7,Report information request volumes and timeliness,nearby,none
+15.1.1,Identify development sites,nearby,none
+15.1.2,Carry out site due diligence,nearby,none
+15.1.3,Negotiate land acquisitions,nearby,none
+15.2.1,Build financial appraisals,nearby,none
+15.2.2,Seek investment committee approval,nearby,none
+15.2.3,Manage scheme budgets,nearby,none
+15.3.1,Appoint design teams,nearby,none
+15.3.2,Submit planning applications,nearby,none
+15.3.3,Develop employer's requirements,nearby,none
+15.4.1,Bid for grant funding,nearby,none
+15.4.2,Manage grant claims and milestones,nearby,none
+15.4.3,Prepare for grant compliance audits,nearby,none
+15.5.1,Procure build contractors,nearby,none
+15.5.2,Manage construction contracts,nearby,none
+15.5.3,Monitor build quality through clerk of works,nearby,none
+15.6.1,Negotiate Section 106 package deals,nearby,none
+15.6.2,Manage joint ventures,nearby,none
+15.7.1,Manage practical completion and handover,exchange,homes
+15.7.2,Manage defects liability period,exchange,homes
+15.7.3,Manage new home warranty claims,exchange,homes
+15.7.4,Prepare new homes for first let,exchange,homes
+15.8.1,Report development pipeline,exchange,homes
+15.8.2,Carry out post-occupancy evaluation,exchange,homes
+16.1.1,Plan board and committee cycles,nearby,none
+16.1.2,Prepare and circulate board papers,nearby,none
+16.1.3,Minute meetings and track actions,nearby,none
+16.1.4,Recruit and appraise board members,nearby,none
+16.2.1,Self-assess against regulatory standards,exchange,reporting
+16.2.2,Prepare for regulatory inspection,exchange,reporting
+16.2.3,Submit regulatory returns,exchange,reporting
+16.2.4,Maintain regulatory compliance register,exchange,reporting
+16.3.1,Maintain strategic and operational risk registers,exchange,reporting
+16.3.2,Run risk workshops,exchange,reporting
+16.3.3,Report risk to audit committee,exchange,reporting
+16.4.1,Agree internal audit plan,exchange,reporting
+16.4.2,Coordinate audits,exchange,reporting
+16.4.3,Track audit actions,exchange,reporting
+16.5.1,Map assurance across the three lines,exchange,reporting
+16.5.2,Report assurance to board,exchange,reporting
+16.6.1,Assess against the code of governance,nearby,none
+16.6.2,Maintain standing orders and delegations,nearby,none
+16.6.3,Manage declarations of interest,nearby,none
+16.7.1,Maintain statutory registers,nearby,none
+16.7.2,File statutory returns,nearby,none
+16.7.3,Manage group structure and subsidiaries,nearby,none
+16.8.1,Investigate whistleblowing concerns,nearby,none
+16.8.2,Maintain fraud register,nearby,none
+16.8.3,Report fraud to the regulator,nearby,none
+17.1.1,Develop corporate strategy,nearby,none
+17.1.2,Prepare annual business plan,nearby,none
+17.1.3,Develop directorate service plans,nearby,none
+17.2.1,Define KPIs,exchange,several
+17.2.2,Produce performance reports,exchange,several
+17.2.3,Run performance reviews,exchange,several
+17.2.4,Benchmark against peers,exchange,several
+17.3.1,Maintain reporting dashboards,exchange,several
+17.3.2,Analyse customer and stock data,exchange,several
+17.3.3,Produce insight reports,exchange,several
+17.4.1,Produce VfM metrics,nearby,none
+17.4.2,Prepare VfM statement,nearby,none
+17.4.3,Identify efficiency opportunities,nearby,none
+17.5.1,Manage transformation portfolio,nearby,none
+17.5.2,Run business case process,nearby,none
+17.5.3,Track benefits realisation,nearby,none
+17.6.1,Produce resident newsletters and communications,exchange,reporting
+17.6.2,Manage website content,exchange,reporting
+17.6.3,Manage social media,exchange,reporting
+17.6.4,Run internal communications,exchange,reporting
+17.6.5,Plan communications for service changes and rent increases,exchange,reporting
+17.6.6,"Write and review resident letters, notices and templates",exchange,reporting
+17.6.7,Run resident awareness campaigns,exchange,reporting
+17.6.8,Communicate with residents during major incidents,exchange,reporting
+17.6.9,Measure whether communications reached and were understood,exchange,reporting
+17.6.10,Manage brand and visual identity,exchange,reporting
+17.7.1,Respond to media enquiries,nearby,none
+17.7.2,Manage reputational incidents,nearby,none
+17.7.3,Engage stakeholders and politicians,nearby,none
+18.1.1,Maintain long-term financial plan,nearby,none
+18.1.2,Run stress testing and mitigation plans,nearby,none
+18.1.3,Prepare annual budget,nearby,none
+18.1.4,Monitor golden rules and covenants,nearby,none
+18.2.1,Produce monthly management accounts,nearby,none
+18.2.2,Run budget monitoring with managers,nearby,none
+18.2.3,Forecast outturn,nearby,none
+18.3.1,Close month-end ledgers,exchange,reporting
+18.3.2,Prepare statutory accounts,exchange,reporting
+18.3.3,Coordinate external audit,exchange,reporting
+18.3.4,Prepare SORP disclosures,exchange,reporting
+18.4.1,Process supplier invoices,exchange,homes
+18.4.2,Match invoices to purchase orders,exchange,homes
+18.4.3,Run supplier payment runs,exchange,homes
+18.4.4,Maintain supplier records,exchange,homes
+18.5.1,Raise sundry invoices,nearby,none
+18.5.2,Chase sundry debtors,nearby,none
+18.5.3,Reconcile receivables,nearby,none
+18.6.1,Manage cash flow forecasts,nearby,none
+18.6.2,Monitor loan covenants,nearby,none
+18.6.3,Arrange funding and refinancing,nearby,none
+18.6.4,Manage property security and charging,nearby,none
+18.7.1,Prepare VAT returns,nearby,none
+18.7.2,Manage corporation tax,nearby,none
+18.7.3,Calculate partial exemption,nearby,none
+18.8.1,Process monthly payroll,nearby,none
+18.8.2,Manage pension contributions,nearby,none
+18.8.3,Process expenses,nearby,none
+18.9.1,Maintain fixed asset register,exchange,homes
+18.9.2,Apply componentisation,exchange,homes
+18.9.3,Calculate depreciation and impairment,exchange,homes
+19.1.1,Approve and raise vacancies,none,none
+19.1.2,Advertise roles,none,none
+19.1.3,Shortlist and interview,none,none
+19.1.4,Issue offers and pre-employment checks,none,none
+19.2.1,Prepare starter contracts,none,none
+19.2.2,Run inductions,none,none
+19.2.3,Complete probation reviews,none,none
+19.3.1,Identify training needs,none,none
+19.3.2,Deliver mandatory training,none,none
+19.3.3,Support professional qualifications,none,none
+19.3.4,Track training compliance,none,none
+19.4.1,Run appraisals,none,none
+19.4.2,Manage pay and grading,none,none
+19.4.3,Benchmark reward,none,none
+19.5.1,Manage absence,none,none
+19.5.2,Handle grievances,none,none
+19.5.3,Handle disciplinaries,none,none
+19.5.4,Consult unions and staff forums,none,none
+19.6.1,Maintain establishment and structure,none,none
+19.6.2,Plan workforce needs,none,none
+19.6.3,Manage restructures and TUPE,none,none
+19.7.1,Run wellbeing programmes,none,none
+19.7.2,"Monitor equality, diversity and inclusion data",none,none
+19.7.3,Run colleague engagement surveys,none,none
+19.8.1,Maintain HR records,none,none
+19.8.2,Process contract changes,none,none
+19.8.3,Process leavers and exit interviews,none,none
+20.1.1,Log and resolve IT tickets,nearby,none
+20.1.2,Manage user accounts and access,nearby,none
+20.1.3,Manage devices and equipment,nearby,none
+20.2.1,Manage networks and hosting,nearby,none
+20.2.2,Manage backups and disaster recovery,nearby,none
+20.2.3,Monitor system availability,nearby,none
+20.3.1,Monitor security threats,nearby,none
+20.3.2,Run security awareness training,nearby,none
+20.3.3,Manage patching and vulnerabilities,nearby,none
+20.3.4,Respond to cyber incidents,nearby,none
+20.4.1,Administer the housing management system,nearby,none
+20.4.2,Manage system configuration and upgrades,nearby,none
+20.4.3,Manage application suppliers,nearby,none
+20.5.1,Maintain data standards,exchange,several
+20.5.2,Cleanse and validate data,exchange,several
+20.5.3,Manage master data for properties and people,exchange,several
+20.6.1,Maintain system integrations,nearby,none
+20.6.2,Maintain enterprise architecture,nearby,none
+20.6.3,Assess new technology,nearby,none
+20.7.1,Gather digital requirements,nearby,none
+20.7.2,Design and build digital services,nearby,none
+20.7.3,Test and release changes,nearby,none
+20.8.1,Maintain IT roadmap,nearby,none
+20.8.2,Manage software licences,nearby,none
+20.8.3,Manage IT budget,nearby,none
+21.1.1,Maintain procurement pipeline,nearby,none
+21.1.2,Develop procurement strategies,nearby,none
+21.1.3,Engage the market,nearby,none
+21.2.1,Prepare tender documents,nearby,none
+21.2.2,Run compliant tender processes,nearby,none
+21.2.3,Evaluate bids,nearby,none
+21.2.4,Award contracts and manage standstill,nearby,none
+21.3.1,Maintain contract register,exchange,homes
+21.3.2,Run contract performance reviews,exchange,homes
+21.3.3,Manage contract variations,exchange,homes
+21.3.4,Manage contract renewals and exits,exchange,homes
+21.4.1,Onboard suppliers,nearby,none
+21.4.2,Carry out supplier due diligence,nearby,none
+21.4.3,Monitor supplier risk,nearby,none
+21.5.1,Value works against contracts,nearby,none
+21.5.2,Agree final accounts,nearby,none
+21.5.3,Resolve commercial disputes,nearby,none
+21.6.1,Set social value requirements,exchange,reporting
+21.6.2,Monitor social value delivery,exchange,reporting
+21.7.1,Raise purchase orders,nearby,none
+21.7.2,Manage framework call-offs,nearby,none
+21.7.3,Monitor spend compliance,nearby,none
+22.1.1,Provide legal advice,exchange,homes
+22.1.2,Manage external solicitors,exchange,homes
+22.1.3,Manage litigation,exchange,homes
+22.1.4,Manage property legal work,exchange,homes
+22.2.1,Arrange insurance cover,nearby,none
+22.2.2,Manage insurance claims,nearby,none
+22.2.3,Handle liability claims,nearby,none
+22.2.4,Handle residents' claims for damage to their belongings,nearby,none
+22.3.1,Respond to subject access requests,nearby,none
+22.3.2,Manage data breaches,nearby,none
+22.3.3,Maintain records retention,nearby,none
+22.3.4,Carry out data protection impact assessments,nearby,none
+22.4.1,Maintain health and safety risk assessments,nearby,none
+22.4.2,Investigate accidents and near misses,nearby,none
+22.4.3,Manage lone working,nearby,none
+22.5.1,Manage office premises,nearby,none
+22.5.2,Manage fleet vehicles,nearby,none
+22.5.3,Manage office services,nearby,none
+22.6.1,Maintain business continuity plans,nearby,none
+22.6.2,Test business continuity arrangements,nearby,none
+22.6.3,Coordinate major incident response,nearby,none
+22.7.1,Maintain policy library,nearby,none
+22.7.2,Schedule policy reviews,nearby,none
+22.7.3,Run equality impact assessments,nearby,none

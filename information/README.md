@@ -1,0 +1,35 @@
+# Information model
+
+The main things a housing association keeps records about, which parts of the operating model create, read and update them, and where those records pass from one team to another. [See it in the atlas](https://operating-model.openhousing.org.uk/information.html).
+
+It's deliberately high level: 28 records in seven groups (people, places, agreements, money, work, feedback and evidence), not a database design. For the full detail of each record, it points to the **HACT UK Housing Data Standard**.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `entities.yaml` | The 28 records, their groups, and how HACT covers each one: in detail, in part, or not at all |
+| `matrix.csv` | Which functions create (C), read (R) and update (U) each record. One row per function and record |
+| `flows.yaml` | End-to-end flows of work, in order. The build uses them to find handoffs: where a function reads or updates a record that another function area last wrote |
+| `hact-exchanges.csv` | HACT's 64 data exchanges, each matched to the functions it serves. The [data standards layer](../layers/data-standards/) is built from it |
+
+The build checks every code and writes `dist/information/` (entities and matrix as CSV, everything as JSON).
+
+## What's mapped so far
+
+The matrix covers the 19 functions in one flow, **void to re-let**, from a tenant giving notice to a new tenant settled in. The plan is to add flows one at a time, such as a repair from report to payment, rent from setting to collection, and a complaint from first contact to learning, until every function is covered.
+
+## Relationship to the HACT standard
+
+HACT's UK Housing Data Standard (v3.5, 2022) has 297 entities, 1,835 attributes and 64 data exchanges across ten modules. It's the sector's standard for exchanging data between systems, and it's detailed where it exists.
+
+This information model doesn't replace or adapt it. It works at the level of the operating model and points to HACT for detail. `entities.yaml` names the HACT entities and modules for each record, so you can find them in HACT's standard, and records where HACT doesn't reach. The biggest gaps are anti-social behaviour, lettings after the first application (offers, viewings, transfers), social tenancy management, hazards such as damp and mould, and the corporate functions.
+
+HACT's standards are free to use under the [Creative Commons Attribution-NoDerivatives 4.0](https://creativecommons.org/licenses/by-nd/4.0/) licence and built on the OSCRE Industry Data Model. This folder names HACT's entities, modules and exchanges in order to refer to them; it doesn't reproduce their definitions, attributes or structure. The mapping is this project's judgement, and HACT isn't responsible for it. Get the standard itself from [HACT](https://hact.org.uk/tools-and-services/uk-housing-data-standards).
+
+## Suggesting changes
+
+The same review times apply as for activities in the model ([GOVERNANCE.md](../GOVERNANCE.md)). Good changes to suggest:
+- a function that creates, reads or updates a record and isn't shown, or one that's wrong
+- a new flow, with its functions in order
+- a record that's missing, or a better match to HACT

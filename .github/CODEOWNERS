@@ -4,6 +4,12 @@
 # Every change: the stewards
 *                     @openhousing-uk/stewards
 
+# The information model and the data standards layer. When a data steward
+# comes forward, add them here, for example:
+# /information/              @openhousing-uk/stewards @their-username
+/information/                @openhousing-uk/stewards
+/layers/data-standards/      @openhousing-uk/stewards
+
 # Stewards can look after particular parts of the project. For example:
 # /layers/tsm/        @openhousing-uk/stewards @a-github-username
 # /layers/regulation/ @openhousing-uk/stewards @another-username

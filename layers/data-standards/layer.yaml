@@ -1,0 +1,61 @@
+# Optional layer: data standards
+#
+# Which parts of the model the HACT UK Housing Data Standard (v3.5) has a data exchange for: a defined way
+# for systems to pass records between them, such as a landlord raising a repair with a contractor.
+# Built from information/hact-exchanges.csv, which maps HACT's 64 exchanges to the functions they serve.
+# The information model (information/) shows the records themselves.
+
+id: data-standards
+name: Data standards (HACT)
+version: "2026.11"
+applies_to: activities
+data: activities.csv
+summary: >-
+  Where the HACT UK Housing Data Standard defines a data exchange for the work, where it covers
+  neighbouring work in the same area, and where there's no sector standard to use.
+caveat: >-
+  Mapped at function level from HACT v3.5 (2022), so every activity takes its function's value. Matching
+  exchanges to functions is a judgement. HACT is detailed where it exists: this shows where it applies,
+  not how well it's used.
+sources:
+- name: HACT, UK Housing Data Standards v3.5
+  url: https://hact.org.uk/tools-and-services/uk-housing-data-standards
+  note: Referenced, not reproduced. HACT's standard is licensed CC BY-ND 4.0
+- name: MHCLG Digital, Delivering a data standard to support Awaab's Law in social housing
+  url: https://mhclgdigital.blog.gov.uk/2025/08/20/delivering-a-data-standard-to-support-awaabs-law-in-social-housing/
+  note: A newer damp and mould module, not yet part of v3.5
+
+fields:
+  coverage:
+    name: HACT coverage
+    values:
+    - id: exchange
+      name: Has a HACT exchange
+      description: At least one HACT data exchange is designed for this work
+    - id: nearby
+      name: Covered nearby
+      description: No exchange for this work, but HACT covers other work in the same function area
+    - id: none
+      name: No sector standard
+      description: HACT has no exchange anywhere in this function area
+  hact_area:
+    name: HACT area
+    values:
+    - id: people
+      name: Customers, lettings and care
+      description: Customer data, Voids and allocations, Care and support modules
+    - id: homes
+      name: Repairs and assets
+      description: Reactive repairs, Planned maintenance, Development handover modules
+    - id: money
+      name: Income and service charges
+    - id: feedback
+      name: Feedback and complaints
+      description: Resident feedback and complaints module
+    - id: reporting
+      name: Regulatory and environmental reporting
+      description: Regulatory returns and Environmental modules
+    - id: several
+      name: Several areas
+    - id: none
+      name: None
