@@ -2,13 +2,13 @@
 
 The main things a housing association keeps records about, which parts of the operating model create, read and update them, and where those records pass from one team to another. [See it in the atlas](https://operating-model.openhousing.org.uk/information.html).
 
-It's deliberately high level: 28 records in seven groups (people, places, agreements, money, work, feedback and evidence), not a database design. For the full detail of each record, it points to the **HACT UK Housing Data Standard**.
+It's deliberately high level: 29 records in seven groups (people, places, agreements, money, work, feedback and evidence), not a database design. For the full detail of each record, it points to the **HACT UK Housing Data Standard**.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `entities.yaml` | The 28 records, their groups, and how HACT covers each one: in detail, in part, or not at all |
+| `entities.yaml` | The 29 records, their groups, and how HACT covers each one: in detail, in part, or not at all |
 | `matrix.csv` | Which functions create (C), read (R) and update (U) each record. One row per function and record |
 | `flows.yaml` | End-to-end flows of work, in order. The build uses them to find handoffs: where a function reads or updates a record that another function area last wrote |
 | `hact-exchanges.csv` | HACT's 64 data exchanges, each matched to the functions it serves. The [data standards layer](../layers/data-standards/) is built from it |
@@ -17,7 +17,14 @@ The build checks every code and writes `dist/information/` (entities and matrix 
 
 ## What's mapped so far
 
-The matrix covers the 19 functions in one flow, **void to re-let**, from a tenant giving notice to a new tenant settled in. The plan is to add flows one at a time, such as a repair from report to payment, rent from setting to collection, and a complaint from first contact to learning, until every function is covered.
+The matrix covers 38 functions in four flows, each from start to finish:
+
+- **Void to re-let:** from a tenant giving notice to a new tenant settled in.
+- **Repairs:** from a report to the repair checked and closed, including homes still in a builder's defects period, which are spotted at triage and passed to the developer.
+- **Damp and mould:** from a report to the home made safe, the cause fixed and checked, within Awaab's Law timescales.
+- **Complaints:** from a complaint being made to putting things right and learning from it.
+
+A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: rent from setting to collection, and anti-social behaviour.
 
 ## Relationship to the HACT standard
 

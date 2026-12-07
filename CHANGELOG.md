@@ -55,9 +55,10 @@ All notable changes to the model are recorded here. Versions follow the rules in
 - **Assess:** add a product by typing its name and selecting Add product, rather than getting a numbered placeholder. Each product has its own colour. While you rate, a bar stays at the top of the screen showing which product you're rating, with a quick way to switch, and the function list is edged in that product's colour.
 
 **Information model**
-- New `information/` folder: the 28 main records a housing association keeps, in seven groups, each mapped to the HACT UK Housing Data Standard (v3.5) as covered in detail (19), in part (8) or not at all (1). A matrix of which functions create, read and update each record, mapped so far for one flow, void to re-let (19 functions). The build works out the handoffs: in void to re-let, records change hands 16 times between 6 function areas.
+- New `information/` folder: the 29 main records a housing association keeps, in seven groups, each mapped to the HACT UK Housing Data Standard (v3.5) as covered in detail (19), in part (8) or not at all (2). A matrix of which functions create, read and update each record, mapped so far for one flow, void to re-let (19 functions). The build works out the handoffs: in void to re-let, records change hands 16 times between 6 function areas.
 - New tool page, **Information model**: the records and their HACT coverage, the void to re-let matrix, the handoffs, and how far the HACT standard reaches. Downloads on the Data page.
 - `.github/CODEOWNERS` has entries for the information model and the data standards layer, ready for a data steward.
+- **Three more flows** in the information model: **repairs** (including homes in a defects period, spotted at triage), **damp and mould** (Awaab's Law) and **complaints**. The matrix now covers 38 functions, up from 19. A new **Hazard** record holds what was found, how serious it is and when the landlord became aware of it; HACT doesn't cover it. The Information model page has a switch to choose which flow to show, and `?flow=repairs` in a link opens it at that flow.
 - New layer `data-standards` v2026.11: where HACT has a data exchange for the work, where it covers neighbouring work, and where there's no sector standard, built from a crosswalk of HACT's 64 exchanges to the model's functions.
 
 **Model**

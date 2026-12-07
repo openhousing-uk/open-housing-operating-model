@@ -19,3 +19,51 @@ flows:
   - name: Learning
     functions: ["03.6"]
   supporting: ["01.4", "07.7"]
+
+- id: repairs
+  name: Repairs
+  summary: From a resident reporting something broken to the repair checked and closed, including homes still in a builder's defects period.
+  stages:
+  - name: Report
+    functions: ["01.1", "01.2", "01.6"]
+  - name: Diagnose and route
+    functions: ["11.1", "15.7"]
+  - name: Book
+    functions: ["11.2"]
+  - name: Fix
+    functions: ["11.7", "11.3"]
+  - name: Check
+    functions: ["11.8"]
+  supporting: ["01.4", "13.2"]
+
+- id: damp-and-mould
+  name: Damp and mould
+  summary: From a report of damp and mould to the home made safe, the cause fixed and checked, within Awaab's Law timescales.
+  stages:
+  - name: Report
+    functions: ["01.1", "11.1"]
+  - name: Investigate
+    functions: ["11.5", "12.9"]
+  - name: Make safe
+    functions: ["11.4"]
+  - name: Fix the cause
+    functions: ["11.2", "11.3"]
+  - name: Check it's worked
+    functions: ["11.8"]
+  supporting: ["01.4", "08.3"]
+
+- id: complaints
+  name: Complaints
+  summary: From a complaint being made to putting things right and learning from it, under the Complaint Handling Code.
+  stages:
+  - name: Receive
+    functions: ["01.1", "14.1"]
+  - name: Escalate
+    functions: ["14.2"]
+  - name: Ombudsman
+    functions: ["14.3"]
+  - name: Put things right
+    functions: ["14.4"]
+  - name: Learn
+    functions: ["14.5", "01.8"]
+  supporting: ["01.4", "11.3"]

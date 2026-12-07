@@ -220,6 +220,15 @@ entities:
     entities: ["Risk", "EnvironmentalRisk", "EnvironmentalRiskRegister"]
     modules: ["Environmental"]
     note: "Environmental risks only"
+- id: hazard
+  name: Hazard
+  group: work
+  description: "A hazard found in a home: what it is, how serious, and when the landlord became aware of it, which starts the Awaab's Law deadlines"
+  hact:
+    coverage: gap
+    entities: []
+    modules: []
+    note: "No HHSRS hazard or Awaab's Law record. MHCLG has published a separate data standard for Awaab's Law"
 - id: survey
   name: Survey and response
   group: feedback

@@ -81,3 +81,79 @@ function,entity,use,note
 07.7,transaction,C,Recharges and former tenant arrears
 07.7,rent-account,U,Former tenant account
 07.7,organisation,R,Debt collection agency
+01.1,interaction,C,Every call
+01.1,person,R,Find the caller
+01.1,home,R,Confirm the address
+01.1,vulnerability,R,Check before advising or booking
+01.1,work-order,C,Repairs raised while on the call
+01.1,case,C,Complaints and damp and mould reports logged
+01.2,interaction,C,Portal and web chat contacts
+01.2,work-order,C,Repairs reported online
+01.2,document,C,Photos uploaded by residents
+01.2,appointment,C,Slots booked online
+01.6,interaction,C,Out-of-hours calls
+01.6,work-order,C,Emergency jobs
+01.6,hazard,C,Emergency hazards reported overnight
+11.1,work-order,CU,"Diagnosis, trade, priority and target time"
+11.1,home,R,Including whether it's still in a defects period (11.1.6)
+11.1,component,R,Which part of the home has failed
+11.1,tenancy,R,Who is responsible for the repair
+11.1,document,C,Photos and video of the problem
+11.1,hazard,C,When a report suggests a hazard: the Awaab's Law clock starts when the landlord is aware
+11.1,case,C,Damp and mould and other hazard cases
+15.7,home,RU,Defects liability period and warranty dates
+15.7,work-order,RU,Defects passed back to the developer's contractor
+15.7,organisation,R,The contractor or warranty provider responsible
+11.2,appointment,CU,
+11.2,work-order,RU,Access details and target time
+11.2,contact-preference,R,How to send reminders
+11.2,interaction,C,Reminders and rearranged appointments
+11.7,work-order,RU,Issued to the contractor and checked against the schedule of rates
+11.7,organisation,R,Contractor and its performance
+11.3,work-order,U,"Completion, materials and any follow-on work"
+11.3,appointment,U,Attended or no access
+11.3,component,U,Parts replaced
+11.3,document,C,Completion photos
+11.3,hazard,U,Hazard removed
+11.8,work-order,R,Completed jobs to check
+11.8,inspection,C,Post-inspection
+11.8,survey,C,Repairs satisfaction
+11.8,learning-action,C,Fixes for repeat repairs and recalls
+11.5,case,CU,The damp and mould case from triage to closure
+11.5,hazard,CU,Severity and the Awaab's Law deadlines
+11.5,inspection,C,Investigation and diagnosis of the cause
+11.5,work-order,C,Safety work and remedial works
+11.5,vulnerability,R,Household health and risk factors that raise severity
+11.5,interaction,C,Updates to the resident throughout
+11.5,document,C,Written summary of the investigation to the tenant
+12.9,inspection,C,HHSRS assessment
+12.9,hazard,CU,Hazard category and rating
+12.9,risk,C,Hazards that can't be removed quickly
+11.4,work-order,CU,Make safe within 24 hours
+11.4,appointment,C,Emergency attendance
+11.4,hazard,U,Made safe
+08.3,vulnerability,RU,Support needs that make a hazard more serious
+08.3,person,R,
+14.1,case,CU,"Complaint logged, acknowledged and investigated"
+14.1,interaction,C,Acknowledgement and response
+14.1,work-order,R,The repair history the complaint is about
+14.1,remedy,C,Putting things right at stage 1
+14.1,document,C,The stage 1 response
+14.2,case,RU,Escalation and final response
+14.2,remedy,CU,
+14.2,interaction,C,Acknowledgement and final response
+14.2,document,C,The final response
+14.3,case,R,
+14.3,document,R,Evidence sent to the Ombudsman
+14.3,remedy,RU,Orders made by the Ombudsman
+14.3,return,C,Self-assessment against the Complaint Handling Code
+14.4,remedy,U,Remedies tracked until complete
+14.4,transaction,C,Compensation paid or credited
+14.4,rent-account,U,Credits against arrears where agreed
+14.4,work-order,C,Repairs promised as part of a remedy
+14.5,case,R,Themes across complaints
+14.5,learning-action,CU,Improvements tracked to completion
+14.5,return,C,Annual complaints report and board reporting
+01.8,survey,CU,Satisfaction surveys
+01.8,interaction,R,Contact drivers and failure demand
+01.8,case,R,

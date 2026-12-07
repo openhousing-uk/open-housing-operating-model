@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PAGES = ["index.html", "index.html?layer=tsm:theme", "index.html?layer=regulation:changing",
-         "index.html?layer=ai-impact:route&symbols=1", "tools.html",
+         "index.html?layer=ai-impact:route&symbols=1", "information.html?flow=damp-and-mould", "tools.html",
          "patterns.html", "pressure.html", "assess.html", "assess.html?mode=product", "data.html", "information.html", "accessibility.html"]
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 

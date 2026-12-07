@@ -65,6 +65,13 @@ table.cru td.s{border-left:1px solid var(--line)}
 .cstats span:last-child{font-size:12.5px;color:var(--muted)}
 .gaps{display:grid;gap:6px;margin:0;padding-left:18px;font-size:14px}
 .note{font-size:13.5px;color:var(--muted)}
+.flowpick{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 18px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.flowpick #fpl{font-weight:600;margin-right:4px}
+.flowpick #flows{display:flex;flex-wrap:wrap;gap:6px}
+.flowpick .chip{font-size:14px;min-height:36px}
+.flowpick .chip[aria-pressed="false"]{color:var(--ink);text-decoration:none}
+.flowpick .chip::before{border-radius:50%}
+.flowpick .chip[aria-pressed="true"]{border-color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -77,10 +84,12 @@ table.cru td.s{border-left:1px solid var(--line)}
     <div class="forwho"><b>Useful for:</b><span class="persona">Data and digital teams</span><span class="persona">System and supplier selection</span><span class="persona">Operating model design</span><span class="persona">Data protection</span></div>
     <ol class="howto">
       <li>Select a record to see what it is, how HACT covers it, and which work creates, updates and reads it.</li>
-      <li>The matrix shows one end-to-end flow, void to re-let, step by step. More flows will follow.</li>
+      <li>Choose a flow, such as repairs or complaints, to see the records it uses, who keeps them, and where they change hands.</li>
       <li>Handoffs show where a record written by one team is picked up by another: the points where data quality, delays and duplicate entry tend to happen.</li>
     </ol>
   </header>
+
+  <div class="flowpick" role="group" aria-labelledby="fpl"><span id="fpl">Show the records for</span><span id="flows"></span></div>
 
   <figure id="figi1">
     <div class="fighead"><span class="eyebrow">Figure I1</span><h2>The records a housing association keeps</h2>
@@ -126,20 +135,29 @@ const ENT = Object.fromEntries((I.entities || []).map(e => [e.id, e]));
 const COVN = { detailed: 'HACT describes it in detail', partial: 'HACT covers part of it', gap: 'Not in HACT' };
 const FNAME = c => (I.fn[c] || [c])[0];
 const ANAME = c => I.areas[c.split('.')[0]] || '';
-const flow = (I.flows || [])[0];
-const order = flow ? flow.stages.flatMap(s => s.functions) : [];
-const supp = flow ? (flow.supporting || []) : [];
-const byEnt = {};
-(I.matrix || []).forEach(m => (byEnt[m.entity] = byEnt[m.entity] || []).push(m));
-let sel = null;
+const FLOWS = I.flows || [];
+let flow, order, supp, byEnt, sel = null;
+// Show one flow at a time: its functions, and the records they create, read and update
+function setFlow(id) {
+  flow = FLOWS.find(f => f.id === id) || FLOWS[0];
+  order = flow ? flow.stages.flatMap(s => s.functions) : [];
+  supp = flow ? (flow.supporting || []) : [];
+  const cols = new Set([...order, ...supp]);
+  byEnt = {};
+  (I.matrix || []).filter(m => cols.has(m.function)).forEach(m => (byEnt[m.entity] = byEnt[m.entity] || []).push(m));
+}
+function renderFlows() {
+  $('#flows').innerHTML = FLOWS.map(f => `<button type="button" class="chip" data-flow="${f.id}" aria-pressed="${f === flow}">${esc(f.name)}</button>`).join('');
+}
+setFlow(new URLSearchParams(location.search).get('flow'));
 
 const useTag = u => u.includes('C') ? `<span class="u c">${u}</span>` : u.includes('U') ? `<span class="u w">${u}</span>` : `<span class="u r">${u}</span>`;
 const fnLine = m => `<li><span class="code">${m.function}</span>${esc(FNAME(m.function))}${m.note ? ` <small class="hact">· ${esc(m.note)}</small>` : ''}</li>`;
 
 function renderGroups() {
   $('#hv').textContent = I.hact_version; $$('.hv').forEach(x => x.textContent = I.hact_version);
-  const nf = new Set(I.matrix.map(m => m.function)).size;
-  $('#i1sub').textContent = `${I.entities.length} records in ${I.groups.length} groups. The functions shown are mapped so far for ${flow ? flow.name.toLowerCase() : 'one flow'} (${nf} functions); records with a dashed outline aren't used in it.`;
+  const nf = new Set(Object.values(byEnt).flat().map(m => m.function)).size;
+  $('#i1sub').textContent = `${I.entities.length} records in ${I.groups.length} groups. Showing ${flow ? flow.name.toLowerCase() : 'one flow'} (${nf} functions, ${FLOWS.length} flows mapped so far); records with a dashed outline aren't used in it.`;
   $('#groups').innerHTML = I.groups.map(g => `<section class="grp"><h3>${esc(g.name)}</h3><ul>${I.entities.filter(e => e.group === g.id).map(e => {
     const n = new Set((byEnt[e.id] || []).map(m => m.function)).size;
     return `<li><button type="button" class="ent cov-${e.hact.coverage}${n ? '' : ' unused'}" data-id="${e.id}" aria-pressed="${sel === e.id}">${esc(e.name)}<small>${n ? `${n} function${n === 1 ? '' : 's'}` : 'Not in this flow'}</small></button></li>`;
@@ -147,7 +165,8 @@ function renderGroups() {
 }
 
 function renderSide() {
-  const e = ENT[sel] || ENT.void;
+  // With nothing selected, show the record this flow uses most
+  const e = ENT[sel] || ENT[Object.keys(byEnt).sort((a, b) => byEnt[b].length - byEnt[a].length)[0]] || I.entities[0];
   const ms = byEnt[e.id] || [];
   const part = k => ms.filter(m => m.use.includes(k));
   const list = (t, xs) => xs.length ? `<h4>${t}</h4><ul>${xs.map(fnLine).join('')}</ul>` : '';
@@ -193,7 +212,14 @@ function pick(id) { sel = sel === id ? null : id; renderGroups(); renderSide(); 
 $('#groups').addEventListener('click', e => { const b = e.target.closest('.ent'); if (b) pick(b.dataset.id); });
 $('#mx').addEventListener('click', e => { const r = e.target.closest('tr[data-id]'); if (r) { pick(r.dataset.id); if (innerWidth <= 980) $('#side').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); } });
 $('#side').addEventListener('click', e => { if (e.target.id === 'clr') pick(sel); });
-renderGroups(); renderSide(); renderMatrix(); renderHandoffs(); renderCoverage();
+$('#flows').addEventListener('click', e => {
+  const b = e.target.closest('[data-flow]'); if (!b || b.dataset.flow === flow.id) return;
+  setFlow(b.dataset.flow); sel = null;
+  try { const u = new URL(location.href); u.searchParams.set('flow', flow.id); history.replaceState(null, '', u); } catch (err) {}
+  renderFlows(); renderGroups(); renderSide(); renderMatrix(); renderHandoffs();
+  say(`Showing ${flow.name}: ${new Set(Object.values(byEnt).flat().map(m => m.function)).size} functions and ${(flow.handoffs || []).length} handoffs.`);
+});
+renderFlows(); renderGroups(); renderSide(); renderMatrix(); renderHandoffs(); renderCoverage();
 </script>
 </body>
 </html>
