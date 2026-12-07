@@ -34,6 +34,12 @@ All notable changes to the model are recorded here. Versions follow the rules in
 - **The services × functions matrix is built when "Compare all services" is opened.**
 - On a simulated mid-range phone, the atlas first shows content in about 0.5 seconds, against about 1.4 seconds before (allowing 0.6 seconds for Google Fonts), and switching views is about a third faster. On a desktop, switching views is more than twice as fast.
 
+**Regulation register reviewed, 7 December 2026**
+- **Awaab's Law:** phase 2 is now in force, covering seven more hazard categories since 30 November 2026.
+- **Anti-social Behaviour, Crime and Policing Act 2014:** respect orders, youth injunctions and housing injunctions replaced civil injunctions on 26 October 2026, under the Crime and Policing Act 2026. Closure notices last longer.
+- **Domestic abuse and safeguarding:** domestic abuse protection notices and orders have been available across England and Wales since 25 November 2026.
+- **Checked with no change to the register:** the Landlord and Tenant Act 1985, the Health and Safety at Work Act 1974, the Housing Act 1988, the Equality Act 2010 and the Town and Country Planning Act 1990 (changes recorded by legislation.gov.uk don't affect landlords' duties described here), the Renters' Rights Act 2025 (Commencement No. 4 brings in the private rented sector database, not the social housing changes), electrical safety and the housing conditions pre-action protocol.
+
 **Layers**
 - New layer `tsm` v2026.11: the 22 Tenant Satisfaction Measures, linked to the work that drives or influences each one. Three lenses (TSM theme, link strength and how it's measured), and a list of the measures in the atlas's layer panel. Adds a third layer kind, `measures`.
 - **Landlord results in the atlas:** with the TSM layer on, pick any landlord to see its published results for each measure, the middle result of the landlords it's compared with, its quartile and the change on last year. Compare with all landlords, the same size band or the same type of landlord, for tenants or shared owners, in any published year. A fourth lens, **Landlord results**, colours each activity by the weakest result among the measures it drives. Links can name a landlord (`?layer=tsm:results&landlord=L4240`). The build writes the results to `layers/tsm-results.json`, which the atlas loads only when needed.

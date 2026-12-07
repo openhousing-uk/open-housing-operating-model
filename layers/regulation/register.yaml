@@ -159,7 +159,7 @@ obligations:
   enforcer: Courts (tenants can enforce); Regulator of Social Housing
   status: partly-in-force
   in_force_from: "2025-10-27"
-  summary: Fixed timescales to investigate and act on significant hazards. In force for damp and mould and emergency hazards.
+  summary: Fixed timescales to investigate and act on emergency and significant hazards. In force for emergency hazards and damp and mould since 27 October 2025, and for seven more hazard categories since 30 November 2026.
   changes:
   - date: "2026-11-30"
     certainty: confirmed
@@ -171,7 +171,7 @@ obligations:
   watch:
   - https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
   - https://www.legislation.gov.uk/uksi/2025/1042
-  last_checked: "2026-11-27"
+  last_checked: "2026-12-07"
 
 - id: hhsrs
   name: Housing Act 2004, Part 1 (HHSRS)
@@ -191,7 +191,7 @@ obligations:
   in_force_from: "1985"
   summary: Landlord repairing obligations (s.11) and fitness for human habitation (s.9A, added by the Homes (Fitness for Human Habitation) Act 2018).
   url: https://www.legislation.gov.uk/ukpga/1985/70
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: decent-homes
   name: Decent Homes Standard
@@ -245,7 +245,7 @@ obligations:
     certainty: confirmed
     summary: Amendment Regulations 2026 update the standard to BS 7671:2018+A4:2026 and clarify when installations and appliances in social homes must be checked before a new tenancy starts
   url: https://www.legislation.gov.uk/uksi/2020/312
-  last_checked: "2026-11-27"
+  last_checked: "2026-12-07"
 
 - id: smoke-co
   name: Smoke and Carbon Monoxide Alarm (Amendment) Regulations 2022
@@ -295,7 +295,7 @@ obligations:
   in_force_from: "1974"
   summary: General duties to staff and residents, including legionella risk assessment and control, lone working and accident reporting.
   url: https://www.legislation.gov.uk/ukpga/1974/37
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: loler
   name: Lifting Operations and Lifting Equipment Regulations 1998
@@ -341,7 +341,7 @@ obligations:
   in_force_from: "1989-01-15"
   summary: The assured and assured shorthold tenancy framework used by housing associations, including notices and grounds for possession.
   url: https://www.legislation.gov.uk/ukpga/1988/50
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: renters-rights
   name: Renters' Rights Act 2025 (social housing provisions)
@@ -355,7 +355,7 @@ obligations:
     certainty: expected
     summary: New tenancy system applies to social housing assured tenancies, ending new assured shorthold and starter tenancies and section 21
   url: https://www.gov.uk/government/publications/implementing-the-renters-rights-act-social-housing/implementing-the-renters-rights-act-social-housing
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: housing-act-1996
   name: Housing Act 1996 (allocations, homelessness co-operation, Right to Acquire)
@@ -373,9 +373,13 @@ obligations:
   enforcer: Courts
   status: in-force
   in_force_from: "2014-10-20"
-  summary: Civil injunctions, closure orders, the absolute ground for possession and the ASB case review (community trigger).
+  summary: Respect orders, youth injunctions and housing injunctions, closure orders, the absolute ground for possession and the ASB case review (community trigger).
+  changes:
+  - date: "2026-10-26"
+    certainty: confirmed
+    summary: "Crime and Policing Act 2026: respect orders replace civil injunctions for adults, and breaching one is a criminal offence. Youth injunctions and housing injunctions (for housing-related anti-social conduct) replace the rest. Closure notices last 48 hours, or 72 if signed off by a senior officer, including a senior manager of a registered provider"
   url: https://www.legislation.gov.uk/ukpga/2014/12
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: domestic-abuse-safeguarding
   name: Domestic abuse and safeguarding law (Domestic Abuse Act 2021, Care Act 2014)
@@ -384,8 +388,12 @@ obligations:
   status: in-force
   in_force_from: "2015-04-01"
   summary: Multi-agency safeguarding of adults and children and responses to domestic abuse, which landlords take part in as partners.
+  changes:
+  - date: "2026-11-25"
+    certainty: confirmed
+    summary: Domestic abuse protection notices and orders (Part 3 of the Domestic Abuse Act 2021) available across England and Wales, not just the pilot areas
   url: https://www.legislation.gov.uk/ukpga/2021/17
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: equality-act
   name: Equality Act 2010
@@ -395,7 +403,7 @@ obligations:
   in_force_from: "2010-10-01"
   summary: No discrimination in services, lettings or employment, and reasonable adjustments for disabled residents and staff.
   url: https://www.legislation.gov.uk/ukpga/2010/15
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: complaint-handling-code
   name: Housing Ombudsman Complaint Handling Code
@@ -421,7 +429,7 @@ obligations:
   enforcer: Courts
   status: in-force
   summary: Process for disrepair claims, including early notification, inspection and settlement.
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: welfare-benefits
   name: Universal Credit and Housing Benefit regulations
@@ -440,7 +448,7 @@ obligations:
   in_force_from: "1985"
   summary: Reasonableness of service charges, consultation on major works and long-term agreements (Section 20) and information rights.
   url: https://www.legislation.gov.uk/ukpga/1985/70
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-07"
 
 - id: leasehold-reform-2024
   name: Leasehold and Freehold Reform Act 2024
@@ -574,7 +582,7 @@ obligations:
   status: in-force
   summary: Planning permission, conditions and Section 106 agreements for new homes.
   url: https://www.legislation.gov.uk/ukpga/1990/8
-  last_checked: "2026-11-27"
+  last_checked: "2026-12-07"
 
 - id: governance-code
   name: Code of Governance (for example the NHF Code of Governance)
