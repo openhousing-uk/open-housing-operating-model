@@ -61,6 +61,16 @@ All notable changes to the model are recorded here. Versions follow the rules in
 - **Three more flows** in the information model: **repairs** (including homes in a defects period, spotted at triage), **damp and mould** (Awaab's Law) and **complaints**. The matrix now covers 38 functions, up from 19. A new **Hazard** record holds what was found, how serious it is and when the landlord became aware of it; HACT doesn't cover it. The Information model page has a switch to choose which flow to show, and `?flow=repairs` in a link opens it at that flow.
 - New layer `data-standards` v2026.11: where HACT has a data exchange for the work, where it covers neighbouring work, and where there's no sector standard, built from a crosswalk of HACT's 64 exchanges to the model's functions.
 
+**Retrofit and healthy homes** (suggested by AmbueRRM, issue #23)
+- **Four new activities in 13.6 Decarbonisation & energy:**
+  - 13.6.6 *Commission retrofit assessment, coordination and design (PAS 2035)*
+  - 13.6.7 *Manage retrofit installers and their compliance evidence (PAS 2030)*
+  - 13.6.8 *Deliver and report on grant-funded retrofit*, alongside the existing *Bid for decarbonisation funding*
+  - 13.6.9 *Monitor homes with sensors for temperature, humidity and air quality*
+- **One new activity in 11.5 Damp & mould:** 11.5.6 *Refer homes for a retrofit assessment when damp has a fabric, heating or ventilation cause*. A damp and mould report can lead to a healthy homes upgrade, so the model now shows that route.
+- **S10.2 "Make my home warmer and cheaper to heat"** now relies on the assessment, installation and sensor activities. **S08.4 "Repair damp and mould"** also relies on sensor monitoring.
+- The model now has 678 activities.
+
 **Model**
 - Function 17.6 Communications has six new activities (17.6.5 to 17.6.10): planning communications for service changes and rent increases, writing and reviewing resident letters and templates, awareness campaigns, communicating during major incidents, measuring whether communications worked, and brand. Seven requests now link to them, including S14.3 Understand my rent increase and S20.3 Respond to a major works consultation. 673 activities.
 

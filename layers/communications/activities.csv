@@ -334,6 +334,7 @@ code,activity,role,audience
 11.5.3,Complete remedial works,none,none
 11.5.4,Monitor against Awaab's Law timescales,none,none
 11.5.5,Keep residents updated throughout damp cases,shapes,residents
+11.5.6,"Refer homes for a retrofit assessment when damp has a fabric, heating or ventilation cause",informs,residents
 11.6.1,Receive pre-action protocol letters,none,none
 11.6.2,Inspect and schedule disrepair works,none,none
 11.6.3,Manage claims to settlement,none,none
@@ -414,6 +415,10 @@ code,activity,role,audience
 13.6.3,Bid for decarbonisation funding,none,none
 13.6.4,Monitor post-retrofit performance,none,none
 13.6.5,Engage residents on retrofit,shapes,residents
+13.6.6,"Commission retrofit assessment, coordination and design (PAS 2035)",none,none
+13.6.7,Manage retrofit installers and their compliance evidence (PAS 2030),none,none
+13.6.8,Deliver and report on grant-funded retrofit,none,none
+13.6.9,"Monitor homes with sensors for temperature, humidity and air quality",informs,residents
 13.7.1,Evaluate asset performance,none,none
 13.7.2,Identify homes for disposal or regeneration,informs,residents
 13.7.3,Maintain asset management strategy,none,none
