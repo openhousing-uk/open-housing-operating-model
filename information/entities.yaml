@@ -228,7 +228,7 @@ entities:
     coverage: gap
     entities: []
     modules: []
-    note: "No HHSRS hazard or Awaab's Law record. MHCLG has published a separate data standard for Awaab's Law"
+    note: "No HHSRS hazard or Awaab's Law record"
 - id: survey
   name: Survey and response
   group: feedback
