@@ -223,7 +223,7 @@ services:
   - code: "S08.4"
     name: Repair damp and mould
     pattern: book
-    uses: ["11.5", "12.9.1"]
+    uses: ["11.5", "12.9.1", "13.6.9"]
   - code: "S08.5"
     name: Stop a pest problem
     pattern: book
@@ -293,7 +293,7 @@ services:
   - code: "S10.2"
     name: Make my home warmer and cheaper to heat
     pattern: book
-    uses: ["13.6.2", "13.6.5"]
+    uses: ["13.6.2", "13.6.5", "13.6.6", "13.6.7", "13.6.9"]
   - code: "S10.3"
     name: Make an adaptation to my home
     pattern: apply

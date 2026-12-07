@@ -334,6 +334,7 @@ code,activity,coverage,hact_area
 11.5.3,Complete remedial works,nearby,none
 11.5.4,Monitor against Awaab's Law timescales,nearby,none
 11.5.5,Keep residents updated throughout damp cases,nearby,none
+11.5.6,"Refer homes for a retrofit assessment when damp has a fabric, heating or ventilation cause",nearby,none
 11.6.1,Receive pre-action protocol letters,nearby,none
 11.6.2,Inspect and schedule disrepair works,nearby,none
 11.6.3,Manage claims to settlement,nearby,none
@@ -414,6 +415,10 @@ code,activity,coverage,hact_area
 13.6.3,Bid for decarbonisation funding,exchange,reporting
 13.6.4,Monitor post-retrofit performance,exchange,reporting
 13.6.5,Engage residents on retrofit,exchange,reporting
+13.6.6,"Commission retrofit assessment, coordination and design (PAS 2035)",exchange,reporting
+13.6.7,Manage retrofit installers and their compliance evidence (PAS 2030),nearby,reporting
+13.6.8,Deliver and report on grant-funded retrofit,exchange,reporting
+13.6.9,"Monitor homes with sensors for temperature, humidity and air quality",nearby,reporting
 13.7.1,Evaluate asset performance,nearby,none
 13.7.2,Identify homes for disposal or regeneration,nearby,none
 13.7.3,Maintain asset management strategy,nearby,none

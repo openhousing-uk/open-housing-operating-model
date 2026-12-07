@@ -334,6 +334,7 @@ code,activity,impact,tier,route,codified_knowledge
 11.5.3,Complete remedial works,none,3,no-change,no
 11.5.4,Monitor against Awaab's Law timescales,automate,2,scale-with-safeguards,no
 11.5.5,Keep residents updated throughout damp cases,automate,2,scale-with-safeguards,no
+11.5.6,"Refer homes for a retrofit assessment when damp has a fabric, heating or ventilation cause",augment,3,human-decides,no
 11.6.1,Receive pre-action protocol letters,automate,2,scale-with-safeguards,no
 11.6.2,Inspect and schedule disrepair works,augment,3,human-decides,no
 11.6.3,Manage claims to settlement,augment,3,human-decides,yes
@@ -414,6 +415,10 @@ code,activity,impact,tier,route,codified_knowledge
 13.6.3,Bid for decarbonisation funding,augment,1,start-here,yes
 13.6.4,Monitor post-retrofit performance,automate,1,start-here,no
 13.6.5,Engage residents on retrofit,none,1,no-change,no
+13.6.6,"Commission retrofit assessment, coordination and design (PAS 2035)",augment,1,start-here,yes
+13.6.7,Manage retrofit installers and their compliance evidence (PAS 2030),augment,1,start-here,yes
+13.6.8,Deliver and report on grant-funded retrofit,augment,1,start-here,yes
+13.6.9,"Monitor homes with sensors for temperature, humidity and air quality",automate,2,scale-with-safeguards,no
 13.7.1,Evaluate asset performance,augment,1,start-here,no
 13.7.2,Identify homes for disposal or regeneration,augment,1,start-here,no
 13.7.3,Maintain asset management strategy,augment,1,start-here,no

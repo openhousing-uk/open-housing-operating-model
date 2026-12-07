@@ -66,6 +66,8 @@ functions:
     name: Monitor against Awaab's Law timescales
   - code: "11.5.5"
     name: Keep residents updated throughout damp cases
+  - code: "11.5.6"
+    name: Refer homes for a retrofit assessment when damp has a fabric, heating or ventilation cause
 - code: "11.6"
   name: Disrepair claims
   activities:
