@@ -10,7 +10,7 @@ An open map of what a housing association does, in two views:
 Every request a resident makes is linked to the activities it relies on.
 
 <!-- BEGIN:counts -->
-Version 0.3.0 has **42 services** made up of **117 requests**, delivered through **22 function areas, 177 functions and 673 activities**.
+Version 0.3.0 has **41 services** made up of **116 requests**, delivered through **22 function areas, 177 functions and 674 activities**.
 <!-- END:counts -->
 
 It gives people across social housing a shared vocabulary for the work: for designing services, choosing systems, planning change, benchmarking or building products. It's a starting point built on judgement, published openly so the sector can improve it together.
@@ -80,7 +80,6 @@ Codes are **permanent identifiers**: once published, a code always means the sam
 | S08 | Repair my home | Looking after my home | 9 |
 | S09 | Keep my home safe | Looking after my home | 7 |
 | S10 | Improve or adapt my home | Looking after my home | 5 |
-| S11 | Fix problems in my new home | Looking after my home | 1 |
 | S12 | Make an insurance claim | Looking after my home | 2 |
 | S13 | Pay my rent and charges | Money | 3 |
 | S14 | Understand what I'm paying | Money | 3 |
@@ -129,7 +128,7 @@ Codes are **permanent identifiers**: once published, a code always means the sam
 | 08 | Tenancy Sustainment & Wellbeing | Homes & Customers | 7 | 33 |
 | 09 | Supported & Specialist Housing | Homes & Customers | 7 | 26 |
 | 10 | Leasehold & Home Ownership | Homes & Customers | 9 | 41 |
-| 11 | Responsive Repairs | Homes & Customers | 9 | 38 |
+| 11 | Responsive Repairs | Homes & Customers | 9 | 39 |
 | 12 | Building Safety & Compliance | Homes & Customers | 10 | 41 |
 | 13 | Asset Management & Investment | Homes & Customers | 10 | 39 |
 | 14 | Complaints & Resident Voice | Homes & Customers | 9 | 37 |
