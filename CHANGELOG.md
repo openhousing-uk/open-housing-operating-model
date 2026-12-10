@@ -56,6 +56,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 - A logo: an open outline of a house with tiles inside. The gap is the open part. It's in the navigation bar on every page and at the top of the README, with files and usage rules in `site/brand/`.
 - Browser tab and home screen icons, and a preview image with title and description tags, so links to any page show a proper card when shared.
 
+**Ask your AI**
+- **New tool, "Ask your AI"**: how to use the model with the AI assistant people already have, such as Copilot, ChatGPT or Claude, with six tested prompts: a falling TSM result, getting ready for a change in the law, choosing a system, explaining how the organisation works, finding where AI could help safely, and finding where information gets lost.
+- **`model-for-ai.md`**: the whole model, its layers and the information model in one plain-text file for AI assistants, rebuilt every time the model changes. Linked from the Data page.
+- **`llms.txt`** at the root of the atlas, pointing AI tools to that file.
+
 **Tools**
 - **Assess:** product coverage now handles several products. Add, rename and remove products, and rate one at a time. The results combine them (the best support any product gives), with a new Figure A3 comparing every product function by function and filters for gaps and overlaps. You can also view the results for one product. Downloads gain a `product` column, and older single-product saves and CSVs still load.
 - **Assess:** add a product by typing its name and selecting Add product, rather than getting a numbered placeholder. Each product has its own colour. While you rate, a bar stays at the top of the screen showing which product you're rating, with a quick way to switch, and the function list is edged in that product's colour.

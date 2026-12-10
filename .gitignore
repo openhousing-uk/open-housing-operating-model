@@ -4,6 +4,8 @@ site/*.html
 !site/template.html
 site/*.csv
 site/*.json
+site/llms.txt
+site/model-for-ai.md
 __pycache__/
 .DS_Store
 site/layers/
