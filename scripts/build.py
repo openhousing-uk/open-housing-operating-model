@@ -498,6 +498,7 @@ PAGES = [  # (output file, template, label, section). Section "tool" pages share
     ("pressure.html", "pages/pressure.html", "Pressure map", "tool"),
     ("assess.html", "pages/assess.html", "Assess", "tool"),
     ("information.html", "pages/information.html", "Information model", "tool"),
+    ("ask-ai.html", "pages/ask-ai.html", "Ask your AI", "tool"),
     ("data.html", "pages/data.html", "Data", "data"),
     ("accessibility.html", "pages/accessibility.html", "Accessibility statement", "about"),
 ]
@@ -550,6 +551,7 @@ def render_pages(compact, info=None):
                 .replace("__OG_DESC__", d_.group(1) if d_ else "An open map of what a housing association does.")
                 .replace("__PAGE_URL__", site_url + ("" if out == "index.html" else out))
                 .replace("__SITE_URL__", site_url))
+        raw = raw.replace("__SITE_URL__", site_url)  # the published address, for pages that show it
         raw = raw.replace("</head>", head + "</head>", 1)
         raw = raw.replace("</body>", foot_tpl.replace("__REPO__", repo) + "</body>", 1)  # the same footer on every page
         html = (raw.replace("/*__BASE_CSS__*/", base_css).replace("<!--__NAV__-->", nav)
@@ -633,6 +635,159 @@ def flow_handoffs(fl, matrix):
             if set(m["use"]) & {"C", "U"}:
                 last = m
     return sorted(out, key=lambda h: (pos[h["to"]], h["entity"]))
+
+
+def write_ai_files(meta, svc, areas, domains, layers, info, fn_index, act_index):
+    """One plain-text file that AI assistants can read whole, and an llms.txt that points to it."""
+    site = (meta.get("site_url") or "").rstrip("/") + "/"
+    repo = meta.get("repo_url") or ""
+    dname = {d["id"]: d["name"] for d in domains}
+    gname = {g["id"]: g["name"] for g in svc["groups"]}
+    pname = {p["id"]: p["name"] for p in svc["patterns"]}
+    uname = {u["id"]: u["name"] for u in svc["users"]}
+    L = []
+    w = L.append
+    w(f"# Open Housing Operating Model, version {meta.get('version')}, for AI assistants")
+    w("")
+    w(f"An open map of what a housing association in England does, published under CC BY 4.0 by the Open Housing project. "
+      f"Atlas: {site} · Source: {repo}. Generated {AS_OF.isoformat()} from the model's data files.")
+    w("")
+    w("## How to use this file")
+    w("")
+    w("- The model has two views. **Services** (outside in) are what residents and others ask for, split into requests. "
+      "**Functions** (inside out) are how a landlord organises the work: 22 function areas, then functions, then activities.")
+    w("- Codes are permanent. `S08` is a service, `S08.1` a request, `11` a function area, `11.5` a function, `11.5.1` an activity. "
+      "Each request lists the functions or activities it uses.")
+    w("- **Layers** add a point of view to every activity: AI impact, communications, HACT data standard coverage, regulation and "
+      "Tenant Satisfaction Measures (TSMs). They're judgements for discussion, not measurements.")
+    w("- When you answer a question with this file: quote codes and names exactly, say which layer a judgement comes from, "
+      "never invent a code, and say plainly that the model describes typical practice, not any one landlord. "
+      "Questions about a particular landlord's performance need that landlord's own data. Nothing here is legal advice.")
+    w(f"- Link people to the atlas for detail: {site}#S08 opens a service, {site}?layer=tsm:theme colours the model by a layer, "
+      f"and {site}information.html?flow=repairs shows the information behind a journey.")
+    w("")
+    w("## Services and requests (outside in)")
+    w("")
+    for s in svc["services"]:
+        users = ", ".join(uname.get(u, u) for u in s.get("users") or [])
+        w(f"### {s['code']} {s['name']}")
+        w(f"Group: {gname.get(s['group'], s['group'])}. For: {users}. Goal: {s.get('goal', '')}".rstrip())
+        if s.get("notes"):
+            w(f"Note: {' '.join(str(s['notes']).split())}")
+        for r in s["requests"]:
+            al = f" (also known as: {'; '.join(r['aliases'])})" if r.get("aliases") else ""
+            w(f"- {r['code']} {r['name']}{al} [{pname.get(r.get('pattern'), r.get('pattern'))}] uses {', '.join(r['uses'])}")
+        w("")
+    # Per-activity layer summary
+    def lv(ly, code):
+        rec = ly["_values"].get(code) or {}
+        return ", ".join(str(v) for v in rec.values() if v not in (None, ""))
+    def links(ly, key):
+        lk = ly.get("_links", {}).get(key) or {}
+        rn = ly.get("_rel_names", ["requires", "shapes"])
+        parts = [f"{rn[0]} {', '.join(sorted(lk['requires']))}" if lk.get("requires") else "",
+                 f"{rn[1]} {', '.join(sorted(lk['shapes'] - lk.get('requires', set())))}" if lk.get("shapes") and (lk["shapes"] - lk.get("requires", set())) else ""]
+        return "; ".join(p for p in parts if p)
+    plain = [ly for ly in layers if ly.get("kind") not in ("register", "measures")]
+    linked = [ly for ly in layers if ly.get("kind") in ("register", "measures")]
+    w("## Function areas, functions and activities (inside out)")
+    w("")
+    w("Each activity line ends with its layer values, by layer id: " + "; ".join(f"{ly['id']} = {ly['name']} ({', '.join(f['name'] for f in ly['fields'].values())})" for ly in plain) + ". "
+      "Each function lists the regulation and TSMs linked to it.")
+    w("")
+    for a in areas:
+        w(f"### {a['code']} {a['name']} ({dname.get(a['domain'], a['domain'])})")
+        for f in a["functions"]:
+            extra = []
+            for ly in linked:
+                acts = [x["code"] for x in f["activities"]]
+                req, shp = set(), set()
+                for c in acts:
+                    lk = ly.get("_links", {}).get(c) or {}
+                    req |= set(lk.get("requires") or []); shp |= set(lk.get("shapes") or [])
+                rn = ly.get("_rel_names", ["requires", "shapes"])
+                bits = ([f"{rn[0].lower()} {', '.join(sorted(req))}"] if req else []) + ([f"{rn[1].lower()} {', '.join(sorted(shp - req))}"] if shp - req else [])
+                if bits:
+                    extra.append(f"{ly['name']}: {'; '.join(bits)}")
+            w(f"#### {f['code']} {f['name']}" + (f" ({' | '.join(extra)})" if extra else ""))
+            for x in f["activities"]:
+                vals = " | ".join(f"{ly['id']}: {v}" for ly, v in ((ly, lv(ly, x["code"])) for ly in plain) if v)
+                w(f"- {x['code']} {x['name']}" + (f" | {vals}" if vals else ""))
+        w("")
+    w("## Layers explained")
+    w("")
+    for ly in layers:
+        w(f"### {ly['name']}")
+        w(" ".join(str(ly.get("summary", "")).split()))
+        if ly.get("caveat"):
+            w(f"Caveat: {' '.join(str(ly['caveat']).split())}")
+        for fk, fd in (ly.get("fields") or {}).items():
+            vals = "; ".join(f"{v['id']} = {v['name']}" + (f" ({v['description']})" if v.get("description") else "") for v in fd.get("values") or [])
+            if vals:
+                w(f"- {fd['name']}: {vals}")
+        if ly.get("kind") == "register":
+            w("")
+            w("Register entries (id: name, status, summary, changes coming):")
+            for e in ly["_register"]:
+                ch = "; ".join(f"{c.get('date')} ({c.get('certainty')}): {c.get('summary')}" for c in e.get("changes") or [])
+                w(f"- {e['id']}: {e['name']}. {e.get('status', '')}. {' '.join(str(e.get('summary', '')).split())}" + (f" Changes: {ch}" if ch else ""))
+        if ly.get("kind") == "measures":
+            w("")
+            w("Measures (id: name, theme):")
+            for m in ly["_register"]:
+                w(f"- {m['id']}: {m['name']} (theme: {m.get('theme')}{', ' + m['note'] if m.get('note') else ''})")
+        w("")
+    if info:
+        w("## Information model")
+        w("")
+        w("The main records a landlord keeps, how far the HACT UK Housing Data Standard covers each, and which functions create (C), read (R) and update (U) them.")
+        w("")
+        for e in info["entities"]:
+            h = e.get("hact") or {}
+            w(f"- {e['id']}: {e['name']} ({e['group']}). {e.get('description', '')}. HACT: {h.get('coverage', 'unknown')}" + (f" ({h['note']})" if h.get("note") else ""))
+        w("")
+        byf = defaultdict(list)
+        for m in info["matrix"]:
+            byf[m["function"]].append(f"{m['entity']} {m['use']}")
+        w("Who uses which records, by function:")
+        for fc in sorted(byf, key=num_key):
+            w(f"- {fc} {fn_index[fc][1]['name']}: {', '.join(byf[fc])}")
+        w("")
+        for fl in info["flows"]:
+            w(f"### Flow: {fl['name']}")
+            w(" ".join(str(fl.get("summary", "")).split()))
+            w("Stages: " + " → ".join(f"{st['name']} ({', '.join(st['functions'])})" for st in fl["stages"]))
+            if fl.get("handoffs"):
+                w("Handoffs between function areas: " + "; ".join(f"{h['entity']} from {h['from']} to {h['to']}" for h in fl["handoffs"]))
+            w("")
+    text = "\n".join(L).rstrip() + "\n"
+    llms = "\n".join([
+        "# Open Housing Operating Model",
+        "",
+        "> An open map of what a housing association in England does: the services residents use, and the functions and activities "
+        "behind them, with layers for AI impact, communications, regulation, Tenant Satisfaction Measures and the HACT data standard. CC BY 4.0.",
+        "",
+        "Read model-for-ai.md for the whole model in one file. Quote codes exactly, and treat layers as judgements for discussion, not facts about any landlord.",
+        "",
+        "## The model",
+        "",
+        f"- [The whole model, for AI assistants]({site}model-for-ai.md): services, requests, functions, activities, layers and the information model in one plain-text file",
+        f"- [Ask your AI]({site}ask-ai.html): tested prompts for using the model with Copilot, ChatGPT or Claude",
+        "",
+        "## Data",
+        "",
+        f"- [Everything as JSON]({site}open-housing-operating-model.json)",
+        f"- [Downloads]({site}data.html): CSV and JSON for the model, each layer and the information model",
+        "",
+        "## Optional",
+        "",
+        f"- [Source and how to contribute]({repo})",
+        "",
+    ])
+    for d in (DIST, SITE):
+        (d / "model-for-ai.md").write_text(text, encoding="utf-8")
+        (d / "llms.txt").write_text(llms, encoding="utf-8")
+    return len(text)
 
 
 def main(check_only):
@@ -858,6 +1013,7 @@ def main(check_only):
         info_compact = {**info, "fn": {f: [fname[f], f.split(".")[0]] for f in {m["function"] for m in info["matrix"]}},
                         "areas": {a["code"]: a["name"] for a in areas}}
     render_pages(compact, info_compact)
+    ai_chars = write_ai_files(meta, svc, areas, domains, layers, info, fn_index, act_index)
     for name in (f"{SLUG}.csv", f"{SLUG}.json", "open-housing-services.csv", "open-housing-components.csv"):
         (SITE / name).write_bytes((DIST / name).read_bytes())
 
@@ -877,7 +1033,7 @@ def main(check_only):
         readme = replace_block(readme, "areas", "\n".join(area_rows))
         readme_path.write_text(readme, encoding="utf-8")
 
-    print(f"Wrote dist/ (3 CSVs and JSON), the site pages and refreshed README.md")
+    print(f"Wrote dist/ (3 CSVs and JSON), the site pages, model-for-ai.md ({ai_chars // 1000}k characters) and llms.txt, and refreshed README.md")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask your AI · Open Housing Operating Model</title>
+<meta name="description" content="Use the Open Housing Operating Model with Copilot, ChatGPT or Claude: one file to give your AI assistant, and tested prompts for common housing questions.">
+<style>
+/*__BASE_CSS__*/
+.wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.sec{display:grid;gap:14px}
+.steps{margin:0;padding-left:22px;display:grid;gap:10px}
+.steps li{font-size:16px;line-height:1.55}
+.steps code{overflow-wrap:anywhere}
+.getfile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;background:var(--surface);border:2px solid var(--homes);border-radius:12px;padding:16px 18px}
+.getfile b{font-size:16px}
+.getfile p{font-size:14px;color:var(--muted);margin:4px 0 0}
+.prompts{display:grid;gap:14px}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.prompt h3{font-size:17px;margin:0}
+.prompt .when{font-size:14px;color:var(--muted);margin:0}
+.prompt pre{white-space:pre-wrap;word-wrap:break-word;font-family:var(--mono);font-size:13.5px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0}
+.prompt .btnrow{justify-content:flex-start}
+.cautions{display:grid;gap:8px;margin:0;padding-left:20px}
+.cautions li{font-size:15px;line-height:1.5}
+@media (max-width:640px){.getfile{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!--__NAV__-->
+<main class="wrap" id="main">
+  <header class="pagehead">
+    <span class="eyebrow">Tool</span>
+    <h1>Ask your AI</h1>
+    <p class="lede">Use the model with the AI assistant you already have, such as Copilot, ChatGPT or Claude. Give it one file, then ask your question. The prompts below are a good place to start.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <div class="getfile">
+      <div><b>The whole model in one file, for AI assistants</b><p>Every service, request, function and activity, with the layers and the information model, as plain text. It's regenerated every time the model changes.</p></div>
+      <div class="btnrow"><a class="btn" href="model-for-ai.md" download>Download model-for-ai.md</a></div>
+    </div>
+    <ol class="steps">
+      <li><b>Download the file</b> above.</li>
+      <li><b>Give it to your assistant.</b> In most assistants you attach it with the paperclip or "+" button. If your assistant can read web pages, you can give it the link instead: <code>__SITE_URL__model-for-ai.md</code>.</li>
+      <li><b>Copy a prompt</b> from below, fill in the parts in [square brackets], and send it.</li>
+      <li><b>Check what it tells you.</b> Look up the codes it quotes in the <a href="index.html">atlas</a>. If it quotes a code that doesn't exist, it's guessing.</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="h-prompts">
+    <h2 id="h-prompts">Prompts to start with</h2>
+    <div class="prompts" id="prompts"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-care">
+    <h2 id="h-care">Use it carefully</h2>
+    <ul class="cautions">
+      <li><b>Never paste personal data</b> about residents or colleagues into an AI assistant unless your organisation has approved that tool for it.</li>
+      <li><b>Follow your organisation's AI policy.</b> If you're not sure which assistants you're allowed to use, ask before you start.</li>
+      <li><b>The model describes typical practice,</b> not your organisation. The AI can tell you where to look; only your own data can tell you what's actually happening.</li>
+      <li><b>AI can be confidently wrong.</b> Check codes and claims against the atlas, and anything about the law against the source. Nothing here is legal advice.</li>
+      <li><b>Tell us what works.</b> If you find a prompt that's useful, or the model gives the AI a wrong idea, <a href="#" id="issuelink">raise an issue</a>.</li>
+    </ul>
+  </section>
+</main>
+<div class="vh" aria-live="polite" id="copied"></div>
+<script>
+const D = __DATA__;
+/*__COMMON_JS__*/
+const PROMPTS = [
+  {t: 'A TSM result is falling', w: 'For boards, executives and performance teams.',
+   p: `Using the Open Housing Operating Model file I've attached, help me work out where to look for improvements.
+
+Our [TSM measure, e.g. TP09 satisfaction with complaint handling] has fallen from [X%] to [Y%] over [period].
+
+1. List the functions the model says drive and influence this measure, with their codes.
+2. For each, say what typically goes wrong and what I should check in our own data.
+3. Point out any other measures or functions that often affect this one, using the model's services and information flows.
+4. Finish with the five questions I should ask our teams first.
+
+Quote codes exactly, and say which parts are the model's judgement and which are your own suggestions.`},
+  {t: 'Get ready for a change in the law', w: 'For compliance, operations and policy leads.',
+   p: `Using the Open Housing Operating Model file I've attached, help me prepare for [the change, e.g. Awaab's Law phase 2, or STAIRs].
+
+1. Find the register entry for it and summarise what's changing and when.
+2. List the functions and activities the model links to it.
+3. For each, say what we're likely to need to change: process, data, systems, training or communication with residents.
+4. Highlight any activities where the AI layer suggests a human should decide.
+
+Quote codes exactly. This isn't legal advice, so tell me where I should check the source.`},
+  {t: 'Choose or replace a system', w: 'For IT, digital and procurement teams.',
+   p: `Using the Open Housing Operating Model file I've attached, help me write requirements for [the kind of system, e.g. a repairs system].
+
+1. List the services, requests and activities it would need to support, with codes.
+2. From the information model, list the records it needs to create, read and update, and the handoffs with other teams.
+3. Note where the HACT data standard covers those records and where it doesn't.
+4. Turn this into a short requirements checklist I can use with suppliers.`},
+  {t: 'Explain how we work to someone new', w: 'For induction, new board members and tenant panels.',
+   p: `Using the Open Housing Operating Model file I've attached, explain [a part of the organisation, e.g. how repairs work] to [audience, e.g. a new board member / a tenant panel].
+
+Start from the services residents use, then explain the work behind them. Keep it under 400 words, in plain English, with no jargon. Include the codes so they can look things up in the atlas.`},
+  {t: 'Find where AI could help, safely', w: 'For transformation and digital teams.',
+   p: `Using the Open Housing Operating Model file I've attached, look at [a function area, e.g. 14 Complaints] for us.
+
+1. List the activities the AI layer marks as augment or automate, with their governance tier and suggested route.
+2. Group them into "start here", "scale with safeguards" and "a human decides".
+3. For the three best places to start, suggest what we'd need in place first: data, policy, people and testing.
+
+Quote codes and layer values exactly.`},
+  {t: 'Find where information gets lost', w: 'For data teams and service designers.',
+   p: `Using the information model in the Open Housing Operating Model file I've attached, look at the [flow, e.g. repairs] journey.
+
+1. List each handoff between function areas, and which record changes hands.
+2. For each, describe what typically goes wrong: delay, missing detail, or re-keying.
+3. Suggest how to check each handoff in our own organisation, and what a good version looks like.`},
+];
+$('#prompts').innerHTML = PROMPTS.map((x, i) => `<div class="prompt"><h3 id="pt${i}">${esc(x.t)}</h3><p class="when">${esc(x.w)}</p><pre id="pp${i}">${esc(x.p)}</pre><div class="btnrow"><button type="button" class="btn" data-copy="${i}" aria-describedby="pt${i}">Copy this prompt</button></div></div>`).join('');
+$('#prompts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const text = PROMPTS[+b.dataset.copy].p;
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; $('#copied').textContent = 'Prompt copied.'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents($('#pp' + b.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copied').textContent = 'Prompt selected. Press Command or Control and C to copy it.'; }
+  setTimeout(() => { b.textContent = 'Copy this prompt'; }, 2500);
+});
+if (D.repo) $('#issuelink').href = D.repo + '/issues';
+</script>
+</body>
+</html>
