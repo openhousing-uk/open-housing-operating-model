@@ -1,35 +1,62 @@
 name: Validate model
 
+# Pull requests are checked once each (not twice, as when every branch push ran this as well), and
+# main is checked again after each merge.
 on:
   pull_request:
   push:
-    branches-ignore: [main]
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same pull request cancels the run that's still going for the older one.
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
+    name: validate (${{ matrix.browser }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The three browser engines run side by side, not one after another.
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    # Firefox and Safari's engine are new to these checks. They report problems without blocking a
+    # pull request until they've run cleanly for a while; then remove this line.
+    continue-on-error: ${{ matrix.browser != 'chromium' }}
+    env:
+      # Chromium runs axe on every view of every page. Firefox and WebKit run it once per page file
+      # (axe rarely finds different things in different engines, and is many times slower in WebKit),
+      # but still check every view at phone widths.
+      QUICK: ${{ matrix.browser != 'chromium' && '--quick' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml playwright
       - name: Check structure, codes and names
         run: python scripts/build.py --check
       - name: Build the site
         run: python scripts/build.py
+      - name: Find the Playwright version
+        id: pw
+        run: echo "version=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"
+      - name: Reuse the downloaded browser
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ steps.pw.outputs.version }}-${{ matrix.browser }}
       - name: Install the browser checks
         run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium firefox webkit
+          if [ "${{ steps.cache.outputs.cache-hit }}" = "true" ]; then
+            python -m playwright install-deps ${{ matrix.browser }}
+          else
+            python -m playwright install --with-deps ${{ matrix.browser }}
+          fi
           npm install --no-save axe-core@4
-      - name: Check accessibility and phone widths (Chrome and Edge's engine)
-        run: python scripts/check_site.py --browser chromium
-      # Firefox and Safari's engine are new to these checks. They report problems without blocking a
-      # pull request until they've run cleanly for a while; then remove continue-on-error.
-      - name: Check accessibility and phone widths (Firefox)
-        run: python scripts/check_site.py --browser firefox
-        continue-on-error: true
-      - name: Check accessibility and phone widths (Safari's engine, WebKit)
-        run: python scripts/check_site.py --browser webkit
-        continue-on-error: true
+      - name: Check accessibility and phone widths
+        run: python scripts/check_site.py --browser ${{ matrix.browser }} $QUICK

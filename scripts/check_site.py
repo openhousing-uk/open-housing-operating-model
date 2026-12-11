@@ -8,7 +8,11 @@ Run after `python scripts/build.py`. Needs Playwright (`pip install playwright` 
 - Scrolls each page at 320px and 390px wide and fails if anything makes it wider than the screen
 - Fails on any script error
 
-Usage: python scripts/check_site.py [--axe path/to/axe.min.js]
+Usage: python scripts/check_site.py [--browser chromium|firefox|webkit] [--quick] [--axe path/to/axe.min.js]
+
+--quick runs axe once per page file rather than once per page and view (index.html?layer=... and the
+like are skipped for axe, but still checked at phone widths). Axe's results rarely differ between
+browser engines, so the workflow uses --quick for Firefox and WebKit, where axe runs far slower.
 """
 import argparse
 import functools
@@ -24,6 +28,11 @@ SITE = ROOT / "site"
 PAGES = ["index.html", "index.html?layer=tsm:theme", "index.html?layer=regulation:changing",
          "index.html?layer=ai-impact:route&symbols=1", "information.html?flow=damp-and-mould", "ask-ai.html", "tools.html",
          "patterns.html", "pressure.html", "assess.html", "assess.html?mode=product", "data.html", "information.html", "accessibility.html"]
+# Wait until the page has rendered: fonts loaded and two animation frames drawn. Faster and steadier
+# than a fixed pause, which slow engines (WebKit) sometimes overran and fast ones didn't need.
+SETTLED = "document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))"
+# Only collect violations: building the list of passes for every element is a third of axe's time.
+AXE = "tags => axe.run(document, {runOnly: {type: 'tag', values: tags}, resultTypes: ['violations']})"
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 
@@ -42,9 +51,15 @@ def main():
     ap.add_argument("--axe", default=str(ROOT / "node_modules" / "axe-core" / "axe.min.js"))
     ap.add_argument("--browser", choices=["chromium", "firefox", "webkit"], default="chromium",
                     help="browser engine to test in: chromium (Chrome, Edge), firefox, or webkit (Safari)")
+    ap.add_argument("--quick", action="store_true",
+                    help="run axe once per page file, skipping the extra views of the same page")
     args = ap.parse_args()
     axe = Path(args.axe).read_text(encoding="utf-8")
     pages = [p for p in PAGES if (SITE / p.split("?")[0]).exists()]
+    axe_pages = pages
+    if args.quick:
+        seen = set()
+        axe_pages = [p for p in pages if not (p.split("?")[0] in seen or seen.add(p.split("?")[0]))]
     srv, base = serve()
     problems = []
     with sync_playwright() as pw:
@@ -54,12 +69,12 @@ def main():
             page = ctx.new_page()
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            for p in pages:
+            for p in axe_pages:
                 errors.clear()
                 page.goto(base + p)
-                page.wait_for_timeout(600)
+                page.evaluate(SETTLED)
                 page.add_script_tag(content=axe)
-                res = page.evaluate("tags => axe.run(document, {runOnly: {type: 'tag', values: tags}})", TAGS)
+                res = page.evaluate(AXE, TAGS)
                 for v in res["violations"]:
                     if v["impact"] in ("serious", "critical"):
                         where = ", ".join((n["target"] or ["?"])[0] for n in v["nodes"][:3])
@@ -72,7 +87,7 @@ def main():
             page = ctx.new_page()
             for p in pages:
                 page.goto(base + p)
-                page.wait_for_timeout(500)
+                page.evaluate(SETTLED)
                 height = page.evaluate("document.documentElement.scrollHeight")
                 widest = 0
                 for y in range(0, height, 700):
@@ -89,7 +104,8 @@ def main():
         for m in problems:
             print("  -", m)
         return 1
-    print(f"Site checks passed in {args.browser}: {len(pages)} pages, light and dark, at 1300px, 390px and 320px wide.")
+    print(f"Site checks passed in {args.browser}: {len(axe_pages)} pages checked with axe in light and dark, "
+          f"{len(pages)} checked at 390px and 320px wide.")
     return 0
 
 

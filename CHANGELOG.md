@@ -85,6 +85,9 @@ All notable changes to the model are recorded here. Versions follow the rules in
 **Model**
 - Function 17.6 Communications has six new activities (17.6.5 to 17.6.10): planning communications for service changes and rent increases, writing and reviewing resident letters and templates, awareness campaigns, communicating during major incidents, measuring whether communications worked, and brand. Seven requests now link to them, including S14.3 Understand my rent increase and S20.3 Respond to a major works consultation. 673 activities.
 
+**Checks**
+- The browser checks run faster: Chrome, Firefox and Safari's engine now run side by side instead of one after another, each pull request is checked once rather than twice, and a newer push cancels the check still running for the older one. Firefox and Safari's engine run axe once per page rather than once per view, and every check waits for the page to finish drawing rather than pausing for a fixed time. A pull request that took about 24 minutes to check should now take a few.
+
 ## 0.3.0 - 2026-11-21
 
 **Tools (new)**
