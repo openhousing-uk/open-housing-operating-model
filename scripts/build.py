@@ -331,7 +331,18 @@ def load_results(rel_dir):
     for c in codes:
         i = info.get(c, {})
         land.append([c, names[c], i.get("provider_type", ""), i.get("group_size", ""), i.get("region", ""), i.get("publication_url", "")])
-    return {"years": years, "L": land, "k": keys, "v": vals}
+    # Where the figures come from, for anyone using this file outside the atlas
+    src = json.load(open(folder / "sources.json", encoding="utf-8")) if (folder / "sources.json").exists() else []
+    pages = {}
+    for s in src:
+        pages.setdefault(s["year"], {"year": s["year"], "page": s["page"], "updated": s["updated"]})
+    source = {
+        "publisher": "Regulator of Social Housing",
+        "licence": "Open Government Licence v3.0",
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "years": [pages[y] for y in years if y in pages],
+    }
+    return {"years": years, "L": land, "k": keys, "v": vals, "source": source}
 
 
 def load_measures_layer(ly, w, folder, fn_index, act_index):

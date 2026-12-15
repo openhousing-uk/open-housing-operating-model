@@ -17,7 +17,11 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python scripts/build.py
-      - name: Upload CSV and JSON to the release
+      # Every published file, in one zip, for tools that use the layers, the information
+      # model and model-for-ai.md too (such as the Open Housing connector)
+      - name: Zip everything in dist/
+        run: cd dist && zip -r -X ../open-housing-operating-model-dist.zip .
+      - name: Upload CSV, JSON and the zip to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/open-housing-operating-model.csv dist/open-housing-operating-model.json dist/open-housing-services.csv dist/open-housing-components.csv --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/open-housing-operating-model.csv dist/open-housing-operating-model.json dist/open-housing-services.csv dist/open-housing-components.csv open-housing-operating-model-dist.zip --clobber
