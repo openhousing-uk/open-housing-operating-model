@@ -85,6 +85,10 @@ All notable changes to the model are recorded here. Versions follow the rules in
 **Model**
 - Function 17.6 Communications has six new activities (17.6.5 to 17.6.10): planning communications for service changes and rent increases, writing and reviewing resident letters and templates, awareness campaigns, communicating during major incidents, measuring whether communications worked, and brand. Seven requests now link to them, including S14.3 Understand my rent increase and S20.3 Respond to a major works consultation. 673 activities.
 
+**Every file in each release**
+- Each GitHub release now also has `open-housing-operating-model-dist.zip`: everything the build publishes, including the layers, the information model, the TSM results and `model-for-ai.md`. Until now a release had only the four core CSV and JSON files. The [Open Housing connector](https://github.com/openhousing-uk/connector), which lets AI assistants look things up in the model, reads its data from this zip.
+- `layers/tsm-results.json` now says where its figures come from (the Regulator of Social Housing's page for each year, when it was updated, and the licence, the Open Government Licence v3.0), and what its packed fields mean: each result's measure, part and unit, each tenure, and each landlord field.
+
 **Checks**
 - The browser checks run faster: Chrome, Firefox and Safari's engine now run side by side instead of one after another, each pull request is checked once rather than twice, and a newer push cancels the check still running for the older one. Firefox and Safari's engine run axe once per page rather than once per view, and every check waits for the page to finish drawing rather than pausing for a fixed time. A pull request that took about 24 minutes to check should now take a few.
 

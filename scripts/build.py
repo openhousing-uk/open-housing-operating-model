@@ -331,7 +331,31 @@ def load_results(rel_dir):
     for c in codes:
         i = info.get(c, {})
         land.append([c, names[c], i.get("provider_type", ""), i.get("group_size", ""), i.get("region", ""), i.get("publication_url", "")])
-    return {"years": years, "L": land, "k": keys, "v": vals}
+    # Where the figures come from, for anyone using this file outside the atlas
+    src = json.load(open(folder / "sources.json", encoding="utf-8")) if (folder / "sources.json").exists() else []
+    pages = {}
+    for s in src:
+        pages.setdefault(s["year"], {"year": s["year"], "page": s["page"], "updated": s["updated"]})
+    source = {
+        "publisher": "Regulator of Social Housing",
+        "licence": "Open Government Licence v3.0",
+        "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "years": [pages[y] for y in years if y in pages],
+    }
+    # What each key and tenure means, for anyone using this file outside the atlas
+    parts = {}
+    for y in years:
+        for r in rows[y]:
+            k = r["measure"] + (f".{r['part']}" if r["part"] else "")
+            parts.setdefault(k, {"measure": r["measure"], "part": r["part_name"], "unit": r["unit"]})
+    tenures = {
+        "R": "Low-cost rental (LCRA), or the landlord's combined figure if it gave no separate one",
+        "O": "Low-cost home ownership (LCHO)",
+        "A": "The landlord as a whole (all tenures)",
+    }
+    return {"years": years, "L": land, "k": keys, "v": vals, "source": source,
+            "parts": [parts[k] for k in keys], "tenures": tenures,
+            "landlord_fields": ["provider_code", "provider_name", "provider_type", "group_size", "region", "publication_url"]}
 
 
 def load_measures_layer(ly, w, folder, fn_index, act_index):
