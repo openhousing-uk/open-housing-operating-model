@@ -342,7 +342,20 @@ def load_results(rel_dir):
         "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
         "years": [pages[y] for y in years if y in pages],
     }
-    return {"years": years, "L": land, "k": keys, "v": vals, "source": source}
+    # What each key and tenure means, for anyone using this file outside the atlas
+    parts = {}
+    for y in years:
+        for r in rows[y]:
+            k = r["measure"] + (f".{r['part']}" if r["part"] else "")
+            parts.setdefault(k, {"measure": r["measure"], "part": r["part_name"], "unit": r["unit"]})
+    tenures = {
+        "R": "Low-cost rental (LCRA), or the landlord's combined figure if it gave no separate one",
+        "O": "Low-cost home ownership (LCHO)",
+        "A": "The landlord as a whole (all tenures)",
+    }
+    return {"years": years, "L": land, "k": keys, "v": vals, "source": source,
+            "parts": [parts[k] for k in keys], "tenures": tenures,
+            "landlord_fields": ["provider_code", "provider_name", "provider_type", "group_size", "region", "publication_url"]}
 
 
 def load_measures_layer(ly, w, folder, fn_index, act_index):
