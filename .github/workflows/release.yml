@@ -16,6 +16,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: The tag matches the model's version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(python -c "import yaml; print(yaml.safe_load(open('model/meta.yaml'))['version'])")"
+          if [ "v${version}" != "${TAG}" ]; then
+            echo "::error::The release is ${TAG}, but model/meta.yaml says ${version}. Update model/meta.yaml, CITATION.cff and CHANGELOG.md first (GOVERNANCE.md, Versions and releases)."
+            exit 1
+          fi
       - run: python scripts/build.py
       # Every published file, in one zip, for tools that use the layers, the information
       # model and model-for-ai.md too (such as the Open Housing connector)

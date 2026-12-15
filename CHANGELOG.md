@@ -4,6 +4,10 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.4.0 - 2026-12-15
+
 **A new home**
 - The project has moved to the [Open Housing](https://github.com/openhousing-uk) organisation on GitHub, so it can be looked after by stewards from across the sector rather than one person. The atlas is now at [operating-model.openhousing.org.uk](https://operating-model.openhousing.org.uk/). Old links to the repository and the atlas redirect to the new addresses.
 - [GOVERNANCE.md](GOVERNANCE.md) now explains the stewards, how to become one, who owns what, and the rules that protect the main branch. A `CODEOWNERS` file asks the stewards to review every change.
