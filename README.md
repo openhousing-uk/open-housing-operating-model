@@ -10,7 +10,7 @@ An open map of what a housing association does, in two views:
 Every request a resident makes is linked to the activities it relies on.
 
 <!-- BEGIN:counts -->
-Version 0.3.0 has **42 services** made up of **117 requests**, delivered through **22 function areas, 177 functions and 673 activities**.
+Version 0.4.0 has **42 services** made up of **117 requests**, delivered through **22 function areas, 177 functions and 678 activities**.
 <!-- END:counts -->
 
 It gives people across social housing a shared vocabulary for the work: for designing services, choosing systems, planning change, benchmarking or building products. It's a starting point built on judgement, published openly so the sector can improve it together.
@@ -129,9 +129,9 @@ Codes are **permanent identifiers**: once published, a code always means the sam
 | 08 | Tenancy Sustainment & Wellbeing | Homes & Customers | 7 | 33 |
 | 09 | Supported & Specialist Housing | Homes & Customers | 7 | 26 |
 | 10 | Leasehold & Home Ownership | Homes & Customers | 9 | 41 |
-| 11 | Responsive Repairs | Homes & Customers | 9 | 38 |
+| 11 | Responsive Repairs | Homes & Customers | 9 | 39 |
 | 12 | Building Safety & Compliance | Homes & Customers | 10 | 41 |
-| 13 | Asset Management & Investment | Homes & Customers | 10 | 39 |
+| 13 | Asset Management & Investment | Homes & Customers | 10 | 43 |
 | 14 | Complaints & Resident Voice | Homes & Customers | 9 | 37 |
 | 15 | Development & New Supply | Homes & Customers | 8 | 23 |
 | 16 | Governance, Regulation & Risk | Business & Enabling | 8 | 25 |

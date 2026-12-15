@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
+  browsers:
     name: validate (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -59,4 +59,21 @@ jobs:
           fi
           npm install --no-save axe-core@4
       - name: Check accessibility and phone widths
+        # Shorter than the job's limit, so a slow run fails this step (which Firefox and WebKit
+        # only report) rather than cancelling the job, which would fail the validate check below.
+        timeout-minutes: 12
         run: python scripts/check_site.py --browser ${{ matrix.browser }} $QUICK
+
+  # The one check the "Protect main" ruleset requires, by the name "validate". It passes when the
+  # browser checks have: Chromium must pass; Firefox and WebKit only report (continue-on-error above).
+  validate:
+    needs: browsers
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: The browser checks passed
+        env:
+          RESULT: ${{ needs.browsers.result }}
+        run: |
+          echo "Browser checks: ${RESULT}"
+          test "${RESULT}" = "success"
