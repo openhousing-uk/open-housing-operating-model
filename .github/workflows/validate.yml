@@ -59,6 +59,9 @@ jobs:
           fi
           npm install --no-save axe-core@4
       - name: Check accessibility and phone widths
+        # Shorter than the job's limit, so a slow run fails this step (which Firefox and WebKit
+        # only report) rather than cancelling the job, which would fail the validate check below.
+        timeout-minutes: 12
         run: python scripts/check_site.py --browser ${{ matrix.browser }} $QUICK
 
   # The one check the "Protect main" ruleset requires, by the name "validate". It passes when the
