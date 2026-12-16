@@ -12,10 +12,10 @@
 .sec>h2 .step{font-family:var(--mono);font-size:.7em;color:var(--muted);margin-right:8px;font-weight:500}
 .sec>p{color:var(--muted)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 .panel h3{font-size:17px;font-family:var(--display);font-weight:650}
 .panel>label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
-.panel select{width:100%}
+.panel select{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis} /* WebKit lets a long chosen measure spill out, wider than a phone */
 .attn{display:grid;gap:12px}
 .attn h4{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .attn ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -38,7 +38,7 @@ svg.ds{width:100%;height:auto;display:block;font-family:var(--body)}
 /* On a phone, each year's results stack as a list of labelled values rather than a wide table */
 @media (max-width:620px){
   .restbl table,.restbl caption,.restbl tbody,.restbl tr,.restbl td,.restbl th[scope=row]{display:block}
-  .restbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .restbl thead{display:none} /* each value carries its own label below; a clipped header row still widens the page in WebKit */
   .restbl tr{border-bottom:1px solid var(--line);padding:6px 0}
   .restbl th[scope=row]{border:0;padding:2px 0;color:var(--ink);font-size:14px}
   .restbl td{border:0;padding:1px 0;text-align:left!important;display:flex;gap:8px;justify-content:space-between}
