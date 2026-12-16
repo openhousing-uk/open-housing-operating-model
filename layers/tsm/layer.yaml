@@ -14,6 +14,13 @@ kind: measures
 applies_to: activities
 measures: measures.yaml
 links: links.csv
+# Questions to ask your own data, per measure, shown on the "Where to look" page
+questions: questions.yaml
+# How big a change in the worse direction (see "worse" in measures.yaml) counts as a fall from one
+# year to the next. Measures with worse: unclear show the change but are never labelled a fall.
+falls:
+  percent: 3   # percentage points, for measures reported as a percentage (unit starts with "%")
+  rate: 10     # per cent of last year's figure, for measures reported as a rate (such as per 1,000 homes)
 # Published results by landlord (made by scripts/fetch_tsm.py). The atlas uses them to show one landlord on the model
 results: data/tsm
 summary: >-

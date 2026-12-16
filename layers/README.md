@@ -33,6 +33,13 @@ A layer's version changes independently of the model. Changing a layer never cha
 - **Register layers** (like `regulation`, with `kind: register`) hold a list of things, such as obligations, in `register.yaml`, and link them to functions or activities in `links.csv`. A link to a function applies to all its activities. The build works out the lenses from those links, so nobody edits the lens values by hand.
 - **Measures layers** (like `tsm`, with `kind: measures`) list performance measures in `measures.yaml` and link them to functions or activities in `links.csv`, using `drives` when the work directly produces the measured result and `influences` when it affects it less directly. Again, the build works out the lenses.
 
+## Improving the TSM layer
+
+- **Links** in `tsm/links.csv`: every measure except TP01 (overall satisfaction, which reflects everything) must have at least one, and the build checks it. Add work that affects a measure less directly as `influences`. A change to a `drives` link needs a steward's agreement.
+- **Which direction is worse** is in `tsm/measures.yaml` (`worse: lower`, `higher` or `unclear`), and how big a change counts as a fall is in `tsm/layer.yaml` (`falls`). The atlas and the Where to look page both use them, so they always agree. A measure marked `unclear` needs a `worse_note` saying why: its changes are shown, but never called a fall.
+- **Questions to ask your own data** are in `tsm/questions.yaml`: 4 to 6 per measure, each with the data you'd need to answer it. They're a draft until a performance or insight specialist has reviewed them; then their name goes in `reviewed_by`, `status` becomes `reviewed`, and the page's label changes.
+- **How the measures move together** across landlords is worked out by the build from the published results and published as `tsm-correlations.json`. Don't edit it by hand.
+
 ## Improving the regulation layer
 
 - **Add or correct an obligation** in `regulation/register.yaml`. Include a source link and update `last_checked`.

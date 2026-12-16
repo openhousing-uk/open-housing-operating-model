@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PAGES = ["index.html", "index.html?layer=tsm:theme", "index.html?layer=regulation:changing",
          "index.html?layer=ai-impact:route&symbols=1", "information.html?flow=damp-and-mould", "ask-ai.html", "tools.html",
+         "where-to-look.html", "where-to-look.html?measure=TP09&landlord=L4240", "where-to-look.html?measure=TP01",
          "patterns.html", "pressure.html", "assess.html", "assess.html?mode=product", "data.html", "information.html", "accessibility.html"]
 # Wait until the page has rendered: fonts loaded and two animation frames drawn. Faster and steadier
 # than a fixed pause, which slow engines (WebKit) sometimes overran and fast ones didn't need.

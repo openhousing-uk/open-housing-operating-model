@@ -65,7 +65,7 @@
 <script>
 const D = __DATA__;
 /*__COMMON_JS__*/
-$('#layers').innerHTML = (D.layers || []).map(ly => `<div class="file"><div><b>${esc(ly.n)}</b> <span class="num">version ${esc(ly.v)}</span><p>${esc(ly.summary)}</p></div><div class="btnrow"><a class="btn" href="layers/${esc(ly.id)}.csv" download>CSV</a><a class="btn" href="layers/${esc(ly.id)}.json" download>JSON</a></div></div>`).join('');
+$('#layers').innerHTML = (D.layers || []).map(ly => `<div class="file"><div><b>${esc(ly.n)}</b> <span class="num">version ${esc(ly.v)}</span><p>${esc(ly.summary)}</p></div><div class="btnrow"><a class="btn" href="layers/${esc(ly.id)}.csv" download>CSV</a><a class="btn" href="layers/${esc(ly.id)}.json" download>JSON</a>${ly.res ? `<a class="btn" href="${esc(ly.res)}" download>Landlord results (JSON)</a><a class="btn" href="layers/${esc(ly.id)}-correlations.json" download>How the measures move together (JSON)</a>` : ''}</div></div>`).join('');
 $('#ver').innerHTML = `This is version <b>${esc(D.version)}</b>${D.released ? `, released ${esc(D.released)}` : ''}.` + (D.repo ? ` Every release, with its files, is on <a href="${esc(D.repo)}/releases">GitHub</a>, and the <a href="${esc(D.repo)}/blob/main/CHANGELOG.md">changelog</a> lists what changed.` : '');
 if (D.repo) $('#brandlink').innerHTML = `<a href="${esc(D.repo)}/tree/main/site/brand">brand folder</a>`;
 $('#cite').textContent = `Open Housing Operating Model, version ${D.version}${D.released ? ' (' + D.released.slice(0, 4) + ')' : ''}. ${location.origin}${location.pathname.replace(/data\.html$/, '')}. Licensed under CC BY 4.0.`;

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where to look · Open Housing Operating Model</title>
+<meta name="description" content="A Tenant Satisfaction Measure isn't where you want it. Where in your organisation should you look? The work, services, rules and records behind each measure, and the questions to ask your own data.">
+<style>
+/*__BASE_CSS__*/
+.wrap{max-width:1280px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.sec{display:grid;gap:14px;min-width:0}
+.sec>h2 .step{font-family:var(--mono);font-size:.7em;color:var(--muted);margin-right:8px;font-weight:500}
+.sec>p{color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.panel h3{font-size:17px;font-family:var(--display);font-weight:650}
+.panel>label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.panel select{width:100%}
+.attn{display:grid;gap:12px}
+.attn h4{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.attn ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.attn li{display:grid;gap:2px;font-size:13.5px;line-height:1.4;border-left:3px solid var(--line);padding-left:9px}
+.attn li small{color:var(--muted);font-size:12.5px}
+.linkbtn{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:2px 0;min-height:24px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.linkbtn:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
+.linkbtn[aria-current="true"]{text-decoration:none}
+.linkbtn[aria-current="true"]::after{content:" (showing)";font-weight:400;color:var(--muted)}
+.mhead{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px);display:grid;gap:12px}
+.mhead h2{font-size:clamp(22px,3vw,32px)}
+.mhead h2 .num{font-size:.75em;color:var(--muted);margin-right:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.tag.dir{border-color:var(--ink)}
+.restbl{overflow-x:auto}
+.restbl caption{text-align:left;font-weight:600;font-size:14px;padding:0 0 6px}
+.strip{overflow-x:auto}
+svg.ds{width:100%;height:auto;display:block;font-family:var(--body)}
+/* On a phone, each year's results stack as a list of labelled values rather than a wide table */
+@media (max-width:620px){
+  .restbl table,.restbl caption,.restbl tbody,.restbl tr,.restbl td,.restbl th[scope=row]{display:block}
+  .restbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .restbl tr{border-bottom:1px solid var(--line);padding:6px 0}
+  .restbl th[scope=row]{border:0;padding:2px 0;color:var(--ink);font-size:14px}
+  .restbl td{border:0;padding:1px 0;text-align:left!important;display:flex;gap:8px;justify-content:space-between}
+  .restbl td::before{content:attr(data-label);color:var(--muted);font-family:var(--body)}
+}
+.ds .ax{stroke:var(--line)}
+.ds .cut{stroke:var(--muted);stroke-dasharray:3 3}
+.ds .lab{fill:var(--muted);font-size:12px}
+.ds .labs{fill:var(--ink);font-size:12px;font-weight:600}
+.ds .o{fill:color-mix(in srgb,var(--muted) 45%,transparent)}
+.ds .me{fill:var(--ink);stroke:var(--surface);stroke-width:2}
+.ds .prev{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 2}
+.dskey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.dskey span{display:inline-flex;gap:6px;align-items:center}
+.dskey i{width:12px;height:12px;border-radius:50%;flex:none}
+.dskey i.me{background:var(--ink)}
+.dskey i.prev{border:2px dashed var(--ink)}
+.dskey i.o{background:color-mix(in srgb,var(--muted) 45%,transparent)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px;align-items:start}
+.fcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--rc);border-radius:10px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.fcard.drives{--rc:var(--homes)}
+.fcard.influences{--rc:var(--muted);border-top-style:dashed}
+.fcard .rel{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fcard h3{font-family:var(--display);font-size:19px;font-weight:650;line-height:1.25}
+.fcard h3 .num{font-size:.75em;color:var(--muted);margin-right:6px}
+.fcard .area{font-size:13px;color:var(--muted)}
+.fcard details summary{cursor:pointer;font-size:13.5px;font-weight:600;padding:3px 0;min-height:24px}
+.fcard details summary:focus-visible{outline:2px solid var(--homes);outline-offset:2px}
+.fcard details ol{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:3px;font-size:13px}
+.fcard details .num{font-size:12px;color:var(--muted);margin-right:6px}
+.fcard dl{margin:0;display:grid;gap:10px}
+.fcard dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fcard dd{margin:2px 0 0;font-size:13.5px;line-height:1.45}
+.fcard dd ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.fcard dd .num{font-size:12px;color:var(--muted);margin-right:4px}
+.rtag{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;border:1px solid var(--line);margin-right:6px;white-space:nowrap}
+.rtag.req{border-color:var(--ink)}
+.soon{display:block;margin-top:3px;border-left:3px solid var(--l5);padding-left:7px;font-size:13px}
+.soon b{font-weight:600}
+.fcard .go{font-size:13.5px;display:inline-block;padding:3px 0;min-height:24px}
+.draft{border:1.5px dashed var(--enable);background:var(--enable-soft);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;justify-self:start}
+.draft.ok{border-style:solid;border-color:var(--homes);background:var(--homes-soft)}
+ol.qs{margin:0;padding-left:22px;display:grid;gap:10px;max-width:90ch}
+ol.qs li{font-size:15px;line-height:1.45}
+ol.qs small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.together{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
+.together ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.together li{font-size:14px;line-height:1.45}
+.together li small{display:block;color:var(--muted);font-size:13px}
+pre.prompt{white-space:pre-wrap;word-wrap:break-word;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.5;max-height:320px;overflow:auto;margin:0}
+.empty{color:var(--muted);font-size:14px}
+@media print{
+  .subnav,.noprint,.lpick,.btnrow{display:none!important}
+  .wrap{padding:0;gap:18px}
+  .fcard,.mhead,.panel,ol.qs li,.together li{break-inside:avoid}
+  .fcard details>*:not(summary){display:block}
+  pre.prompt{max-height:none}
+  #view{break-before:auto}
+}
+@page{margin:14mm}
+</style>
+</head>
+<body>
+<!--__NAV__-->
+<main class="wrap" id="main">
+  <header class="pagehead noprint">
+    <span class="eyebrow">Tools · Where to look</span>
+    <h1>This TSM result isn't where we want it. Where should we look?</h1>
+    <p class="lede">Pick a Tenant Satisfaction Measure, or a landlord to see which of its results most need attention. This page joins up what the model already holds: the work that drives each measure, the services residents use, the rules behind the work, where records change hands, and the questions to ask your own data. It doesn't use AI, so the answer is the same for everyone and you can check every part of it.</p>
+    <div class="forwho"><b>Useful for:</b><span class="persona">Boards and executives</span><span class="persona">Performance and insight teams</span><span class="persona">Service leads</span><span class="persona">Tenant panels</span></div>
+    <ol class="howto">
+      <li>Pick a measure, or pick a landlord and choose one of the results that needs attention.</li>
+      <li>Start with the work that drives the measure, then the work that influences it.</li>
+      <li>Take the questions to your own data. Copy the view into a board paper, or into your AI assistant to go further.</li>
+    </ol>
+  </header>
+
+  <section class="sec noprint" aria-labelledby="h-pick">
+    <h2 id="h-pick"><span class="step">1</span>Choose what to look at</h2>
+    <div class="two">
+      <div class="panel">
+        <h3>Pick a measure</h3>
+        <label for="mSel">Tenant Satisfaction Measure</label>
+        <select id="mSel"></select>
+        <p class="note">"Tenants' view" measures come from the tenant survey. "Landlord's figures" come from the landlord's own records.</p>
+      </div>
+      <div class="panel">
+        <h3>Pick a landlord</h3>
+        <div id="llBox"></div>
+        <div class="attn" id="attn"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="view" class="sec" tabindex="-1"></div>
+</main>
+<script>
+const D = __DATA__;
+const I = __INFO__;
+const W = __WTL__;
+/*__COMMON_JS__*/
+/*__TSM_JS__*/
+document.documentElement.classList.toggle('sym', symWant());
+const REG = layer('regulation'), AIL = layer('ai-impact'), COM = layer('communications');
+const OBL = REG ? Object.fromEntries(REG.register.map(o => [o.id, o])) : {};
+const THEMES = [['overall', 'Overall'], ['repairs', 'Keeping properties in good repair'], ['safety', 'Maintaining building safety'], ['engagement', 'Respectful and helpful engagement'], ['complaints', 'Effective handling of complaints'], ['neighbourhood', 'Responsible neighbourhood management']];
+const THN = Object.fromEntries(THEMES);
+const mName = mid => MEAS[mid] ? MEAS[mid].n.slice(mid.length + 1) : mid;
+const mFull = mid => `${mid} ${mName(mid)}`;
+const kindN = mid => MEAS[mid] && MEAS[mid].t === 'perception' ? "Tenants' view" : "Landlord's figures";
+const fnName = c => FNI[c] ? FNI[c].n : (ACT[c] ? ACT[c].n : c);
+const fnOf = c => FNI[c] ? c : c.split('.').slice(0, 2).join('.');
+const partLc = k => { const n = partN(k); return n ? n.charAt(0).toLowerCase() + n.slice(1) : ''; }; // "all ASB", "stage one"
+const keyN = k => partN(k) ? `${k.split('.')[0]} ${partLc(k)}` : k;
+const listAnd = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const fmtWhen = d => { const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(d); if (!m) return d; const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return m[3] ? `${+m[3]} ${mon[+m[2] - 1]} ${m[1]}` : m[2] ? `${mon[+m[2] - 1]} ${m[1]}` : m[1]; };
+const untag = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+const pageUrl = () => { const u = new URL(location.href); u.hash = ''; return u.toString(); };
+let cur = null; // the measure on show
+
+// 1. Pick a measure: all 22, grouped by theme
+$('#mSel').innerHTML = `<option value="">Choose a measure…</option>` + THEMES.map(([th, n]) => { const ms = TSMLY.register.filter(m => m.th === th); return ms.length ? `<optgroup label="${esc(n)}">${ms.map(m => `<option value="${m.id}">${esc(mFull(m.id))} (${kindN(m.id).toLowerCase()})</option>`).join('')}</optgroup>` : ''; }).join('');
+$('#mSel').addEventListener('change', e => setMeasure(e.target.value || null, true));
+$('#attn').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { setMeasure(b.dataset.m, true); $('#mSel').value = b.dataset.m; } });
+
+// 1. Pick a landlord: the atlas's picker. The results load when you start to pick, or when the link names a landlord
+function renderPicker() {
+  const had = document.activeElement && document.activeElement.id, typed = $('#llIn') ? $('#llIn').value : '';
+  if (RES.err) { $('#llBox').innerHTML = `<p class="lpick-msg">${esc(RES.err)}</p>`; return; }
+  if (!RES.data) {
+    $('#llBox').innerHTML = `<div class="lpick"><label class="lwho">Landlord <input id="llIn" list="llList" autocomplete="off" placeholder="Start typing a landlord's name"><datalist id="llList"></datalist></label></div><p class="lpick-msg">Published results are for landlords with 1,000 or more homes.</p>`;
+    $('#attn').innerHTML = '';
+    return;
+  }
+  const li = resLi(), me = RES.data.L[li];
+  $('#llBox').innerHTML = resControls('Landlord') + (me ? `<p class="lwhohead"><b>${esc(me[1])}</b> · ${me[2] === 'LARP' ? 'Council' : 'Housing association'}${me[3] ? ` · ${esc(me[3])} homes` : ''}${me[4] ? ` · ${esc(me[4])}` : ''}<br><small>${yearN(RES.year)} results compared with ${resCmpName(me)} (${resGroup(li).length})${resPrevYear() ? `, and with ${yearN(resPrevYear())}` : ''}.</small></p>` : `<p class="lpick-msg">Published results are for landlords with 1,000 or more homes.</p>`);
+  if (!me && typed && $('#llIn')) $('#llIn').value = typed; // keep what someone was typing while the results loaded
+  if (had && document.getElementById(had)) document.getElementById(had).focus();
+  renderAttention();
+}
+const startLoad = () => { if (!RES.data && !RES.loading) loadRes().then(() => { renderPicker(); if (cur) renderView(false); }); };
+$('#llBox').addEventListener('focusin', e => { if (e.target.id === 'llIn') startLoad(); });
+$('#llBox').addEventListener('input', e => { if (e.target.id === 'llIn') startLoad(); });
+
+// The measures that most need attention for the landlord picked: worst first
+function attention() {
+  const bottom = [], fell = [], moved = [];
+  TSMLY.register.forEach(m => resMeasure(m.id).forEach(x => {
+    if (x.q === 0) bottom.push({ m: m.id, ...x });
+    if (x.fall && x.fall.fell) fell.push({ m: m.id, ...x });
+    else if (x.fall && x.fall.unclear && Math.abs(x.fall.d) >= 0.05) moved.push({ m: m.id, ...x });
+  }));
+  bottom.sort((a, b) => a.p - b.p);
+  const f = TSMLY.falls || {};
+  fell.sort((a, b) => b.fall.size / (b.fall.rate ? f.rate : f.percent) - a.fall.size / (a.fall.rate ? f.rate : f.percent));
+  return { bottom, fell, moved };
+}
+const changeTxt = (x) => { const fl = x.fall; if (!fl) return ''; const up = fl.d > 0; return isRate(x.m || x.k.split('.')[0]) ? `${up ? 'up' : 'down'} ${Math.abs(fl.d).toFixed(1)} per 1,000 homes (${Math.abs(Math.round(100 * fl.d / (x.prev || 1)))}%)` : `${up ? 'up' : 'down'} ${Math.abs(fl.d).toFixed(1)} percentage points`; };
+const pickBtn = (mid, k) => `<button type="button" class="linkbtn" data-m="${mid}"${cur === mid ? ' aria-current="true"' : ''}>${esc(mFull(mid))}${partN(k) ? `: ${esc(partLc(k))}` : ''}</button>`;
+function renderAttention() {
+  if (!RES.data || resLi() < 0) { $('#attn').innerHTML = ''; return; }
+  const { bottom, fell, moved } = attention(), py = resPrevYear(), f = TSMLY.falls || {};
+  $('#attn').innerHTML = `<p class="note">Small changes from year to year can be down to who answered the survey, so look at the numbers, not just the label.</p>
+  <div><h4>In the bottom quarter (${bottom.length})</h4>${bottom.length ? `<ul>${bottom.map(x => `<li>${pickBtn(x.m, x.k)}<small><b>${fmtV(x.k, x.v)}</b>${qChip(0)} · middle ${fmtV(x.k, x.med)} · ${x.n} landlords compared</small></li>`).join('')}</ul>` : `<p class="empty">None of this landlord's ${yearN(RES.year)} results is in the bottom quarter of ${resCmpName(RES.data.L[resLi()])}.</p>`}</div>
+  <div><h4>Fell since ${py ? yearN(py) : 'last year'} (${fell.length})</h4>${!py ? `<p class="empty">There's no earlier year to compare with.</p>` : fell.length ? `<ul>${fell.map(x => `<li>${pickBtn(x.m, x.k)}<small><b>${fmtV(x.k, x.v)}</b> from ${fmtV(x.k, x.prev)}, ${changeTxt(x)}${x.q != null ? ` · ${QN[x.q].toLowerCase()}` : ''}</small></li>`).join('')}</ul>` : `<p class="empty">No result fell by ${f.percent} percentage points or more (or ${f.rate}% for a rate) since ${yearN(py)}.</p>`}</div>
+  ${moved.length ? `<div><h4>Changed, but not called a fall (${moved.length})</h4><ul>${moved.map(x => `<li>${pickBtn(x.m, x.k)}<small><b>${fmtV(x.k, x.v)}</b> from ${fmtV(x.k, x.prev)}, ${changeTxt(x)}. ${esc(MEAS[x.m].wn)}.</small></li>`).join('')}</ul></div>` : ''}
+  <p class="note">A fall is a change in the worse direction of ${f.percent} percentage points or more for a percentage, or ${f.rate}% or more for a rate such as cases per 1,000 homes. Complaints and anti-social behaviour cases per 1,000 homes are never called a fall: more can mean residents find it easier to report.</p>`;
+}
+
+// 2. The measure
+const dirTxt = mid => { const w = worseOf(mid); return w === 'lower' ? 'Higher is better' : w === 'higher' ? 'Lower is better' : "Higher isn't clearly better or worse"; };
+function headHtml(mid) {
+  const m = MEAS[mid];
+  return `<div class="mhead"><span class="eyebrow">${esc(THN[m.th] || '')}</span><h2 id="mTitle"><span class="num">${mid}</span>${esc(mName(mid))}</h2>
+  <div class="tags"><span class="tag">${kindN(mid)}: ${m.t === 'perception' ? 'from the tenant survey' : "from the landlord's own records"}</span><span class="tag">Reported as ${esc(m.u)}</span><span class="tag dir">${dirTxt(mid)}</span></div>
+  ${m.note ? `<p>${esc(m.note)}.</p>` : ''}${m.wn ? `<p class="note">${esc(m.wn)}. Changes are shown, but never labelled a fall, and there are no quartiles for it.</p>` : ''}
+  ${landlordHtml(mid)}</div>`;
+}
+// A landlord's results for the measure: every published year, the change, the quartile and the middles; then a dot strip
+function landlordHtml(mid) {
+  if (!RES.who) return '';
+  if (!RES.data) return `<p class="lpick-msg">${RES.err ? esc(RES.err) : 'Loading the landlord results…'}</p>`;
+  const li = resLi(), me = RES.data.L[li]; if (li < 0) return '';
+  const keys = resKeys(mid).filter(({ i }) => RES.data.years.some(y => { const c = resCol(y, i); return c && c[li] != null; }));
+  if (!keys.length) return `<p class="lpick-msg">${esc(me[1])} has no published result for ${esc(mFull(mid))}${RES.ten === 'O' ? ' for shared owners' : ''}.</p>`;
+  return keys.map(({ k, i }) => {
+    let prev = null;
+    const rows = RES.data.years.map(y => { const r = resRate(mid, i, li, y); if (!r) return ''; const all = resRate(mid, i, li, y, 'all'); const fl = resFall(mid, r.v, prev); prev = r.v;
+      return `<tr><th scope="row">${yearN(y)}</th><td class="n" data-label="Result">${fmtV(k, r.v)}</td><td data-label="Change">${fl ? `${fl.d > 0 ? '▲ up' : fl.d < 0 ? '▼ down' : 'no change,'} ${Math.abs(fl.d).toFixed(1)}${isRate(mid) ? ' per 1,000' : ' points'}${fl.fell ? ' <b>(a fall)</b>' : ''}` : '–'}</td><td data-label="Quarter">${r.q != null ? qChip(r.q) : '<span class="note">Not rated</span>'}</td><td class="n" data-label="Middle of group">${fmtV(k, r.med)}</td><td class="n" data-label="Landlords">${r.n}</td><td class="n" data-label="Sector median">${fmtV(k, all ? all.med : null)}</td></tr>`; }).join('');
+    return `<div class="restbl"><table class="data"><caption>${esc(me[1])}: ${esc(keyN(k))}, compared with ${resCmpName(me)}</caption><thead><tr><th scope="col">Year</th><th scope="col" class="n">Result</th><th scope="col">Change</th><th scope="col">Quarter</th><th scope="col" class="n">Middle of group</th><th scope="col" class="n">Landlords</th><th scope="col" class="n">Sector median</th></tr></thead><tbody>${rows}</tbody></table></div>${stripHtml(mid, k, i, li)}`;
+  }).join('');
+}
+function stripHtml(mid, k, ki, li) {
+  const r = resRate(mid, ki, li, RES.year); if (!r) return '';
+  const py = resPrevYear(); const pc = py && resCol(py, ki); const pv = pc ? pc[li] : null;
+  const vals = r.vals, lo = Math.min(...vals, pv ?? Infinity), hi = Math.max(...vals, pv ?? -Infinity);
+  const W0 = matchMedia('(max-width:620px)').matches ? 340 : 600, L0 = 16, R0 = W0 - 16, x = v => hi === lo ? (L0 + R0) / 2 : L0 + (v - lo) / (hi - lo) * (R0 - L0);
+  const w = worseOf(mid), q = p => vals[Math.min(vals.length - 1, Math.floor(p * vals.length))];
+  const cuts = w === 'unclear' ? [] : [0.25, 0.5, 0.75].map(q);
+  const dots = vals.map((v, j) => `<circle class="o" cx="${x(v).toFixed(1)}" cy="${(46 + ((j * 7) % 5 - 2) * 5).toFixed(1)}" r="3"></circle>`).join('');
+  const left = w === 'lower' ? 'Worse' : w === 'higher' ? 'Better' : 'Lower', right = w === 'lower' ? 'Better' : w === 'higher' ? 'Worse' : 'Higher';
+  const label = `${keyN(k)}, ${yearN(RES.year)}: ${RES.data.L[li][1]} ${fmtV(k, r.v)}${r.q != null ? `, ${QN[r.q].toLowerCase()}` : ''}. ${r.n} landlords compared, from ${fmtV(k, Math.min(...vals))} to ${fmtV(k, Math.max(...vals))}, middle ${fmtV(k, r.med)}.${pv != null ? ` ${yearN(py)}: ${fmtV(k, pv)}.` : ''}`;
+  return `<div class="strip"><svg class="ds" viewBox="0 0 ${W0} 96" role="img" aria-label="${esc(label)}">
+    <line class="ax" x1="${L0}" x2="${R0}" y1="70" y2="70"></line>
+    ${cuts.map((c, j) => `<line class="cut" x1="${x(c).toFixed(1)}" x2="${x(c).toFixed(1)}" y1="24" y2="70"></line>${j === 1 ? `<text class="lab" x="${x(c).toFixed(1)}" y="18" text-anchor="middle">Middle ${fmtV(k, r.med)}</text>` : ''}`).join('')}
+    ${dots}
+    ${pv != null ? `<circle class="prev" cx="${x(pv).toFixed(1)}" cy="46" r="8"></circle>` : ''}
+    <circle class="me" cx="${x(r.v).toFixed(1)}" cy="46" r="7"></circle>
+    <text class="lab" x="${L0}" y="88">← ${left} · ${fmtV(k, lo)}</text><text class="lab" x="${R0}" y="88" text-anchor="end">${fmtV(k, hi)} · ${right} →</text>
+  </svg></div><div class="dskey"><span><i class="me"></i>${esc(RES.data.L[li][1])}, ${yearN(RES.year)}: ${fmtV(k, r.v)}</span>${pv != null ? `<span><i class="prev"></i>${yearN(py)}: ${fmtV(k, pv)}</span>` : ''}<span><i class="o"></i>Each other landlord compared (${r.n})</span>${cuts.length ? '<span>Dashed lines: where each quarter starts</span>' : ''}</div>`;
+}
+
+// 3. Where to look: one card per function the TSM layer links to the measure, drives first
+const aiLine = c => {
+  const a = W.fn[c] && W.fn[c].ai; if (!a || !AIL) return '';
+  const vals = AIL.fields.find(f => f.id === 'impact').vals, n = FNI[c].a.length;
+  const can = vals.filter(v => v.id !== 'none' && a.impact[v.id]);
+  const total = can.reduce((s, v) => s + a.impact[v.id], 0);
+  const people = a.person.map(x => (ACT[x] ? ACT[x].n : x).toLowerCase());
+  return `${total ? `${total} of ${n} activities could change with AI (${can.map(v => `${a.impact[v.id]} ${v.n.toLowerCase()}`).join(', ')})` : `No material role for AI in its ${n} activities`}${people.length ? `; a person stays in charge of ${people.length === n ? 'all of them' : people.map(esc).join(', ')}` : ''}.`;
+};
+const commsLine = c => {
+  const r = W.fn[c] && W.fn[c].comms; if (!r || !COM) return '';
+  const bits = [r.leads ? `leads ${plural(r.leads, 'activity', 'activities')}` : '', r.shapes ? `shapes the message in ${plural(r.shapes, 'activity', 'activities')}` : '', r.informs ? `needs to explain ${plural(r.informs, 'activity', 'activities')}` : ''].filter(Boolean);
+  return bits.length ? `Communications ${bits.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'Communications has no direct role.';
+};
+function cardHtml(code, rel) {
+  const fc = fnOf(code), f = FNI[fc], d = W.fn[fc] || { req: [], reg: [], flows: [] };
+  const reqs = d.req.map(r => RQ[r]).filter(Boolean);
+  const rules = d.reg.map(([id, rr, soon]) => { const o = OBL[id]; if (!o) return ''; return `<li><span class="rtag${rr === 'requires' ? ' req' : ''}">${rr === 'requires' ? 'Requires' : 'Shapes'}</span>${o.url ? `<a href="${esc(o.url)}">${esc(o.n)}</a>` : esc(o.n)}${soon.map(([dt, cert, s]) => `<span class="soon"><b>Changing ${esc(fmtWhen(dt))}${cert === 'expected' ? ' (expected)' : ''}:</b> ${esc(s)}</span>`).join('')}</li>`; }).join('');
+  // Handoffs grouped by the function on the other side: "takes the case and the work order from 01.1 Contact centre"
+  const byFn = (hs, word) => { const by = new Map(); hs.forEach(([e, f]) => { const n = `the ${(W.entities[e] || e).toLowerCase()}`; if (!by.has(f)) by.set(f, []); if (!by.get(f).includes(n)) by.get(f).push(n); }); return [...by].map(([f, es]) => `${esc(listAnd(es))} ${word} ${f} ${esc(fnName(f))}`).join('; '); };
+  const flows = d.flows.map(fl => { const ins = byFn(fl.in, 'from'), outs = byFn(fl.out, 'to');
+    return `<li>In <a href="information.html?flow=${encodeURIComponent(fl.id)}">${esc(fl.n.toLowerCase())}</a>: ${ins ? `takes ${ins}` : ''}${ins && outs ? '. It passes ' : outs ? 'passes ' : ''}${outs}${!ins && !outs ? 'part of the flow, with no handoff between function areas here' : ''}.</li>`; }).join('');
+  return `<article class="fcard ${rel}" aria-labelledby="fc-${fc.replace('.', '-')}"><span class="rel">${rel === 'drives' ? 'Drives' : 'Influences'} ${esc(cur)}</span>
+    <h3 id="fc-${fc.replace('.', '-')}"><span class="num">${fc}</span>${esc(f.n)}</h3><span class="area">${f.area.c} ${esc(f.area.n)}${code !== fc ? ` · linked through activity ${code} ${esc(fnName(code))} only` : ''}</span>
+    <details><summary>Its ${plural(f.a.length, 'activity', 'activities')}</summary><ol>${f.a.map((n, k) => `<li><span class="num">${fc}.${k + 1}</span>${esc(n)}</li>`).join('')}</ol></details>
+    <dl>
+      <div><dt>What residents experience</dt><dd>${reqs.length ? `<ul>${reqs.map(r => `<li><span class="num">${r.c}</span>${esc(r.n)}${r.n !== r.s.n ? ` <span class="note">(${esc(r.s.n)})</span>` : ''}</li>`).join('')}</ul>` : 'No request relies on it directly: it\'s work residents don\'t see, behind the services.'}</dd></div>
+      <div><dt>The rules</dt><dd>${rules ? `<ul>${rules}</ul>` : 'No law, standard or code in the register is linked to it.'}</dd></div>
+      <div><dt>Where information changes hands</dt><dd>${flows ? `<ul>${flows}</ul>` : 'Not in a mapped information flow yet.'}</dd></div>
+      <div><dt>AI and communications</dt><dd>${esc(aiLine(fc))} ${esc(commsLine(fc))}</dd></div>
+    </dl>
+    <a class="go" href="index.html#${fc}">See it in the atlas<span class="vh">: ${fc} ${esc(f.n)}</span></a></article>`;
+}
+function lookHtml(mid) {
+  const ls = W.measures[mid].links;
+  if (!ls.length) return `<section class="sec" aria-labelledby="h-look"><h2 id="h-look"><span class="step">3</span>Where to look</h2><p>The model doesn't link ${esc(mFull(mid))} to particular work, because it reflects everything a landlord does. Start with the measures that move with it, above, and the work behind those.</p></section>`;
+  const dr = ls.filter(l => l[1] === 'drives'), inf = ls.filter(l => l[1] === 'influences');
+  return `<section class="sec" aria-labelledby="h-look"><h2 id="h-look"><span class="step">3</span>Where to look</h2>
+    <p>The Tenant Satisfaction Measures layer links ${plural(dr.length, 'function', 'functions')} that drive ${esc(mid)}: the work directly produces the result. ${inf.length ? `${plural(inf.length, 'more influences', 'more influence')} it, less directly.` : ''} These are judgements about typical practice, not a formula: <a href="${esc(D.repo ? D.repo + '/blob/main/layers/tsm/links.csv' : 'layers/tsm.csv')}">check or challenge the links</a>.</p>
+    ${dr.length ? `<h3 class="eyebrow">Drives (${dr.length})</h3><div class="fcards">${dr.map(([c, r]) => cardHtml(c, r)).join('')}</div>` : ''}
+    ${inf.length ? `<h3 class="eyebrow">Influences (${inf.length})</h3><div class="fcards">${inf.map(([c, r]) => cardHtml(c, r)).join('')}</div>` : ''}</section>`;
+}
+
+// 4. Questions to ask your own data
+function questionsHtml(mid) {
+  const Q = W.questions || {}, qs = (Q.q || {})[mid] || [];
+  const reviewed = Q.status === 'reviewed' && Q.reviewed_by;
+  return `<section class="sec" aria-labelledby="h-qs"><h2 id="h-qs"><span class="step">4</span>Questions to ask your own data</h2>
+    <p class="draft${reviewed ? ' ok' : ''}">${reviewed ? `Reviewed by ${esc(Q.reviewed_by)}${Q.reviewed_on ? `, ${esc(fmtWhen(Q.reviewed_on))}` : ''}` : 'Draft questions, not yet reviewed by a performance specialist'}</p>
+    <p>The questions a good analyst would ask first. The model can tell you where to look; only your own data can tell you what's happening.</p>
+    <ol class="qs">${qs.map(([q, n]) => `<li>${esc(q)}<small>Data you'd need: ${esc(n)}</small></li>`).join('')}</ol>
+    <p class="note">${D.repo ? `<a href="${esc(D.repo)}/blob/main/layers/tsm/questions.yaml">Suggest a better question</a>. ` : ''}Curated by hand, not generated.</p></section>`;
+}
+
+// 5. Measures that move together
+const shared = mid => { const mine = new Set(W.measures[mid].links.map(l => fnOf(l[0]))); return Object.entries(W.measures).filter(([o]) => o !== mid).map(([o, d]) => [o, [...new Set(d.links.map(l => fnOf(l[0])).filter(c => mine.has(c)))]]).filter(x => x[1].length).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])); };
+const strength = r => { const a = Math.abs(r); return a >= 0.7 ? 'strongly' : a >= 0.4 ? 'moderately' : a >= 0.2 ? 'weakly' : 'barely'; };
+const sgn = m => worseOf(m) === 'higher' ? -1 : 1;
+function corrTxt(mid, o, r) {
+  if (worseOf(mid) !== 'unclear' && worseOf(o) !== 'unclear') { const rr = r * sgn(mid) * sgn(o); return `Landlords with better ${mid} results tend to have ${rr >= 0 ? 'better' : 'worse'} ${o} results.`; }
+  return `Landlords with a higher ${mid} figure tend to have a ${r >= 0 ? 'higher' : 'lower'} ${o} figure.`;
+}
+function togetherHtml(mid) {
+  const sh = shared(mid), cs = W.measures[mid].corr || [], C = W.corr;
+  const tp01 = !W.measures[mid].links.length;
+  return `<section class="sec" aria-labelledby="h-tog"><h2 id="h-tog"><span class="step">${tp01 ? 3 : 5}</span>Measures that move together</h2>
+    ${tp01 ? `<p class="callout">${esc(mFull(mid))} reflects everything a landlord does, so the model doesn't link it to particular work, and this page won't invent links. Start here instead: the measures below tend to be high or low together with it across landlords. Pick one to see the work behind it.</p>` : ''}
+    <div class="together">
+      <div class="panel"><h3>Share functions with ${esc(mid)}</h3>${sh.length ? `<ul>${sh.map(([o, fs]) => `<li><button type="button" class="linkbtn" data-go="${o}">${esc(mFull(o))}</button><small>Both linked to ${fs.map(c => `${c} ${esc(fnName(c))}`).join(', ')}</small></li>`).join('')}</ul>` : `<p class="empty">${tp01 ? 'No functions are linked to it, so none are shared.' : 'No other measure is linked to the same functions.'}</p>`}</div>
+      <div class="panel"><h3>Move with ${esc(mid)} across landlords</h3>
+        <p class="note">This shows which results tend to be high or low together across landlords. It doesn't show that one causes the other.</p>
+        ${cs.length ? `<ul>${cs.map(([o, r, n]) => `<li><button type="button" class="linkbtn" data-go="${o}">${esc(mFull(o))}</button><small>Moves ${strength(r)} with it (rank correlation ${r.toFixed(2)}, ${n} landlords). ${esc(corrTxt(mid, o, r))}</small></li>`).join('')}</ul>` : '<p class="empty">Not enough landlords published both results to say.</p>'}
+        ${C ? `<p class="note">${yearN(C.year)} published results, for landlords that reported both measures${C.series[mid] && C.series[mid] !== mid ? ` (${esc(keyN(C.series[mid]))})` : ''}. <a href="layers/tsm-correlations.json">Every pair, to check (JSON)</a>.</p>` : ''}</div>
+    </div></section>`;
+}
+$('#view').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { setMeasure(b.dataset.go, true); $('#mSel').value = b.dataset.go; } });
+
+// 6. Take it further
+function promptText(mid) {
+  const ls = W.measures[mid].links, L = [];
+  L.push(`Using the Open Housing Operating Model file I've attached (model-for-ai.md), help me work out where to look in our organisation for improvements.`, '');
+  L.push(`Measure: ${mFull(mid)} (${kindN(mid).toLowerCase()}, reported as ${MEAS[mid].u}${MEAS[mid].note ? `; ${MEAS[mid].note.toLowerCase()}` : ''}).`);
+  const li = resLi();
+  if (li >= 0) resKeys(mid).forEach(({ k, i }) => { const ys = RES.data.years.map(y => { const r = resRate(mid, i, li, y); return r ? `${yearN(y)} ${fmtV(k, r.v)}${r.q != null ? ` (${QN[r.q].toLowerCase()} of ${r.n} landlords, middle ${fmtV(k, r.med)})` : ''}` : ''; }).filter(Boolean); if (ys.length) L.push(`Our published results (${RES.data.L[li][1]}${partN(k) ? `, ${partN(k).toLowerCase()}` : ''}): ${ys.join('; ')}.`); });
+  if (ls.length) { L.push('', 'The model says these functions drive or influence it:'); ls.forEach(([c, r]) => L.push(`- ${r === 'drives' ? 'Drives' : 'Influences'}: ${fnOf(c)} ${fnName(fnOf(c))}`)); }
+  else L.push('', 'The model doesn\'t link this measure to particular work, because it reflects everything a landlord does.');
+  const cs = W.measures[mid].corr || []; if (cs.length) L.push('', `Measures whose results tend to move with it across landlords: ${cs.map(([o]) => mFull(o)).join('; ')}.`);
+  L.push('', '1. For each function, say what typically goes wrong that would affect this measure, and what I should check in our own data.', '2. Use the model\'s services, regulation and information flows to point out anything else that often affects it.', '3. Finish with the five questions I should ask our teams first.', '', 'Quote codes exactly, and say which parts are the model\'s judgement and which are your own suggestions. Small changes from year to year can be down to who answered the survey.');
+  return L.join('\n');
+}
+function plainText(mid) {
+  const L = [], m = MEAS[mid];
+  L.push(`Where to look: ${mFull(mid)}`, `${kindN(mid)}, reported as ${m.u}. ${dirTxt(mid)}.${m.note ? ` ${m.note}.` : ''}${m.wn ? ` ${m.wn}.` : ''}`);
+  const li = resLi();
+  if (li >= 0) { const me = RES.data.L[li]; L.push('', `${me[1]}, compared with ${untag(resCmpName(me))}:`); resKeys(mid).forEach(({ k, i }) => RES.data.years.forEach(y => { const r = resRate(mid, i, li, y); if (r) L.push(`- ${keyN(k)} ${yearN(y)}: ${fmtV(k, r.v)}${r.q != null ? `, ${QN[r.q].toLowerCase()}` : ''}, middle ${fmtV(k, r.med)} (${r.n} landlords)`); })); }
+  const ls = W.measures[mid].links;
+  L.push('', 'Where to look');
+  if (!ls.length) L.push('The model doesn\'t link this measure to particular work, because it reflects everything a landlord does. Start with the measures that move with it.');
+  ls.forEach(([c, r]) => { const fc = fnOf(c), d = W.fn[fc] || { req: [], reg: [], flows: [] };
+    L.push(`- ${r === 'drives' ? 'Drives' : 'Influences'}: ${fc} ${fnName(fc)} (${FNI[fc].area.c} ${FNI[fc].area.n})`);
+    if (d.req.length) L.push(`  Residents: ${d.req.map(x => RQ[x] ? `${x} ${RQ[x].n}` : x).join('; ')}`);
+    if (d.reg.length) L.push(`  Rules: ${d.reg.map(([id, rr, soon]) => `${OBL[id] ? OBL[id].n : id} (${rr})${soon.length ? ` - changing ${soon.map(s => fmtWhen(s[0])).join(', ')}` : ''}`).join('; ')}`);
+    d.flows.forEach(fl => { if (fl.in.length || fl.out.length) L.push(`  Information (${fl.n}): ${[...fl.in.map(([e, f]) => `${W.entities[e] || e} from ${f}`), ...fl.out.map(([e, t]) => `${W.entities[e] || e} to ${t}`)].join('; ')}`); });
+    L.push(`  AI and communications: ${aiLine(fc)} ${commsLine(fc)}`); });
+  const Q = W.questions || {};
+  L.push('', `Questions to ask your own data${Q.status === 'reviewed' ? '' : ' (draft, not yet reviewed by a performance specialist)'}`);
+  ((Q.q || {})[mid] || []).forEach(([q, n], j) => L.push(`${j + 1}. ${q} (Data you'd need: ${n})`));
+  const sh = shared(mid), cs = W.measures[mid].corr || [];
+  L.push('', 'Measures that move together');
+  if (sh.length) L.push(`Share functions: ${sh.map(([o, fs]) => `${mFull(o)} (${fs.join(', ')})`).join('; ')}`);
+  if (cs.length) L.push(`Move with it across landlords: ${cs.map(([o, r, n]) => `${mFull(o)} (${strength(r)}, ${r.toFixed(2)}, ${n} landlords)`).join('; ')}. This shows which results tend to be high or low together. It doesn't show that one causes the other.`);
+  L.push('', `Open Housing Operating Model, v${D.version} (CC BY 4.0). Recreate this view: ${pageUrl()}`);
+  return L.join('\n');
+}
+function furtherHtml(mid) {
+  return `<section class="sec noprint" aria-labelledby="h-fur"><h2 id="h-fur"><span class="step">6</span>Take it further</h2>
+    <div class="two">
+      <div class="panel"><h3>Ask your AI about this</h3><p class="note">A prompt with this measure${RES.who ? ", the landlord's results" : ''} and the functions above. Copy it into your AI assistant with <a href="model-for-ai.md">model-for-ai.md</a>, as the <a href="ask-ai.html">Ask your AI</a> page explains. Don't add personal data about residents or colleagues.</p><pre class="prompt" id="prompt" tabindex="0" role="region" aria-label="Prompt to copy">${esc(promptText(mid))}</pre><div class="btnrow"><button type="button" class="btn primary" data-copy="prompt">Copy the prompt</button></div></div>
+      <div class="panel"><h3>Use it in a board paper or email</h3><p class="note">The whole view as plain text, with a link that recreates it, or a clean printout.</p><div class="btnrow"><button type="button" class="btn" data-copy="text">Copy as text</button><button type="button" class="btn" id="printBtn">Print</button></div></div>
+    </div></section>`;
+}
+async function copy(text, b, label, pre) {
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; say(label + ' copied.'); }
+  catch (err) { if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Selected. Press Command or Control and C to copy it.'); } else say("Couldn't copy. Your browser may not allow it on this page."); }
+  setTimeout(() => { b.textContent = label === 'Prompt' ? 'Copy the prompt' : 'Copy as text'; }, 2500);
+}
+$('#view').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]');
+  if (b) copy(b.dataset.copy === 'prompt' ? promptText(cur) : plainText(cur), b, b.dataset.copy === 'prompt' ? 'Prompt' : 'The view', b.dataset.copy === 'prompt' ? $('#prompt') : null);
+  if (e.target.closest('#printBtn')) print();
+});
+
+// The view: TP01 has no linked functions, so the measures that move with it come first
+function renderView(focus) {
+  if (!cur) { $('#view').innerHTML = `<p class="empty noprint">Pick a measure${RES.who ? ', or one of the results above,' : ' or a landlord'} to see where to look.</p>`; return; }
+  const tp01 = !W.measures[cur].links.length;
+  $('#view').innerHTML = `<section class="sec" aria-labelledby="mTitle"><span class="eyebrow noprint">2 · The measure</span>${headHtml(cur)}</section>`
+    + (tp01 ? togetherHtml(cur) + lookHtml(cur) : lookHtml(cur)) + questionsHtml(cur) + (tp01 ? '' : togetherHtml(cur)) + furtherHtml(cur);
+  $$('#view section > h2 .step').forEach((x, i) => { x.textContent = i + 3; }); // numbered in the order shown
+  if (focus) $('#view').focus({ preventScroll: false });
+}
+function setMeasure(mid, push) {
+  cur = mid && MEAS[mid] ? mid : null;
+  if (push) { try { const u = new URL(location.href); if (cur) u.searchParams.set('measure', cur); else u.searchParams.delete('measure'); history.replaceState(null, '', u); } catch (e) {} }
+  renderView(push && !!cur); renderAttention();
+  if (push) say(cur ? `Showing where to look for ${mFull(cur)}: ${W.measures[cur].links.length ? plural(W.measures[cur].links.length, 'linked function', 'linked functions') : 'no linked functions, so the measures that move with it come first'}.` : 'No measure chosen.');
+}
+RES.onLoad = () => {};
+RES.onPick = () => { renderPicker(); renderView(false); const me = RES.data && RES.data.L[resLi()]; if (me) { const a = attention(); say(`Showing ${me[1]}: ${plural(a.bottom.length, 'result', 'results')} in the bottom quarter and ${plural(a.fell.length, 'fall', 'falls')} since last year.`); } else say('Landlord cleared.'); };
+RES.onChange = () => { renderPicker(); renderView(false); say('Results updated.'); };
+
+// Start from the link: ?measure=TP09&landlord=L4240 recreates a view
+const params = new URLSearchParams(location.search);
+RES.who = params.get('landlord') || null;
+const m0 = (params.get('measure') || '').toUpperCase();
+if (MEAS[m0]) { $('#mSel').value = m0; cur = m0; }
+renderPicker(); renderView(false);
+if (RES.who) startLoad();
+</script>
+</body>
+</html>

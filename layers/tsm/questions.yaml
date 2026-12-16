@@ -1,0 +1,284 @@
+# Questions to ask your own data, for each Tenant Satisfaction Measure
+#
+# The questions a good analyst would ask first when a result isn't where a landlord wants it.
+# Shown on the "Where to look" page. Each measure has 4 to 6 questions, and each question says
+# the data you'd need to answer it.
+#
+# status:      draft until a performance or insight specialist has reviewed the questions, then reviewed
+# reviewed_by: the reviewer's name (and organisation, if they're happy to be named). Empty while it's a draft.
+# reviewed_on: the date of the review, YYYY-MM-DD
+#
+# Curated by hand, not generated. To suggest a better question, open an issue or a pull request.
+
+status: draft
+reviewed_by: ""
+reviewed_on: ""
+
+questions:
+  TP01:
+  - q: Which other measures moved with overall satisfaction this year, and which didn't?
+    needs: Your TSM results for this year and last, for all 22 measures
+  - q: How does overall satisfaction differ between tenants who had a repair, made a complaint or reported anti-social behaviour in the last year, and those who didn't?
+    needs: Survey responses linked to repairs, complaints and ASB case records for each respondent
+  - q: Does satisfaction differ by area, type of home, age of tenant or length of tenancy?
+    needs: Survey responses with property, area and household details
+  - q: What do the free-text comments of dissatisfied tenants talk about most?
+    needs: Free-text survey comments, coded by theme
+  - q: Did anything change in how the survey was carried out, such as the method, timing, contractor or response rate?
+    needs: Survey method statements for both years, and response rates
+  - q: Which groups of tenants are under-represented among the people who answered?
+    needs: The profile of respondents compared with the profile of all tenants
+
+  TP02:
+  - q: How does satisfaction differ between tenants whose last repair was fixed first time and those who needed more than one visit?
+    needs: Survey responses linked to each respondent's repairs history, with first-time fix and repeat visit flags
+  - q: Which trades, contractors or areas have the lowest repairs satisfaction?
+    needs: Transactional repairs satisfaction by trade, contractor and patch
+  - q: How many repairs had a missed or rearranged appointment, and did satisfaction differ for those?
+    needs: Appointment records with missed and rearranged flags, linked to satisfaction
+  - q: Do satisfied and dissatisfied tenants differ in how often they had to chase their repair?
+    needs: Contact records for repairs (calls, emails, portal messages) linked to each job
+  - q: Has the mix of repairs changed, such as more damp and mould or more major works?
+    needs: Repairs volumes by type and priority for this year and last
+
+  TP03:
+  - q: How long did repairs take from report to completion, by priority, compared with last year?
+    needs: Repairs log with report and completion dates and priority
+  - q: How many repairs waited for materials, a second trade or a follow-on job?
+    needs: Job records with follow-on and materials-delay reasons
+  - q: Do tenants who were told a realistic date up front rate the time taken better?
+    needs: Appointment and target dates given to tenants, linked to satisfaction
+  - q: Which kinds of repair take longest, and are they the same ones tenants are least satisfied with?
+    needs: Completion times by repair type, linked to transactional satisfaction
+  - q: Do your repairs timescale figures (RP02) and tenants' views of time taken tell the same story?
+    needs: RP02 by month alongside transactional satisfaction with time taken
+
+  TP04:
+  - q: How does satisfaction differ between homes that have and haven't had planned works recently?
+    needs: Planned works history by home, linked to survey responses
+  - q: Are tenants in homes with old or failing components (kitchens, bathrooms, windows, roofs) less satisfied?
+    needs: Stock condition data on component age and condition, linked to survey responses
+  - q: How many homes have open damp and mould cases or category 1 hazards, and how satisfied are those tenants?
+    needs: Damp and mould case log and HHSRS records, linked to survey responses
+  - q: How up to date is your stock condition data, and which homes haven't been surveyed for five years or more?
+    needs: Stock condition survey dates by home
+  - q: Were planned programmes delayed or cut back this year?
+    needs: Planned works programme, planned against delivered
+
+  TP05:
+  - q: How many homes had an overdue gas, electrical, fire, water or lift check at any point in the year?
+    needs: Compliance records with due and completed dates for each check
+  - q: How does satisfaction with safety differ for tenants with open damp and mould cases or outstanding safety actions?
+    needs: Damp and mould cases and outstanding remedial actions, linked to survey responses
+  - q: Do tenants in blocks with fire safety works, cladding issues or building safety cases feel less safe?
+    needs: Building safety and fire risk assessment actions by block, linked to survey responses
+  - q: How many no-access cases for safety checks went on for longer than your process allows?
+    needs: No-access logs for safety checks, with dates and outcomes
+  - q: Do tenants know what safety checks you've done in their home and when?
+    needs: Survey comments, or a follow-up question about safety information
+
+  TP06:
+  - q: How many tenants took part in consultation, scrutiny or panels, and how many were told what changed as a result?
+    needs: Engagement records, and records of feedback to participants
+  - q: Which recommendations from scrutiny or resident panels were agreed, and how many were carried out?
+    needs: Scrutiny recommendations log with decisions and completion
+  - q: Does satisfaction differ between tenants who made a complaint and those who didn't?
+    needs: Survey responses linked to complaint records
+  - q: What did you change because of complaints this year, and did you tell tenants?
+    needs: Learning from complaints log, and published "you said, we did" updates
+  - q: Do tenants who've had a recent visit from a housing officer feel more listened to?
+    needs: Patch visit records linked to survey responses
+
+  TP07:
+  - q: Which kinds of news did tenants hear about late or not at all, such as rent changes, works or service changes?
+    needs: Survey free-text comments, and your communications plan for the year
+  - q: How many tenants have up-to-date contact details and communication preferences on record?
+    needs: Customer records with contact details, consent and preferences
+  - q: Do tenants who mostly use the portal, phone or post differ in how informed they feel?
+    needs: Contact channel use by tenant, linked to survey responses
+  - q: Were residents kept updated on their repairs, damp and mould cases and complaints?
+    needs: Update messages sent per case, against your service standards
+  - q: How many letters and notices were checked for plain English and accessibility before they went out?
+    needs: Communications review records and accessible format requests
+
+  TP08:
+  - q: Does agreement differ by ethnicity, age, disability or other protected characteristics?
+    needs: Survey responses with equality data, where tenants chose to give it
+  - q: How many tenants have a vulnerability or reasonable adjustment recorded, and was it followed?
+    needs: Vulnerability and reasonable adjustment records, and case notes
+  - q: What share of complaints mention staff attitude, being ignored or not being believed?
+    needs: Complaints coded by theme
+  - q: Do tenants in arrears, enforcement or ASB cases feel they're treated less fairly?
+    needs: Survey responses linked to arrears, enforcement and ASB case records
+  - q: Has turnover or vacancy in front-line roles changed in the areas with the lowest agreement?
+    needs: Staffing and turnover by team and patch
+
+  TP09:
+  - q: What share of complaints are about repairs? Has it changed?
+    needs: Complaints log coded by service area, for this year and last
+  - q: How many stage 1 responses met the Complaint Handling Code timescales? Did satisfaction differ for those that didn't?
+    needs: Complaint log with dates and outcomes, linked to survey responses
+  - q: Did the complainant get what was promised in the remedy?
+    needs: Remedy tracking, with promised and completed actions
+  - q: How many complaints were escalated to stage 2 or the Housing Ombudsman, and why?
+    needs: Escalation records with reasons, and Ombudsman cases and determinations
+  - q: Were complaints recognised and logged the first time the resident expressed dissatisfaction?
+    needs: Contact records and the complaint log, to compare when dissatisfaction was first raised with when a complaint was opened
+  - q: How many tenants who answered this question made more than one complaint in the year?
+    needs: Complaint log linked to survey responses
+
+  TP10:
+  - q: Which blocks or estates have the lowest satisfaction, and what did their last estate inspections find?
+    needs: Survey responses by block or estate, and estate inspection results
+  - q: Were cleaning and grounds visits carried out as scheduled?
+    needs: Cleaning and grounds maintenance schedules against visits completed
+  - q: How quickly were communal repairs, fly-tipping and graffiti dealt with?
+    needs: Communal repairs and estate job logs with report and completion dates
+  - q: Are your contractor quality scores consistent with what tenants say?
+    needs: Contractor quality monitoring results by block, alongside survey responses
+  - q: Do tenants know what service they pay for through their service charge, and when it happens?
+    needs: Service charge schedules and published service standards
+
+  TP11:
+  - q: Which neighbourhoods have the lowest satisfaction, and how much did you invest in each?
+    needs: Survey responses by neighbourhood, and community investment spend by area
+  - q: Do tenants in areas with high ASB or poor estate conditions rate your contribution lower?
+    needs: ASB case rates and estate inspection results by area, linked to survey responses
+  - q: How many community projects, partnerships or grants did you deliver, and did tenants hear about them?
+    needs: Community investment records, and the communications that went with them
+  - q: Have regeneration, decanting or disposals affected some neighbourhoods this year?
+    needs: Regeneration and asset programmes by area
+  - q: Do tenants in shared estates with other landlords know which landlord is responsible for what?
+    needs: Estate ownership and management agreements, and survey free-text comments
+
+  TP12:
+  - q: How long did ASB cases take from report to first contact, and to closure?
+    needs: ASB case log with dates for report, first contact and closure
+  - q: How many reporters were kept updated as agreed in their action plan?
+    needs: ASB case notes and contact records against action plans
+  - q: How many cases were closed without the reporter agreeing they were resolved?
+    needs: Case closure records with the reporter's view
+  - q: Does satisfaction differ for cases with a risk assessment or a support referral?
+    needs: Risk assessments and victim support referrals, linked to satisfaction
+  - q: Are tenants who live near open or long-running cases less satisfied, even if they didn't report anything?
+    needs: ASB cases by location, linked to survey responses
+
+  CH01:
+  - q: How has the number of complaints at each stage changed, month by month?
+    needs: Complaint log with stage and date
+  - q: What share of complaints are about repairs, damp and mould, or communication?
+    needs: Complaints coded by service area and theme
+  - q: Is dissatisfaction being logged as a complaint consistently across teams and channels?
+    needs: Contact records and the complaint log, by team and channel
+  - q: How many complaints are repeat complaints from the same household?
+    needs: Complaint log linked to household records
+  - q: How do your complaint numbers compare with landlords of similar size and type, and why might they differ?
+    needs: Your CH01 results with the published results for comparable landlords
+
+  CH02:
+  - q: Which stage, team or service area misses the Complaint Handling Code timescales most often?
+    needs: Complaint log with stage, team, service area and dates
+  - q: How many responses were late because the investigation was waiting for another team or a contractor?
+    needs: Complaint case notes with reasons for delay
+  - q: How many extensions were agreed with the resident, and were they within the Code's limits?
+    needs: Extension records with dates and the resident's agreement
+  - q: Is the complaint clock started when the complaint is first made, or when it's logged?
+    needs: Contact records and the complaint log, comparing first contact with the logged date
+  - q: Do complaint handlers have the time they need, compared with the number of open cases?
+    needs: Open cases per complaint handler, by month
+
+  NM01:
+  - q: How has the number of new ASB cases and hate incidents changed, month by month and by area?
+    needs: ASB case log with category, date and area
+  - q: Are reports of ASB being logged as cases consistently across teams and channels?
+    needs: Contact records and the ASB case log, by team and channel
+  - q: Has the way you categorise ASB or count cases changed since last year?
+    needs: Your ASB policy and recording guidance for both years
+  - q: Which areas have the most cases, and do they match what police and the council see?
+    needs: ASB cases by area, and partners' data shared through community safety partnerships
+  - q: How many cases involve repeat reporters or the same alleged perpetrators?
+    needs: ASB case log linked to household records
+
+  RP01:
+  - q: Why does each home fail the Decent Homes Standard? Is it a category 1 hazard, disrepair, old components or thermal comfort?
+    needs: Stock condition data with the reason for each failure
+  - q: How many failing homes are already in this year's or next year's planned works programme?
+    needs: Planned works programme, linked to failing homes
+  - q: How many homes haven't had a stock condition survey for five years or more?
+    needs: Stock condition survey dates by home
+  - q: How many homes have tenants refused works, and how are those recorded?
+    needs: Refusal records and how they're treated in your Decent Homes reporting
+  - q: Has the result changed because homes got worse, or because your data got better?
+    needs: Stock condition survey volumes and data changes for this year and last
+
+  RP02:
+  - q: Which trades, contractors or areas miss the target timescale most often?
+    needs: Repairs log with completion against target, by trade, contractor and area
+  - q: How many repairs were late because of no access, materials or a follow-on job?
+    needs: Job records with reasons for delay
+  - q: Are priorities set consistently when repairs are reported?
+    needs: Repairs log with priority set at report and at completion
+  - q: How many emergency repairs were made safe in time, but needed a follow-on job that was late?
+    needs: Emergency and follow-on job records
+  - q: How has the number of repairs on order changed, month by month?
+    needs: Open repairs by month and priority
+
+  BS01:
+  - q: How many homes had an overdue gas safety check during the year, not just at year end?
+    needs: Gas safety records with due and completed dates for each home
+  - q: How many of those were no-access cases, and how long did each one take to resolve?
+    needs: No-access logs with dates, actions taken and outcomes
+  - q: Is every home with a gas supply on your gas safety programme?
+    needs: Asset register of gas appliances and supplies, reconciled with the servicing programme
+  - q: Are certificates checked and loaded quickly, and how many were missing or wrong?
+    needs: Certificate records with dates loaded and audit results
+  - q: How does your contractor perform against its targets?
+    needs: Gas servicing contractor KPIs
+
+  BS02:
+  - q: Does every building that needs a fire risk assessment have an in-date one?
+    needs: Asset register of buildings needing an assessment, with assessment dates
+  - q: How many high-risk actions from fire risk assessments are overdue?
+    needs: Fire risk assessment action log with risk rating and due dates
+  - q: Are fire door inspections in higher-risk and other multi-occupied buildings done on time?
+    needs: Fire door inspection records against the required frequency
+  - q: Has the number of buildings needing an assessment changed, for example through new homes or better data?
+    needs: Asset register changes for this year and last
+  - q: How quickly are new assessments loaded and actions raised?
+    needs: Dates of assessments, loading and action creation
+
+  BS03:
+  - q: Does every communal area that needs an asbestos management survey have one?
+    needs: Asset register of communal areas, reconciled with asbestos surveys
+  - q: Are re-inspections of asbestos-containing materials on time?
+    needs: Asbestos register with re-inspection due and completed dates
+  - q: Are refurbishment and demolition surveys done before works in homes?
+    needs: Works orders linked to asbestos survey records
+  - q: How many asbestos removal actions are overdue?
+    needs: Asbestos action log with due dates
+  - q: Has the number of buildings in scope changed, through new homes or better data?
+    needs: Asset register changes for this year and last
+
+  BS04:
+  - q: Does every building that needs a legionella risk assessment have an in-date one?
+    needs: Asset register of buildings with water systems, with assessment dates
+  - q: Is water temperature monitoring done and recorded as often as the assessment says?
+    needs: Water monitoring logs against the required frequency
+  - q: How many remedial actions from water risk assessments are overdue?
+    needs: Water hygiene action log with due dates
+  - q: Are empty homes flushed and checked before they're let?
+    needs: Void works records with water hygiene checks
+  - q: Has the number of buildings in scope changed, through new homes or better data?
+    needs: Asset register changes for this year and last
+
+  BS05:
+  - q: Does every passenger lift and lifting device have an in-date thorough examination (LOLER)?
+    needs: Asset register of lifts and lifting equipment, with examination dates
+  - q: How many lift breakdowns were there, and how long did residents wait for each to be fixed?
+    needs: Lift breakdown and repair logs
+  - q: How many actions from lift examinations are overdue?
+    needs: Lift examination action log with due dates
+  - q: Are stairlifts and hoists in tenants' homes on the programme?
+    needs: Aids and adaptations records reconciled with the lift servicing programme
+  - q: How does your lift contractor perform against its targets?
+    needs: Lift contractor KPIs

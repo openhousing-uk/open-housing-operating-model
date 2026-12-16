@@ -240,6 +240,7 @@ def load_register_layer(ly, w, folder, fn_index, act_index):
                                   or not all(isinstance(u, str) and u.startswith("https://") for u in watch)):
             err(ow, "watch must be a list of https:// links")
     links = defaultdict(lambda: {"requires": set(), "shapes": set()})
+    raw = []  # the links as written, at function or activity level
     lpath = folder / str(ly.get("links", "links.csv"))
     if not lpath.is_file():
         err(w, f"links file '{lpath.name}' not found")
@@ -261,8 +262,10 @@ def load_register_layer(ly, w, folder, fn_index, act_index):
             else:
                 err(rw, f"'{code}' is not a function or activity code in the model")
                 continue
+            raw.append((code, ob, rel))
             for t in targets:
                 links[t][rel].add(ob)
+    ly["_raw_links"] = raw
     rank = {"law": 0, "standard": 1, "code": 2}
     values = {}
     for code in act_index:
@@ -358,6 +361,42 @@ def load_results(rel_dir):
             "landlord_fields": ["provider_code", "provider_name", "provider_type", "group_size", "region", "publication_url"]}
 
 
+WORSE = ("lower", "higher", "unclear")
+
+
+def load_questions(path, w, ids):
+    """Questions to ask your own data, per measure: 4 to 6 each, every one saying what data it needs."""
+    if not path.is_file():
+        err(w, "not found: every measure needs questions for the Where to look page")
+        return None
+    doc = load(path)
+    status, by = doc.get("status"), str(doc.get("reviewed_by") or "").strip()
+    if status not in ("draft", "reviewed"):
+        err(w, "status must be 'draft' or 'reviewed'")
+    if (status == "reviewed") != bool(by):
+        err(w, "reviewed_by must name the reviewer when status is 'reviewed', and be empty while it's a draft")
+    if status == "reviewed" and not parse_when(doc.get("reviewed_on")):
+        err(w, "reviewed_on must be a date (YYYY-MM-DD) when status is 'reviewed'")
+    qs = doc.get("questions") or {}
+    for mid in qs:
+        if mid not in ids:
+            err(w, f"'{mid}' is not a measure in measures.yaml")
+    out = {}
+    for mid in ids:
+        items = qs.get(mid) or []
+        if not 4 <= len(items) <= 6:
+            err(f"{w} › {mid}", f"has {len(items)} questions; each measure needs 4 to 6")
+        for j, x in enumerate(items, start=1):
+            if not isinstance(x, dict) or not str(x.get("q") or "").strip():
+                err(f"{w} › {mid}", f"question {j} needs a q")
+            elif not str(x.get("needs") or "").strip():
+                err(f"{w} › {mid}", f"question {j} needs a 'needs': the data you'd need to answer it")
+            elif set(x) - {"q", "needs"}:
+                err(f"{w} › {mid}", f"question {j} has an unknown field: {', '.join(sorted(set(x) - {'q', 'needs'}))}")
+        out[mid] = [[" ".join(str(x.get("q", "")).split()), " ".join(str(x.get("needs", "")).split())] for x in items if isinstance(x, dict)]
+    return {"status": status, "reviewed_by": by, "reviewed_on": str(doc.get("reviewed_on") or ""), "q": out}
+
+
 def load_measures_layer(ly, w, folder, fn_index, act_index):
     """A measures layer: performance measures plus links to the work that drives or influences them."""
     ms = load(folder / str(ly.get("measures", "measures.yaml"))).get("measures") or []
@@ -374,7 +413,18 @@ def load_measures_layer(ly, w, folder, fn_index, act_index):
             err(mw, "kind must be 'perception' or 'management'")
         if m.get("theme") not in TSM_THEMES + ["overall"]:
             err(mw, f"theme must be one of: {', '.join(TSM_THEMES + ['overall'])}")
+        if m.get("worse") not in WORSE:
+            err(mw, f"worse must be one of: {', '.join(WORSE)} (which direction is worse)")
+        if m.get("worse") == "unclear" and not m.get("worse_note"):
+            err(mw, "a measure where higher isn't clearly better or worse needs a worse_note saying why")
+        if not str(m.get("unit", "")).startswith("%") and "per " not in str(m.get("unit", "")):
+            err(mw, "unit must be a percentage (starting with %) or a rate (such as per 1,000 homes), so falls can be worked out")
+    falls = ly.get("falls") or {}
+    for k in ("percent", "rate"):
+        if not isinstance(falls.get(k), (int, float)) or falls[k] <= 0:
+            err(f"{w}/layer.yaml", f"falls.{k} must be a positive number")
     links = defaultdict(lambda: {"drives": set(), "influences": set()})
+    raw = []
     lpath = folder / str(ly.get("links", "links.csv"))
     if not lpath.is_file():
         err(w, f"links file '{lpath.name}' not found")
@@ -396,8 +446,17 @@ def load_measures_layer(ly, w, folder, fn_index, act_index):
             else:
                 err(rw, f"'{code}' is not a function or activity code in the model")
                 continue
+            if (code, mid) in {(c, m_) for c, m_, _ in raw}:
+                err(rw, f"{code} is linked to {mid} more than once")
+            raw.append((code, mid, rel))
             for t in targets:
                 links[t][rel].add(mid)
+    linked = {m_ for _, m_, _ in raw}
+    for m in ms:  # overall measures reflect everything, so they're the only ones allowed no links
+        if m.get("id") and m["id"] not in linked and m.get("theme") != "overall":
+            err(f"{w}/measures.yaml › {m['id']}", "has no links in links.csv")
+    ly["_raw_links"] = raw
+    ly["_questions"] = load_questions(folder / str(ly.get("questions", "questions.yaml")), f"{w}/{ly.get('questions', 'questions.yaml')}", ids)
     values = {}
     for code in act_index:
         lk = links.get(code, {"drives": set(), "influences": set()})
@@ -475,6 +534,138 @@ def load_layers(act_index, fn_index=None):
     return layers
 
 
+def _ranks(xs):
+    """Ranks from 1, with tied values sharing the average of their ranks."""
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    out, i = [0.0] * len(xs), 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            out[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return out
+
+
+def _pearson(a, b):
+    n = len(a)
+    ma, mb = sum(a) / n, sum(b) / n
+    sab = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    saa, sbb = sum((x - ma) ** 2 for x in a), sum((y - mb) ** 2 for y in b)
+    return sab / (saa * sbb) ** 0.5 if saa and sbb else None
+
+
+CORR_MIN = 30  # fewer landlords than this with both results, and a correlation isn't shown
+
+
+def tsm_correlations(ly):
+    """How each measure moves with each other measure across landlords in the latest year (Spearman's rank correlation).
+    Measures reported in parts use their first part (stage one complaints, non-emergency repairs, all ASB cases)."""
+    res = ly.get("_results")
+    if not res:
+        return None
+    year = res["years"][-1]
+    v = res["v"][year]
+    series, label = {}, {}
+    for m in ly["_register"]:
+        key = m["id"] if m["id"] in res["k"] else f"{m['id']}.1" if f"{m['id']}.1" in res["k"] else None
+        if not key:
+            continue
+        ki = res["k"].index(key)
+        col = v["R"][ki] or v["A"][ki]  # the tenants' figure if there is one, as in the atlas
+        if col:
+            series[m["id"]] = col
+            part = res["parts"][ki]["part"]
+            label[m["id"]] = f"{key} {part}".strip() if part else key
+    pairs = []
+    ids = list(series)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            both = [(x, y) for x, y in zip(series[a], series[b]) if x is not None and y is not None]
+            if len(both) < CORR_MIN:
+                continue
+            r = _pearson(_ranks([x for x, _ in both]), _ranks([y for _, y in both]))
+            if r is not None:
+                pairs.append({"a": a, "b": b, "r": round(r, 3), "n": len(both)})
+    return {
+        "year": year,
+        "method": "Spearman's rank correlation between two measures' results, across every landlord that published both, for the latest year",
+        "caveat": "This shows which results tend to be high or low together across landlords. It doesn't show that one causes the other.",
+        "minimum_landlords": CORR_MIN,
+        "tenure": "The tenants' figure (low-cost rental, or combined if there's no separate one) where there is one; otherwise the landlord as a whole",
+        "series": label,
+        "source": res["source"],
+        "pairs": pairs,
+    }
+
+
+def where_to_look_data(layers, svc, fn_index, info, corr):
+    """Everything the Where to look page needs about each measure and the functions linked to it, worked out here so
+    the page and anyone checking it get the same answer."""
+    tsm = next((ly for ly in layers if ly.get("kind") == "measures"), None)
+    if not tsm:
+        return {}
+    by_id = {ly["id"]: ly for ly in layers}
+    fn_of = lambda c: c if c in fn_index else ".".join(c.split(".")[:2])
+    order = {"drives": 0, "influences": 1}
+    measures = {}
+    for m in tsm["_register"]:
+        ls = sorted([(c, r) for c, mid, r in tsm["_raw_links"] if mid == m["id"]], key=lambda x: (order[x[1]], num_key(x[0])))
+        top = []
+        if corr:
+            rs = [(p["b"] if p["a"] == m["id"] else p["a"], p["r"], p["n"]) for p in corr["pairs"] if m["id"] in (p["a"], p["b"])]
+            top = [list(x) for x in sorted(rs, key=lambda x: -abs(x[1]))[:5]]
+        measures[m["id"]] = {"links": [list(x) for x in ls], "corr": top}
+    fns = sorted({fn_of(c) for c, _, _ in tsm["_raw_links"]}, key=num_key)
+    reg = by_id.get("regulation")
+    ai, comms = by_id.get("ai-impact"), by_id.get("communications")
+    reg_ids = reg["_reg_ids"] if reg else {}
+    soon_end = date(AS_OF.year + 1, AS_OF.month, min(AS_OF.day, 28))
+    out_fn = {}
+    for f in fns:
+        acts = [x["code"] for x in fn_index[f][1]["activities"]]
+        mine = lambda c: c == f or c.startswith(f + ".")
+        reqs = [r["code"] for s in svc["services"] for r in s["requests"] if any(mine(u) for u in r["uses"])]
+        rules = {}
+        for c, ob, rel in (reg or {}).get("_raw_links", []):
+            if mine(c) and rules.get(ob) != "requires":
+                rules[ob] = rel
+        regs = []
+        for ob, rel in sorted(rules.items(), key=lambda kv: (kv[1] != "requires", kv[0])):
+            o = reg["_register"][reg_ids[ob]]
+            soon = [[str(c.get("date")), c.get("certainty"), c.get("summary", "")] for c in o.get("changes") or []
+                    if parse_when(c.get("date")) and AS_OF <= parse_when(c.get("date")) <= soon_end]
+            regs.append([ob, rel, soon])
+        flows = []
+        for fl in (info or {}).get("flows", []):
+            stage = [x for st in fl.get("stages") or [] for x in st.get("functions") or []]
+            if f not in stage and f not in (fl.get("supporting") or []):
+                continue
+            hs = fl.get("handoffs") or []
+            flows.append({"id": fl["id"], "n": fl["name"],
+                          "in": [[h["entity"], h["from"], h["use"]] for h in hs if h["to"] == f],
+                          "out": [[h["entity"], h["to"], h["use"]] for h in hs if h["from"] == f]})
+        count = lambda ly, fld: {k: sum(1 for c in acts if (ly["_values"].get(c) or {}).get(fld) == k)
+                                 for k in dict.fromkeys((ly["_values"].get(c) or {}).get(fld) for c in acts) if k}
+        out_fn[f] = {
+            "req": reqs, "reg": regs, "flows": flows,
+            "ai": ({"impact": count(ai, "impact"),
+                    "person": [c for c in acts if (ai["_values"].get(c) or {}).get("route") in ("human-decides", "redesign-first")]}
+                   if ai else None),
+            "comms": count(comms, "role") if comms else None,
+        }
+    return {
+        "asOf": AS_OF.isoformat(),
+        "falls": tsm.get("falls") or {},
+        "measures": measures,
+        "fn": out_fn,
+        "questions": tsm.get("_questions"),
+        "corr": {"year": corr["year"], "min": corr["minimum_landlords"], "series": corr["series"]} if corr else None,
+        "entities": {e["id"]: e["name"] for e in (info or {}).get("entities", [])},
+    }
+
+
 COMPONENT_KEYS = {"id", "name", "side", "description", "patterns", "also", "except", "notes"}
 
 
@@ -522,6 +713,7 @@ PAGES = [  # (output file, template, label, section). Section "tool" pages share
     ("pressure.html", "pages/pressure.html", "Pressure map", "tool"),
     ("assess.html", "pages/assess.html", "Assess", "tool"),
     ("information.html", "pages/information.html", "Information model", "tool"),
+    ("where-to-look.html", "pages/where-to-look.html", "Where to look", "tool"),
     ("ask-ai.html", "pages/ask-ai.html", "Ask your AI", "tool"),
     ("data.html", "pages/data.html", "Data", "data"),
     ("accessibility.html", "pages/accessibility.html", "Accessibility statement", "about"),
@@ -544,13 +736,15 @@ def nav_html(out, section, repo):
     return links, sub
 
 
-def render_pages(compact, info=None):
+def render_pages(compact, info=None, wtl=None):
     """Every page shares base.css, nav.html and the same data, so the site stays consistent and each page works offline."""
     data = json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
     info_data = json.dumps(info or {}, ensure_ascii=False, separators=(",", ":"))  # only the information page uses it
     base_css = (SITE / "partials" / "base.css").read_text(encoding="utf-8")
     nav_tpl = (SITE / "partials" / "nav.html").read_text(encoding="utf-8")
     common_js = (SITE / "partials" / "common.js").read_text(encoding="utf-8")
+    tsm_js = (SITE / "partials" / "tsm-results.js").read_text(encoding="utf-8")  # the atlas and Where to look share it
+    wtl_data = json.dumps(wtl or {}, ensure_ascii=False, separators=(",", ":"))  # only Where to look uses it
     head_tpl = (SITE / "partials" / "head.html").read_text(encoding="utf-8")
     foot_path = SITE / "partials" / "footer.html"
     foot_tpl = foot_path.read_text(encoding="utf-8") if foot_path.exists() else ""
@@ -579,7 +773,8 @@ def render_pages(compact, info=None):
         raw = raw.replace("</head>", head + "</head>", 1)
         raw = raw.replace("</body>", foot_tpl.replace("__REPO__", repo) + "</body>", 1)  # the same footer on every page
         html = (raw.replace("/*__BASE_CSS__*/", base_css).replace("<!--__NAV__-->", nav)
-                .replace("/*__COMMON_JS__*/", common_js).replace("__INFO__", info_data).replace("__DATA__", data))
+                .replace("/*__COMMON_JS__*/", common_js).replace("/*__TSM_JS__*/", tsm_js)
+                .replace("__WTL__", wtl_data).replace("__INFO__", info_data).replace("__DATA__", data))
         (SITE / out).write_text(html, encoding="utf-8")
 
 
@@ -972,10 +1167,11 @@ def main(check_only):
                                              for c in o.get("changes") or []]} for o in ly["_register"]],
                         "links": {c: [[ly["_reg_ids"][o], 0] for o in d["requires"]] + [[ly["_reg_ids"][o], 1] for o in d["shapes"] if o not in d["requires"]]
                                   for c, d in ly["_links"].items()}} if ly.get("kind") == "register" else {}),
-                    **({"kind": "measures", "rel": ["Drives", "Influences"],
+                    **({"kind": "measures", "rel": ["Drives", "Influences"], "falls": ly.get("falls") or {},
                         **({"res": f"layers/{ly['id']}-results.json"} if ly.get("_results") else {}),
                         "register": [{"id": m["id"], "n": f"{m['id']} {m['name']}", "t": m.get("kind"), "th": m.get("theme"),
-                                      "u": m.get("unit", ""), "note": m.get("note", ""), "ch": []} for m in ly["_register"]],
+                                      "u": m.get("unit", ""), "note": m.get("note", ""), "w": m.get("worse"), "wn": m.get("worse_note", ""), "ch": []}
+                                     for m in ly["_register"]],
                         "links": {c: [[ly["_reg_ids"][o], 0] for o in d["requires"]] + [[ly["_reg_ids"][o], 1] for o in d["shapes"] if o not in d["requires"]]
                                   for c, d in ly["_links"].items()}} if ly.get("kind") == "measures" else {})}
                    for ly in layers],
@@ -984,11 +1180,17 @@ def main(check_only):
     if layers:
         (DIST / "layers").mkdir(exist_ok=True)
         (SITE / "layers").mkdir(exist_ok=True)
+    corr = None
     for ly in layers:  # landlord results, fetched by the atlas only when someone picks a landlord
         if ly.get("_results"):
             blob = json.dumps(ly["_results"], ensure_ascii=False, separators=(",", ":"))
             for d in (DIST, SITE):
                 (d / "layers" / f"{ly['id']}-results.json").write_text(blob, encoding="utf-8")
+        if ly.get("kind") == "measures" and ly.get("_results"):  # published for anyone to check
+            corr = tsm_correlations(ly)
+            if corr:
+                for d in (DIST, SITE):
+                    (d / "layers" / f"{ly['id']}-correlations.json").write_text(json.dumps(corr, indent=1, ensure_ascii=False), encoding="utf-8")
     for ly in layers:
         out = {k: v for k, v in ly.items() if not k.startswith("_")}
         lk = ly.get("_links", {})
@@ -1036,7 +1238,7 @@ def main(check_only):
             (SITE / "information" / name).write_bytes((DIST / "information" / name).read_bytes())
         info_compact = {**info, "fn": {f: [fname[f], f.split(".")[0]] for f in {m["function"] for m in info["matrix"]}},
                         "areas": {a["code"]: a["name"] for a in areas}}
-    render_pages(compact, info_compact)
+    render_pages(compact, info_compact, where_to_look_data(layers, svc, fn_index, info, corr))
     ai_chars = write_ai_files(meta, svc, areas, domains, layers, info, fn_index, act_index)
     for name in (f"{SLUG}.csv", f"{SLUG}.json", "open-housing-services.csv", "open-housing-components.csv"):
         (SITE / name).write_bytes((DIST / name).read_bytes())
