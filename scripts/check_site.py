@@ -36,6 +36,25 @@ PAGES = ["index.html", "index.html?layer=tsm:theme", "index.html?layer=regulatio
 SETTLED = "document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))"
 # Only collect violations: building the list of passes for every element is a third of axe's time.
 AXE = "tags => axe.run(document, {runOnly: {type: 'tag', values: tags}, resultTypes: ['violations']})"
+# The widest the page gets: at the top, as first drawn; with every section drawn, including those
+# drawn only when scrolled to (content-visibility: auto); and scrolled to the bottom, where the
+# "Sections" button appears. Scrolling a screen at a time did the same but took minutes in WebKit
+# on GitHub's machines, which redrew the page at every step.
+WIDEST = """async () => {
+  const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const width = () => document.documentElement.scrollWidth;
+  let widest = width();
+  const all = document.createElement('style');
+  all.textContent = '* { content-visibility: visible !important; }';
+  document.head.append(all);
+  await frame();
+  widest = Math.max(widest, width());
+  window.scrollTo(0, document.documentElement.scrollHeight);
+  await frame();
+  widest = Math.max(widest, width());
+  all.remove();
+  return widest;
+}"""
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 
 
@@ -98,12 +117,7 @@ def main():
                 errors.clear()
                 page.goto(base + p)
                 page.evaluate(SETTLED)
-                height = page.evaluate("document.documentElement.scrollHeight")
-                widest = 0
-                for y in range(0, height, 700):
-                    page.evaluate(f"window.scrollTo(0, {y})")
-                    page.wait_for_timeout(30)
-                    widest = max(widest, page.evaluate("document.documentElement.scrollWidth"))
+                widest = page.evaluate(WIDEST)
                 if widest > width + 2:
                     problems.append(f"{p} at {width}px: the page is {widest}px wide, so it scrolls sideways on a phone")
                 problems += [f"{p} at {width}px: script error: {e}" for e in errors]

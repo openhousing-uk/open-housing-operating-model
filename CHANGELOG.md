@@ -6,6 +6,7 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 **Checks**
 - **The WebKit (Safari engine) check now skips the automated accessibility check (axe), and checks only that every page fits a phone screen and has no script errors.** Axe made the WebKit check take 8 to 13 minutes, and sometimes run out of time, so every pull request waited for it. Chromium still runs axe on every page and view, and Firefox once per page. Every browser on an iPhone uses WebKit, so the phone-width check stays.
+- **The phone-width check is faster in every browser.** It used to scroll down each page a screen at a time, which WebKit on GitHub's machines redrew at every step. It now measures each page at the top, with every section drawn at once, and scrolled to the bottom.
 - **The `validate` check the main branch requires is reported again,** by a final job that passes when the browser checks have. It hadn't been since the checks were split by browser.
 
 ## 0.4.0 - 2026-12-15
