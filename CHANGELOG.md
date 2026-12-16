@@ -4,6 +4,35 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Where to look: a new tool**
+- **[Where to look](https://operating-model.openhousing.org.uk/where-to-look.html)** answers one question: "This TSM result isn't where we want it. Where in our organisation should we look?" Pick one of the 22 Tenant Satisfaction Measures, or pick a landlord and see which of its published results are in the bottom quarter of comparable landlords or fell since the year before, with the numbers.
+- For each measure it shows the work that drives it, then the work that influences it. Each function comes with the services and requests residents use that rely on it, the laws, standards and codes behind it (with changes due in the next 12 months), where records change hands in the information model, and a one-line summary from the AI and communications layers. Then come 4 to 6 questions to ask your own data, the measures that share functions with it, and the five measures whose results move most closely with it across landlords.
+- With a landlord picked, it shows their result for each year, the change, their quarter among comparable landlords, the middle of that group and the sector median, and a dot chart of every landlord with theirs highlighted.
+- It doesn't use AI. "Ask your AI about this" gives a prompt with the measure, the results and the functions, to use with `model-for-ai.md`. "Copy as text" gives the whole view for a board paper or email, with a link that recreates it: `where-to-look.html?measure=TP09&landlord=L4240`. It prints one measure at a time.
+- TP01 overall satisfaction isn't linked to particular work, because it reflects everything, so for TP01 the page starts with the measures that move with it.
+- Open it from the Tools page, from "Where to look" next to each measure in the atlas's TSM panel, and from "Where should we look?" next to any landlord result in the bottom quarter or that fell. A link to `index.html#14.1` now opens that function in the atlas.
+
+**What counts as a fall**
+- A fall is a change in the worse direction of **3 percentage points or more** for a percentage, or **10% or more** for a rate such as cases per 1,000 homes. Complaints (CH01) and anti-social behaviour cases (NM01) per 1,000 homes are never called a fall: more can mean residents find it easier to report. The page shows their change and says why.
+- Which direction is worse for each measure is now recorded in `layers/tsm/measures.yaml` (`worse`), and the thresholds in `layers/tsm/layer.yaml` (`falls`), so the rule is data, and the atlas and the new page use the same thing. The atlas worked these out in code before; its quartiles don't change.
+
+**Questions to ask your own data (draft)**
+- `layers/tsm/questions.yaml` has 4 to 6 questions for each of the 22 measures, each with the data you'd need to answer it. They're published as a draft, labelled "Draft questions, not yet reviewed by a performance specialist", until a performance or insight specialist has reviewed them. The build checks every measure has questions and every question says what data it needs.
+
+**How the measures move together**
+- `layers/tsm-correlations.json` gives the rank correlation between every pair of measures across all landlords that published both, for the latest year, worked out by the build. It's shown with the caveat that it shows which results tend to be high or low together, not that one causes the other. Measures reported in parts use their first part (stage one complaints, non-emergency repairs, all ASB cases). Download it from the Data page.
+
+**TSM layer links**
+- Five new `influences` links, where the sector broadly accepts that work in one area affects a measure in another. No `drives` link changed.
+  - 11.1 Repairs reporting & diagnosis and 11.3 Repair delivery influence TP09 satisfaction with complaint handling: many complaints are about repairs.
+  - 11.3 Repair delivery influences CH01 complaints per 1,000 homes: repairs are the most common subject of complaints.
+  - 11.7 Repairs contractor management influences CH02 complaints answered on time: a response often waits on information from a repairs contractor.
+  - 01.1 Contact centre influences NM01 ASB cases per 1,000 homes: how reports of ASB are taken and logged decides whether they're counted as a case.
+- The build now fails if a measure other than TP01 has no links, or if a function or activity is linked to the same measure twice.
+
+**Shared code**
+- The landlord picker, comparison groups, quartiles and falls moved out of the atlas into `site/partials/tsm-results.js`, which the atlas and Where to look share, so they always agree on a landlord's quarter. The quartile labels now carry a shape as well as a colour when "Show symbols" is on.
+
 **Checks**
 - **The WebKit (Safari engine) check now skips the automated accessibility check (axe), and checks only that every page fits a phone screen and has no script errors.** Axe made the WebKit check take 8 to 13 minutes, and sometimes run out of time, so every pull request waited for it. Chromium still runs axe on every page and view, and Firefox once per page. Every browser on an iPhone uses WebKit, so the phone-width check stays.
 - **The phone-width check is faster in every browser.** It used to scroll down each page a screen at a time, which WebKit on GitHub's machines redrew at every step. It now measures each page at the top, with every section drawn at once, and scrolled to the bottom.

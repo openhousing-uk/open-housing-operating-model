@@ -46,6 +46,8 @@ code,measure,relation
 14.4,TP09,drives
 14.3,TP09,influences
 14.5,TP09,influences
+11.1,TP09,influences
+11.3,TP09,influences
 05.2,TP10,drives
 05.3,TP10,drives
 05.5,TP10,drives
@@ -65,10 +67,13 @@ code,measure,relation
 14.1,CH01,drives
 14.2,CH01,drives
 14.5,CH01,influences
+11.3,CH01,influences
 14.1,CH02,drives
 14.2,CH02,drives
+11.7,CH02,influences
 06.1,NM01,drives
 06.7,NM01,drives
+01.1,NM01,influences
 13.1,RP01,drives
 13.3,RP01,drives
 13.4,RP01,drives
