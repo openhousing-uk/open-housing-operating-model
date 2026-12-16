@@ -27,10 +27,11 @@ jobs:
     # pull request until they've run cleanly for a while; then remove this line.
     continue-on-error: ${{ matrix.browser != 'chromium' }}
     env:
-      # Chromium runs axe on every view of every page. Firefox and WebKit run it once per page file
-      # (axe rarely finds different things in different engines, and is many times slower in WebKit),
-      # but still check every view at phone widths.
-      QUICK: ${{ matrix.browser != 'chromium' && '--quick' || '' }}
+      # Chromium runs axe on every view of every page, and Firefox once per page file (axe rarely
+      # finds different things in different engines). WebKit skips axe, which took most of 12 minutes
+      # there, and checks phone widths and script errors: every browser on an iPhone uses WebKit.
+      # Every engine checks every view at phone widths.
+      QUICK: ${{ matrix.browser == 'firefox' && '--quick' || matrix.browser == 'webkit' && '--no-axe' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
