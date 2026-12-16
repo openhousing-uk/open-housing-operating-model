@@ -241,6 +241,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lenspanel{background:var(--lens-bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .lenspanel h2{font-size:20px}
 .lenspanel p{font-size:14px}
+.lenspanel .valshead{font-size:16px;margin:4px 0 0}
+.lenspanel .valsnote{font-size:14px;color:var(--muted);margin:-4px 0 0}
 .lenspanel .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px}
 .lenspanel .val{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 8px;align-items:start;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 .lenspanel .val .lsw{margin-top:4px}
@@ -565,6 +567,16 @@ function comingUp(ly) {
   const col = k => { const mo = (+k.slice(0, 4) - +asOf.slice(0, 4)) * 12 + (+k.slice(5, 7) - +asOf.slice(5, 7)); return mo <= 12 ? 'var(--l5)' : mo <= 36 ? 'var(--l3)' : 'var(--l1)'; };
   return `<h3 style="font-size:16px;margin:4px 0 0">Coming up</h3><ul class="coming">${items.map(x => `<li style="--lc:${col(x.k)}"><span class="num">${esc(fmt(x.c.d))}${x.c.c === 'expected' ? ' (expected)' : ''}</span><span><b>${x.o.url ? `<a href="${esc(x.o.url)}">${esc(x.o.n)}</a>` : esc(x.o.n)}</b>: ${esc(x.c.s)}</span><small>${reach[x.i]} activities linked</small></li>`).join('')}</ul>`;
 }
+// A heading and plain explanation for the value cards: what they are, and that each number counts activities
+function valsIntro(n, counts) {
+  const res = lens.f.id === 'results', me = res && RES.data && RES.who ? RES.data.L[resLi()] : null;
+  const how = 'Its colour, and its shape when "Show symbols" is on, shows which one';
+  const body = res
+    ? (me ? `Each activity in the model is coloured by the weakest of ${esc(me[1])}'s results among the measures it drives. ${how}. The number on each card is how many of the ${n} activities are coloured that way: for example, ${counts[0]} activit${counts[0] === 1 ? 'y drives' : 'ies drive'} at least one measure where this landlord is in the bottom quarter. The numbers count activities, not measures; each measure's own result is listed under "The 22 measures", below.`
+          : `Pick a landlord above, and each activity is coloured by the weakest of its results among the measures the activity drives. Until then, every activity shows as "${esc(lens.f.vals[lens.f.vals.length - 1].n)}". The number on each card is how many of the ${n} activities are coloured that way.`)
+    : `Each activity in the model has one of these values for ${esc(lens.f.n.toLowerCase())}. ${how}, in every figure below. The number on each card is how many of the ${n} activities have that value.`;
+  return `<h3 class="valshead" id="valsH">${res ? 'How each activity is coloured' : 'What the colours mean'}</h3><p class="valsnote">${body}</p>`;
+}
 function renderLensUI() {
   $('#lensbar').hidden = !LENSES.length;
   $('#lensbar').classList.toggle('active', !!lens);
@@ -574,7 +586,7 @@ function renderLensUI() {
   $('#lensKey').innerHTML = `<div class="key">${lens.f.vals.map((v, i) => `<span tabindex="0" data-tip="${esc(`<b>${esc(v.n)}</b><small>${esc(v.desc)}</small>`)}"><span class="lsw"${lensSym(i)}></span>${esc(v.n)}</span>`).join('')}</div>`;
   const ly = lens.ly;
   $('#lensPanel').hidden = false;
-  $('#lensPanel').innerHTML = `<span class="eyebrow">Optional layer · version ${esc(ly.v)}</span><h2>${esc(ly.n)}: ${esc(lens.f.n)}</h2><p>${esc(ly.summary)} Activities in every figure below are now coloured by <strong>${esc(lens.f.n.toLowerCase())}</strong>. Choose "No layer" to turn it off.</p>${resPicker(ly)}<div class="vals">${lens.f.vals.map((v, i) => `<div class="val"><span class="lsw"${lensSym(i)}></span><b>${esc(v.n)}</b><span class="num">${counts[i]}</span>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}</div>`).join('')}</div>${measureList(ly) + comingUp(ly)}<p class="src">${ly.asOf ? `Worked out as at ${esc(ly.asOf)}. ` : ''}<strong>${esc(ly.caveat)}</strong> Sources: ${ly.sources.map(x => x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join('; ')}. <a href="layers/${esc(ly.id)}.csv" download>Download this layer (CSV)</a>${D.repo ? ` · <a href="${esc(D.repo)}/tree/main/layers/${esc(ly.id)}">See or improve it on GitHub</a>` : ''}</p>`;
+  $('#lensPanel').innerHTML = `<span class="eyebrow">Optional layer · version ${esc(ly.v)}</span><h2>${esc(ly.n)}: ${esc(lens.f.n)}</h2><p>${esc(ly.summary)} Activities in every figure below are now coloured by <strong>${esc(lens.f.n.toLowerCase())}</strong>. Choose "No layer" to turn it off.</p>${resPicker(ly)}${valsIntro(all.length, counts)}<div class="vals" aria-labelledby="valsH">${lens.f.vals.map((v, i) => `<div class="val"><span class="lsw"${lensSym(i)}></span><b>${esc(v.n)}</b><span class="num">${counts[i]}</span>${v.desc ? `<small>${esc(v.desc)}</small>` : ''}</div>`).join('')}</div>${measureList(ly) + comingUp(ly)}<p class="src">${ly.asOf ? `Worked out as at ${esc(ly.asOf)}. ` : ''}<strong>${esc(ly.caveat)}</strong> Sources: ${ly.sources.map(x => x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)).join('; ')}. <a href="layers/${esc(ly.id)}.csv" download>Download this layer (CSV)</a>${D.repo ? ` · <a href="${esc(D.repo)}/tree/main/layers/${esc(ly.id)}">See or improve it on GitHub</a>` : ''}</p>`;
 }
 function setLens(key, push) {
   lens = LENSES.find(L => L.key === key) || null;
