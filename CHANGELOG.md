@@ -4,6 +4,9 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Atlas: the layer key explained**
+- The cards under an optional layer now have a heading and a sentence saying what they are: each activity takes one of these values, shown by its colour (and shape, with symbols on), and **the number on each card is how many of the 678 activities have that value**. For landlord results the heading is "How each activity is coloured", and it explains that each activity takes the colour of the landlord's weakest result among the measures it drives, and that the numbers count activities, not measures.
+
 **Where to look: a new tool**
 - **[Where to look](https://operating-model.openhousing.org.uk/where-to-look.html)** answers one question: "This TSM result isn't where we want it. Where in our organisation should we look?" Pick one of the 22 Tenant Satisfaction Measures, or pick a landlord and see which of its published results are in the bottom quarter of comparable landlords or fell since the year before, with the numbers.
 - For each measure it shows the work that drives it, then the work that influences it. Each function comes with the services and requests residents use that rely on it, the laws, standards and codes behind it (with changes due in the next 12 months), where records change hands in the information model, and a one-line summary from the AI and communications layers. Then come 4 to 6 questions to ask your own data, the measures that share functions with it, and the five measures whose results move most closely with it across landlords.
