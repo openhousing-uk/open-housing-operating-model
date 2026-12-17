@@ -1201,6 +1201,14 @@ def main(check_only):
                              for c, rec in sorted(ly["_values"].items(), key=lambda kv: num_key(kv[0]))]
         if ly.get("_register"):
             out["measures" if ly.get("kind") == "measures" else "register"] = ly["_register"]
+        if ly.get("kind") == "measures":
+            # Publish what layer.yaml names by file: the links as rows, and the questions with their review status,
+            # so tools such as the Open Housing connector give the same answer as the Where to look page
+            out["links"] = [{"code": c, "measure": m, "rel": r} for c, m, r in ly.get("_raw_links", [])]
+            q = ly.get("_questions")
+            if q:
+                out["questions"] = {"status": q["status"], "reviewed_by": q["reviewed_by"], "reviewed_on": q["reviewed_on"],
+                                    "measures": {mid: [{"question": a, "needs": b} for a, b in items] for mid, items in q["q"].items()}}
         (DIST / "layers" / f"{ly['id']}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
         with open(DIST / "layers" / f"{ly['id']}.csv", "w", newline="", encoding="utf-8") as f:
             wr = csv.writer(f)
