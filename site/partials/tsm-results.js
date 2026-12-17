@@ -66,7 +66,7 @@ function resControls(label) {
   <label>Compare with <select id="llCmp"><option value="all"${RES.cmp === 'all' ? ' selected' : ''}>All landlords</option><option value="size"${RES.cmp === 'size' ? ' selected' : ''}>Same size band</option><option value="type"${RES.cmp === 'type' ? ' selected' : ''}>Same type of landlord</option></select></label>
   ${hasO ? `<div class="seg" id="llTen" role="group" aria-label="Whose results"><button type="button" data-ten="R" aria-pressed="${RES.ten === 'R'}">Tenants</button><button type="button" data-ten="O" aria-pressed="${RES.ten === 'O'}">Shared owners</button></div>` : ''}</div>`;
 }
-const resCmpName = me => ({ all: 'all landlords', size: `landlords with ${esc(me ? me[3] : '')} homes`, type: `other ${me && me[2] === 'LARP' ? 'councils' : 'housing associations'}` })[RES.cmp];
+const resCmpName = me => ({ all: 'all landlords', size: `landlords with ${esc(me ? me[3] : '')} homes`, type: `other ${me && /^LA/.test(me[2]) ? 'councils' : 'housing associations'}` })[RES.cmp];
 function pickLandlord(code) {
   RES.who = code || null;
   try { if (RES.who) localStorage.setItem('ohom-tsm-landlord', RES.who); else localStorage.removeItem('ohom-tsm-landlord'); } catch (e) {}

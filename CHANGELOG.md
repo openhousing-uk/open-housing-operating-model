@@ -11,6 +11,9 @@ Nothing yet.
 **The TSM questions and links are published**
 - `layers/tsm.json` now includes the questions to ask your own data for each measure, with what data each needs and their review status (a draft, not yet reviewed), and the links from functions and activities to each measure. In 0.5.0 it gave only the names of the files they come from, so tools such as the Open Housing connector couldn't show the same questions as the [Where to look](https://operating-model.openhousing.org.uk/where-to-look.html) page.
 
+**Fixed**
+- Councils were described as housing associations on the Where to look page and in the atlas's landlord results, and "Same type of landlord" was called "other housing associations" for them. The Regulator's data marks a council `LA`, and the pages looked for `LARP`. The comparisons themselves were right.
+
 ## 0.5.0 - 2026-12-17
 
 **Ask your AI: the Open Housing connector**

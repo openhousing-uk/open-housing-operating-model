@@ -175,7 +175,7 @@ function renderPicker() {
     return;
   }
   const li = resLi(), me = RES.data.L[li];
-  $('#llBox').innerHTML = resControls('Landlord') + (me ? `<p class="lwhohead"><b>${esc(me[1])}</b> · ${me[2] === 'LARP' ? 'Council' : 'Housing association'}${me[3] ? ` · ${esc(me[3])} homes` : ''}${me[4] ? ` · ${esc(me[4])}` : ''}<br><small>${yearN(RES.year)} results compared with ${resCmpName(me)} (${resGroup(li).length})${resPrevYear() ? `, and with ${yearN(resPrevYear())}` : ''}.</small></p>` : `<p class="lpick-msg">Published results are for landlords with 1,000 or more homes.</p>`);
+  $('#llBox').innerHTML = resControls('Landlord') + (me ? `<p class="lwhohead"><b>${esc(me[1])}</b> · ${/^LA/.test(me[2]) ? 'Council' : 'Housing association'}${me[3] ? ` · ${esc(me[3])} homes` : ''}${me[4] ? ` · ${esc(me[4])}` : ''}<br><small>${yearN(RES.year)} results compared with ${resCmpName(me)} (${resGroup(li).length})${resPrevYear() ? `, and with ${yearN(resPrevYear())}` : ''}.</small></p>` : `<p class="lpick-msg">Published results are for landlords with 1,000 or more homes.</p>`);
   if (!me && typed && $('#llIn')) $('#llIn').value = typed; // keep what someone was typing while the results loaded
   if (had && document.getElementById(had)) document.getElementById(had).focus();
   renderAttention();

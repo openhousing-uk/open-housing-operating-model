@@ -12,7 +12,7 @@ To convert a full dataset you've downloaded yourself: `python scripts/fetch_tsm.
 - `unit`: `%` (0 to 100, as published) or `per 1,000 homes` (CH01 and NM01)
 - `value` and `status`: if the value is missing, `status` says why, using the Regulator's markers. `[E]` means the Regulator excluded the data (see `rsh_notes` in the landlords file); `[X]` means the landlord left it blank; `[S]` means it was suppressed. Results that don't apply (`[U]`, for example complaints from shared owners at a landlord with none) are left out
 
-**`<year>-landlords.csv`**: one row per landlord. Type (PRP or LARP), size band, predominant region, whether more than 30% of its rented homes are supported housing, the link to its own TSM publication, its repair target timescales, and any notes from the Regulator.
+**`<year>-landlords.csv`**: one row per landlord. Type (PRP for a housing association, LA for a council), size band, predominant region, whether more than 30% of its rented homes are supported housing, the link to its own TSM publication, its repair target timescales, and any notes from the Regulator.
 
 **`<year>-surveys.csv`**: how each landlord ran its tenant survey, per tenure. Population, required and achieved sample, margin of error, sample or census, responses by method, and whether a contractor was used.
 
