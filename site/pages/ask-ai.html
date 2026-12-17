@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ask your AI · Open Housing Operating Model</title>
-<meta name="description" content="Use the Open Housing Operating Model with Copilot, ChatGPT or Claude: one file to give your AI assistant, and tested prompts for common housing questions.">
+<meta name="description" content="Use the Open Housing Operating Model with Copilot, ChatGPT or Claude: add the Open Housing connector, or give your assistant one file, then start with tested prompts for common housing questions.">
 <style>
 /*__BASE_CSS__*/
 .wrap{max-width:980px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
@@ -12,9 +12,14 @@
 .steps{margin:0;padding-left:22px;display:grid;gap:10px}
 .steps li{font-size:16px;line-height:1.55}
 .steps code{overflow-wrap:anywhere}
-.getfile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;background:var(--surface);border:2px solid var(--homes);border-radius:12px;padding:16px 18px}
-.getfile b{font-size:16px}
-.getfile p{font-size:14px;color:var(--muted);margin:4px 0 0}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.way.best{border:2px solid var(--homes)}
+.way h3{font-size:17px;margin:0}
+.way p,.way li{font-size:15px;line-height:1.5;margin:0}
+.way ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.way .tag{font-size:12.5px;font-weight:600;color:var(--homes);text-transform:uppercase;letter-spacing:.04em}
+.way code{overflow-wrap:anywhere}
 .prompts{display:grid;gap:14px}
 .prompt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
 .prompt h3{font-size:17px;margin:0}
@@ -23,7 +28,7 @@
 .prompt .btnrow{justify-content:flex-start}
 .cautions{display:grid;gap:8px;margin:0;padding-left:20px}
 .cautions li{font-size:15px;line-height:1.5}
-@media (max-width:640px){.getfile{grid-template-columns:1fr}}
+@media (max-width:640px){.ways{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -32,20 +37,40 @@
   <header class="pagehead">
     <span class="eyebrow">Tool</span>
     <h1>Ask your AI</h1>
-    <p class="lede">Use the model with the AI assistant you already have, such as Copilot, ChatGPT or Claude. Give it one file, then ask your question. The prompts below are a good place to start.</p>
+    <p class="lede">Use the model with the AI assistant you already have, such as Copilot, ChatGPT or Claude. Add the Open Housing connector, or give your assistant one file, then ask your question. The prompts below are a good place to start.</p>
   </header>
+
+  <section class="sec" aria-labelledby="h-ways">
+    <h2 id="h-ways">Two ways to give your assistant the model</h2>
+    <div class="ways">
+      <div class="way best">
+        <span class="tag">Best, if you can</span>
+        <h3>Add the Open Housing connector</h3>
+        <p>Your assistant looks things up as it answers, rather than reading a large file. It can also:</p>
+        <ul>
+          <li>work out legal deadlines exactly, with <a href="https://clocks.openhousing.org.uk/">Housing clocks</a>, rather than guessing dates</li>
+          <li>say what to tell residents, and when, with <a href="https://updates.openhousing.org.uk/">Housing updates</a></li>
+          <li>look up landlords' published TSM results</li>
+        </ul>
+        <p>It's free, needs no account, only reads, and never takes personal data. It works with Claude, Claude Code, VS Code with GitHub Copilot and Microsoft Copilot Studio. Your organisation may need to add it for you.</p>
+        <p>Its address is <code>https://mcp.openhousing.org.uk/mcp</code>.</p>
+        <div class="btnrow"><a class="btn" href="https://mcp.openhousing.org.uk/">How to add the connector</a></div>
+      </div>
+      <div class="way">
+        <span class="tag">Works with any assistant</span>
+        <h3>Give it the model as one file</h3>
+        <p>Every service, request, function and activity, with the layers and the information model, as plain text. It's regenerated every time the model changes. It doesn't include Housing clocks or Housing updates, so don't rely on it for deadlines.</p>
+        <div class="btnrow"><a class="btn" href="model-for-ai.md" download>Download model-for-ai.md</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="sec" aria-labelledby="h-how">
     <h2 id="h-how">How it works</h2>
-    <div class="getfile">
-      <div><b>The whole model in one file, for AI assistants</b><p>Every service, request, function and activity, with the layers and the information model, as plain text. It's regenerated every time the model changes.</p></div>
-      <div class="btnrow"><a class="btn" href="model-for-ai.md" download>Download model-for-ai.md</a></div>
-    </div>
     <ol class="steps">
-      <li><b>Download the file</b> above.</li>
-      <li><b>Give it to your assistant.</b> In most assistants you attach it with the paperclip or "+" button. If your assistant can read web pages, you can give it the link instead: <code>__SITE_URL__model-for-ai.md</code>.</li>
+      <li><b>Give your assistant the model.</b> If you've added the connector, there's nothing more to do. Otherwise, download the file and attach it with the paperclip or "+" button. If your assistant can read web pages, you can give it the link instead: <code>__SITE_URL__model-for-ai.md</code>.</li>
       <li><b>Copy a prompt</b> from below, fill in the parts in [square brackets], and send it.</li>
-      <li><b>Check what it tells you.</b> Look up the codes it quotes in the <a href="index.html">atlas</a>. If it quotes a code that doesn't exist, it's guessing.</li>
+      <li><b>Check what it tells you.</b> Look up the codes it quotes in the <a href="index.html">atlas</a>. If it quotes a code that doesn't exist, it's guessing. With the connector, each answer includes a link to check it.</li>
     </ol>
   </section>
 
@@ -57,9 +82,9 @@
   <section class="sec" aria-labelledby="h-care">
     <h2 id="h-care">Use it carefully</h2>
     <ul class="cautions">
-      <li><b>Never paste personal data</b> about residents or colleagues into an AI assistant unless your organisation has approved that tool for it.</li>
+      <li><b>Never paste personal data</b> about residents or colleagues into an AI assistant unless your organisation has approved that tool for it. The connector never needs personal data: describe the situation and give dates and times only.</li>
       <li><b>Follow your organisation's AI policy.</b> If you're not sure which assistants you're allowed to use, ask before you start.</li>
-      <li><b>The model describes typical practice,</b> not your organisation. The AI can tell you where to look; only your own data can tell you what's actually happening.</li>
+      <li><b>The model describes typical practice,</b> not your organisation. The AI can tell you where to look; only your own data can tell you what's actually happening. That's true with the connector too: it can't see your systems.</li>
       <li><b>AI can be confidently wrong.</b> Check codes and claims against the atlas, and anything about the law against the source. Nothing here is legal advice.</li>
       <li><b>Tell us what works.</b> If you find a prompt that's useful, or the model gives the AI a wrong idea, <a href="#" id="issuelink">raise an issue</a>.</li>
     </ul>
@@ -71,7 +96,7 @@ const D = __DATA__;
 /*__COMMON_JS__*/
 const PROMPTS = [
   {t: 'A TSM result is falling', w: 'For boards, executives and performance teams.',
-   p: `Using the Open Housing Operating Model file I've attached, help me work out where to look for improvements.
+   p: `Using the Open Housing Operating Model (through the Open Housing connector, or the file I've attached), help me work out where to look for improvements.
 
 Our [TSM measure, e.g. TP09 satisfaction with complaint handling] has fallen from [X%] to [Y%] over [period].
 
@@ -82,27 +107,27 @@ Our [TSM measure, e.g. TP09 satisfaction with complaint handling] has fallen fro
 
 Quote codes exactly, and say which parts are the model's judgement and which are your own suggestions.`},
   {t: 'Get ready for a change in the law', w: 'For compliance, operations and policy leads.',
-   p: `Using the Open Housing Operating Model file I've attached, help me prepare for [the change, e.g. Awaab's Law phase 2, or STAIRs].
+   p: `Using the Open Housing Operating Model (through the Open Housing connector, or the file I've attached), help me prepare for [the change, e.g. Awaab's Law phase 2, or STAIRs].
 
 1. Find the register entry for it and summarise what's changing and when.
 2. List the functions and activities the model links to it.
 3. For each, say what we're likely to need to change: process, data, systems, training or communication with residents.
 4. Highlight any activities where the AI layer suggests a human should decide.
 
-Quote codes exactly. This isn't legal advice, so tell me where I should check the source.`},
+Quote codes exactly. If you have the Open Housing connector, use it for any deadlines rather than working out dates yourself. This isn't legal advice, so tell me where I should check the source.`},
   {t: 'Choose or replace a system', w: 'For IT, digital and procurement teams.',
-   p: `Using the Open Housing Operating Model file I've attached, help me write requirements for [the kind of system, e.g. a repairs system].
+   p: `Using the Open Housing Operating Model (through the Open Housing connector, or the file I've attached), help me write requirements for [the kind of system, e.g. a repairs system].
 
 1. List the services, requests and activities it would need to support, with codes.
 2. From the information model, list the records it needs to create, read and update, and the handoffs with other teams.
 3. Note where the HACT data standard covers those records and where it doesn't.
 4. Turn this into a short requirements checklist I can use with suppliers.`},
   {t: 'Explain how we work to someone new', w: 'For induction, new board members and tenant panels.',
-   p: `Using the Open Housing Operating Model file I've attached, explain [a part of the organisation, e.g. how repairs work] to [audience, e.g. a new board member / a tenant panel].
+   p: `Using the Open Housing Operating Model (through the Open Housing connector, or the file I've attached), explain [a part of the organisation, e.g. how repairs work] to [audience, e.g. a new board member / a tenant panel].
 
 Start from the services residents use, then explain the work behind them. Keep it under 400 words, in plain English, with no jargon. Include the codes so they can look things up in the atlas.`},
   {t: 'Find where AI could help, safely', w: 'For transformation and digital teams.',
-   p: `Using the Open Housing Operating Model file I've attached, look at [a function area, e.g. 14 Complaints] for us.
+   p: `Using the Open Housing Operating Model (through the Open Housing connector, or the file I've attached), look at [a function area, e.g. 14 Complaints] for us.
 
 1. List the activities the AI layer marks as augment or automate, with their governance tier and suggested route.
 2. Group them into "start here", "scale with safeguards" and "a human decides".
@@ -110,12 +135,22 @@ Start from the services residents use, then explain the work behind them. Keep i
 
 Quote codes and layer values exactly.`},
   {t: 'Find where information gets lost', w: 'For data teams and service designers.',
-   p: `Using the information model in the Open Housing Operating Model file I've attached, look at the [flow, e.g. repairs] journey.
+   p: `Using the information model in the Open Housing Operating Model (through the Open Housing connector, or the file I've attached), look at the [flow, e.g. repairs] journey.
 
 1. List each handoff between function areas, and which record changes hands.
 2. For each, describe what typically goes wrong: delay, missing detail, or re-keying.
 3. Suggest how to check each handoff in our own organisation, and what a good version looks like.`},
+  {t: 'Work out a deadline, and what to tell the resident', w: 'For repairs, complaints and customer teams. Needs the Open Housing connector.',
+   p: `Using the Open Housing connector: [what happened, e.g. a tenant reported damp and mould] at [date and time, e.g. 4:55pm on Friday 28 May 2027].
+
+1. Use Housing clocks to tell me every legal deadline this starts, with how each was worked out. Don't work out any dates yourself.
+2. Use Housing updates to tell me what we should send the resident today, and what will be due as things happen next.
+3. Give me the wording for today's update as a text message and as a letter.
+4. Say which parts are the law, which are guidance and which are good practice, and give me the links to check them.
+
+Don't include any personal details about the resident. This isn't legal advice.`},
 ];
+
 $('#prompts').innerHTML = PROMPTS.map((x, i) => `<div class="prompt"><h3 id="pt${i}">${esc(x.t)}</h3><p class="when">${esc(x.w)}</p><pre id="pp${i}">${esc(x.p)}</pre><div class="btnrow"><button type="button" class="btn" data-copy="${i}" aria-describedby="pt${i}">Copy this prompt</button></div></div>`).join('');
 $('#prompts').addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
