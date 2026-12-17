@@ -992,6 +992,7 @@ def write_ai_files(meta, svc, areas, domains, layers, info, fn_index, act_index)
         "",
         f"- [The whole model, for AI assistants]({site}model-for-ai.md): services, requests, functions, activities, layers and the information model in one plain-text file",
         f"- [Ask your AI]({site}ask-ai.html): tested prompts for using the model with Copilot, ChatGPT or Claude",
+        "- [The Open Housing connector](https://mcp.openhousing.org.uk/): an MCP server at https://mcp.openhousing.org.uk/mcp for looking things up in this model, Housing clocks (legal deadlines) and Housing updates (what to tell residents) while answering",
         "",
         "## Data",
         "",

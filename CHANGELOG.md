@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Ask your AI: the Open Housing connector**
+- The [Ask your AI](https://operating-model.openhousing.org.uk/ask-ai.html) page now offers two ways to give an assistant the model: the **[Open Housing connector](https://mcp.openhousing.org.uk/)**, which lets it look things up as it answers, including legal deadlines from Housing clocks and what to tell residents from Housing updates; or the `model-for-ai.md` file, which works with any assistant. It says plainly that the file doesn't cover deadlines.
+- The prompts now work with either. A seventh prompt, "Work out a deadline, and what to tell the resident", uses the connector, and the "change in the law" prompt asks the assistant to use it for any dates.
+- The Data and Tools pages and `llms.txt` mention the connector.
+
 **Atlas: the layer key explained**
 - The cards under an optional layer now have a heading and a sentence saying what they are: each activity takes one of these values, shown by its colour (and shape, with symbols on), and **the number on each card is how many of the 678 activities have that value**. For landlord results the heading is "How each activity is coloured", and it explains that each activity takes the colour of the landlord's weakest result among the measures it drives, and that the numbers count activities, not measures.
 
