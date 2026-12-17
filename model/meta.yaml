@@ -1,6 +1,6 @@
 name: Open Housing Operating Model
-version: "0.4.0"
-released: "2026-12-15"
+version: "0.5.0"
+released: "2026-12-17"
 licence: CC-BY-4.0
 scope: A generic housing association in England
 # Where the code lives, and where the atlas is published
