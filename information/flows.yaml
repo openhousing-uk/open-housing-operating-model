@@ -180,3 +180,22 @@ flows:
   - name: Let it well next time
     functions: ["02.2"]
   supporting: ["01.4", "02.5"]
+
+- id: stock-condition-to-planned-works
+  name: Stock condition to planned works
+  summary: From surveying the condition and energy performance of homes, through the asset data and the investment plan, to planned, cyclical and retrofit works done, and the results reported, including
+    for the Decent Homes Standard.
+  stages:
+  - name: Survey
+    functions: ["13.1"]
+  - name: Record
+    functions: ["13.2"]
+  - name: Plan
+    functions: ["13.3", "13.7", "18.1"]
+  - name: Plan retrofit
+    functions: ["13.6"]
+  - name: Deliver
+    functions: ["13.4", "13.5"]
+  - name: Report
+    functions: ["16.2"]
+  supporting: ["01.4"]

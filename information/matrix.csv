@@ -290,3 +290,27 @@ function,entity,use,note
 08.7,document,C,"Occupational therapy recommendation, approval and grant paperwork"
 08.7,inspection,C,Inspection of completed adaptations
 02.2,component,R,"Adaptations, so adapted homes go to people who need them"
+13.1,inspection,CU,Stock condition surveys
+13.1,component,RU,Condition and remaining life of each component
+13.1,home,R,
+13.1,building,R,
+13.1,hazard,C,Hazards found during a survey
+13.2,inspection,R,Survey data checked and loaded
+13.3,programme,C,Investment programmes
+13.3,component,R,Components due for replacement
+13.3,home,R,
+13.7,home,RU,Homes identified for disposal or regeneration
+13.7,inspection,R,Condition and performance
+18.1,programme,R,Investment costs in the financial plan
+13.6,inspection,C,Energy and retrofit assessments (PAS 2035)
+13.6,programme,CU,Retrofit programmes
+13.6,home,RU,Energy performance
+13.6,certificate,CU,Energy performance certificates and installers' compliance evidence
+13.6,interaction,C,Engaging residents on retrofit
+13.6,document,C,"Retrofit designs, and evidence for grant funders"
+13.4,interaction,C,Consulting residents on planned works
+13.5,programme,CU,Cyclical decorations and inspections
+13.5,work-order,C,
+13.5,building,R,
+16.2,return,CU,"Regulatory returns, including stock and Decent Homes data"
+16.2,home,R,

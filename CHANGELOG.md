@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: stock condition to planned works**
+- A new information flow, **Stock condition to planned works**: stock condition surveys (13.1), asset data (13.2), the investment plan, asset strategy and financial plan (13.3, 13.7, 18.1), retrofit planning (13.6), planned and cyclical works (13.4, 13.5), and regulatory returns (16.2).
+- It shows how survey data has to reach investment, finance and regulatory reporting, which the reformed Decent Homes Standard and the energy efficiency standard depend on.
+- The matrix now covers 82 functions.
+
 **Information model: aids and adaptations**
 - A new information flow, **Aids and adaptations**: a request and occupational therapy assessment (08.7), support needs (08.3), the work (11.2, 11.3), a check (11.8), the adaptation recorded against the home (13.2), and adapted homes matched to people who need them when they're next let (02.2).
 - It shows where a tenant's needs pass between support, repairs and asset teams, and why recording adaptations in asset data matters for lettings.
