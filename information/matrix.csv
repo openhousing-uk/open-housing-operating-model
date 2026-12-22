@@ -70,7 +70,7 @@ function,entity,use,note
 13.2,home,CU,
 13.2,building,CU,
 13.2,site,CU,
-13.2,component,CU,
+13.2,component,CU,"Components and adaptations, kept up to date as work is done"
 07.8,home,R,
 07.8,rent-account,U,"Rents and charges set each year, and for each new letting"
 07.1,rent-account,U,
@@ -282,3 +282,11 @@ function,entity,use,note
 18.3,transaction,R,Costs for the year
 18.3,document,C,Certified year-end accounts
 10.6,work-order,R,Repairs and works whose costs are recharged
+08.7,case,CU,"Adaptation request, occupational therapy assessment and approval"
+08.7,vulnerability,RU,The needs the adaptation meets
+08.7,organisation,R,The council's occupational therapist and Disabled Facilities Grant team
+08.7,work-order,C,Minor and major adaptation works
+08.7,component,R,What the home already has
+08.7,document,C,"Occupational therapy recommendation, approval and grant paperwork"
+08.7,inspection,C,Inspection of completed adaptations
+02.2,component,R,"Adaptations, so adapted homes go to people who need them"

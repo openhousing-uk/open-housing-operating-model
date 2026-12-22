@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: aids and adaptations**
+- A new information flow, **Aids and adaptations**: a request and occupational therapy assessment (08.7), support needs (08.3), the work (11.2, 11.3), a check (11.8), the adaptation recorded against the home (13.2), and adapted homes matched to people who need them when they're next let (02.2).
+- It shows where a tenant's needs pass between support, repairs and asset teams, and why recording adaptations in asset data matters for lettings.
+- The matrix now covers 75 functions.
+
 **Information model: service charges for leaseholders**
 - A new information flow, **Service charges for leaseholders**: from planned and major works (13.4) and Section 20 consultation (10.5) to the budget and demands (10.6, 18.5), actual costs (18.2), certified year-end accounts (18.3), and any challenge through a complaint (14.1) or tribunal (legal 22.1). Leases and leaseholder records come from leaseholder services (10.4).
 - It shows the handoffs between asset, leasehold and finance teams that the new service charge duties under the Leasehold and Freehold Reform Act 2024 will rely on.

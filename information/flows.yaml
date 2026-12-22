@@ -162,3 +162,21 @@ flows:
   - name: Challenge
     functions: ["14.1", "22.1"]
   supporting: ["01.4", "10.4"]
+
+- id: aids-and-adaptations
+  name: Aids and adaptations
+  summary: From a tenant or occupational therapist asking for an adaptation to the work done, checked, recorded against the home, and the adapted home matched to someone who needs it when it's next let.
+  stages:
+  - name: Ask
+    functions: ["01.1", "08.7"]
+  - name: Understand needs
+    functions: ["08.3"]
+  - name: Do the work
+    functions: ["11.2", "11.3"]
+  - name: Check
+    functions: ["11.8"]
+  - name: Record the adapted home
+    functions: ["13.2"]
+  - name: Let it well next time
+    functions: ["02.2"]
+  supporting: ["01.4", "02.5"]
