@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: the end of a tenancy for other reasons**
+- A new information flow, **The end of a tenancy for other reasons**: finding out (01.1, patch management 04.7), ending the tenancy after a death or abandonment (04.6) or by eviction (04.8, legal 22.1), handing over the home (03.1) and closing the account (07.7).
+- It shows how a tenant's death or an abandoned home passes between housing, legal, empty homes and income teams.
+- The matrix now covers 93 functions.
+
 **Information model: disrepair claims**
 - A new information flow, **Disrepair claims**: the claim from the pre-action protocol letter (11.6), legal advice (22.1), the repairs (11.2, 11.3), settlement paid (18.4), and learning from the causes (14.5). The repair history (11.1) and any earlier complaint (14.1) support it throughout.
 - It shows that a claim depends on repair and complaint records kept long before it arrives.

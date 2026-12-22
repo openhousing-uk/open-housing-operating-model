@@ -232,3 +232,17 @@ flows:
   - name: Learn
     functions: ["14.5"]
   supporting: ["01.4", "02.5", "11.1", "14.1"]
+
+- id: end-of-tenancy-other-reasons
+  name: The end of a tenancy for other reasons
+  summary: When a tenancy ends because the tenant has died, has abandoned the home, or is evicted, from the landlord finding out to the home handed to the empty homes team and the account closed.
+  stages:
+  - name: Find out
+    functions: ["01.1", "04.7"]
+  - name: End the tenancy
+    functions: ["04.6", "04.8", "22.1"]
+  - name: Hand over the home
+    functions: ["03.1"]
+  - name: Close the account
+    functions: ["07.7"]
+  supporting: ["01.4", "02.5", "07.1", "08.2"]

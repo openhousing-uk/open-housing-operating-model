@@ -344,3 +344,18 @@ function,entity,use,note
 18.4,transaction,C,Settlement and legal costs paid
 18.4,remedy,R,
 18.4,organisation,R,The claimant's solicitors
+04.7,tenancy,R,The tenancies on the patch
+04.7,home,R,
+04.7,interaction,C,Visits and contact with tenants
+04.7,case,C,"Concerns raised by the housing officer, such as a home that seems abandoned"
+04.6,case,CU,"An abandonment investigation, or ending a tenancy after a death"
+04.6,tenancy,RU,Ended after a notice to quit or a death
+04.6,person,RU,"The tenant's death recorded, with next of kin and executors"
+04.6,organisation,R,"Executors, solicitors and the council"
+04.6,rent-account,R,The balance when the tenancy ends
+04.6,home,R,
+04.6,document,C,"Notices, the death certificate and a record of belongings"
+04.8,case,U,"Possession order, bailiff warrant and the eviction"
+04.8,tenancy,U,The tenancy ended by eviction
+04.8,appointment,C,The eviction date
+04.8,document,C,Warrant applications and the eviction record
