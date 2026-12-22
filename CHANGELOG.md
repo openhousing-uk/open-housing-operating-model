@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: reporting Tenant Satisfaction Measures**
+- A new information flow, **Reporting Tenant Satisfaction Measures**: the perception survey (14.7), management data gathered from complaints, anti-social behaviour, repairs and building safety records (17.3), internal audit (16.4), board approval (16.1), submission to the Regulator (16.2) and publication to tenants (17.6).
+- It shows where TSM figures depend on records kept by other teams, and where they're checked before they're published.
+- The matrix now covers 98 functions.
+
 **Information model: the end of a tenancy for other reasons**
 - A new information flow, **The end of a tenancy for other reasons**: finding out (01.1, patch management 04.7), ending the tenancy after a death or abandonment (04.6) or by eviction (04.8, legal 22.1), handing over the home (03.1) and closing the account (07.7).
 - It shows how a tenant's death or an abandoned home passes between housing, legal, empty homes and income teams.

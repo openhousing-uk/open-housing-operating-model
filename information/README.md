@@ -17,7 +17,7 @@ The build checks every code and writes `dist/information/` (entities and matrix 
 
 ## What's mapped so far
 
-The matrix covers 93 functions in 15 flows, each from start to finish:
+The matrix covers 98 functions in 16 flows, each from start to finish:
 
 - **Void to re-let:** from a tenant giving notice to a new tenant settled in.
 - **Repairs:** from a report to the repair checked and closed, including homes still in a builder's defects period, which are spotted at triage and passed to the developer.
@@ -34,8 +34,9 @@ The matrix covers 93 functions in 15 flows, each from start to finish:
 - **Estate and communal services:** from inspecting estates and communal areas, through cleaning, grounds, waste, pest control and communal facilities, to repairs passed on, costs charged through service charges, and residents asked what they think. It's the work behind TP10, satisfaction that communal areas are kept clean and well maintained. HACT covers sites and components, but not estate services.
 - **Disrepair claims:** from a tenant's solicitor sending a pre-action protocol letter, through inspection, disclosure of repair records and legal advice, to the repairs done, the claim settled and paid, and the causes learned from. It shows how much a claim depends on the repairs and complaints records kept before it. HACT covers work orders, but has no disrepair claim.
 - **The end of a tenancy for other reasons:** when a tenancy ends because the tenant has died, has abandoned the home or is evicted, from the landlord finding out, through ending the tenancy and any legal steps, to the home handed to the empty homes team and the former tenant's account closed. Where a family member succeeds to the tenancy, see Tenancy changes. HACT models leases, but not how a social tenancy ends.
+- **Reporting Tenant Satisfaction Measures:** from the perception survey and the management data held across the landlord, through calculating, checking and board approval, to the results submitted to the Regulator and published to tenants. Complaint, anti-social behaviour, repairs and building safety records all feed it, so most of its handoffs are into the data team. It's the information behind the published results that Where to look uses.
 
-A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: reporting Tenant Satisfaction Measures, supported and exempt housing, and shared ownership from sale to resale.
+A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: supported and exempt housing, and shared ownership from sale to resale.
 
 ## Relationship to the HACT standard
 

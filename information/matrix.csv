@@ -312,7 +312,7 @@ function,entity,use,note
 13.5,programme,CU,Cyclical decorations and inspections
 13.5,work-order,C,
 13.5,building,R,
-16.2,return,CU,"Regulatory returns, including stock and Decent Homes data"
+16.2,return,CU,"Regulatory returns, including the TSMs, stock and Decent Homes data"
 16.2,home,R,
 05.1,inspection,CU,Estate inspections and walkabouts
 05.1,site,R,
@@ -359,3 +359,18 @@ function,entity,use,note
 04.8,tenancy,U,The tenancy ended by eviction
 04.8,appointment,C,The eviction date
 04.8,document,C,Warrant applications and the eviction record
+14.7,survey,CU,The TSM perception survey and its responses
+14.7,return,C,TSM results calculated
+14.7,person,R,The tenants sampled for the survey
+14.7,contact-preference,R,How tenants can be contacted for the survey
+17.3,case,R,"Complaints and anti-social behaviour cases, for CH01, CH02 and NM01"
+17.3,work-order,R,"Repairs completed in time, for RP01 and RP02"
+17.3,certificate,R,"Building safety checks, for BS01 to BS05"
+17.3,survey,R,Drivers of satisfaction
+17.3,return,U,Management information measures added to the results
+16.4,return,R,Testing the TSM data and how it was calculated
+16.4,document,C,Audit findings
+16.1,return,RU,Board approval of the results
+16.1,document,C,Board papers and minutes
+17.6,return,R,TSM results published to tenants
+17.6,document,C,The published results and the report to tenants

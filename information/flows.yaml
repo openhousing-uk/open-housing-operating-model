@@ -246,3 +246,21 @@ flows:
   - name: Close the account
     functions: ["07.7"]
   supporting: ["01.4", "02.5", "07.1", "08.2"]
+
+- id: tsm-reporting
+  name: Reporting Tenant Satisfaction Measures
+  summary: From the perception survey and the management data held across the landlord, through calculating, checking and board approval, to the results submitted to the Regulator and published to tenants.
+  stages:
+  - name: Survey
+    functions: ["14.7"]
+  - name: Gather the data
+    functions: ["17.3"]
+  - name: Check
+    functions: ["16.4"]
+  - name: Approve
+    functions: ["16.1"]
+  - name: Submit
+    functions: ["16.2"]
+  - name: Publish
+    functions: ["17.6"]
+  supporting: ["01.4", "06.1", "11.1", "12.10", "14.1"]
