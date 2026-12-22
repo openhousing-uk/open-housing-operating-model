@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: information requests (STAIRs)**
+- A fifth information flow, **Information requests (STAIRs)**: from a tenant asking for information to a response within 30 calendar days, with personal data about other people removed by information governance (22.3), and a review or complaint if the tenant challenges it. The 30-day duty starts on 1 April 2027.
+- The flow shows that most of the information asked for is held by other teams, such as repair records (11.3), building safety certificates (12.10), rent accounts (07.1) and tenancies (02.5), so those are the handoffs to get right.
+- The matrix now covers 41 functions, adding Tenant access to information (14.9), Information governance (22.3) and Compliance assurance (12.10). A case can now be an information request.
+
 **Regulation: changes from December 2026**
 - Changes that have now happened are recorded as in force, rather than still to come: phase 2 of Awaab's Law (30 November 2026), the 2026 electrical safety amendments (30 November 2026), respect orders and the other anti-social behaviour changes in the Crime and Policing Act 2026 (26 October 2026), including respect order breaches under Ground 7A of the Housing Act 1988, and domestic abuse protection notices and orders across England and Wales (25 November 2026).
 - New changes still to come: independent appointment of asbestos clearance assessors (25 November 2027), and the Employment Rights Act 2025 unfair dismissal changes (1 January 2027).

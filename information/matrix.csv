@@ -86,7 +86,7 @@ function,entity,use,note
 01.1,home,R,Confirm the address
 01.1,vulnerability,R,Check before advising or booking
 01.1,work-order,C,Repairs raised while on the call
-01.1,case,C,Complaints and damp and mould reports logged
+01.1,case,C,"Complaints, damp and mould reports and information requests logged"
 01.2,interaction,C,Portal and web chat contacts
 01.2,work-order,C,Repairs reported online
 01.2,document,C,Photos uploaded by residents
@@ -157,3 +157,16 @@ function,entity,use,note
 01.8,survey,CU,Satisfaction surveys
 01.8,interaction,R,Contact drivers and failure demand
 01.8,case,R,
+14.9,case,CU,"The information request: logged, acknowledged, assessed and closed within 30 calendar days"
+14.9,interaction,C,Acknowledgement and response
+14.9,person,R,Confirm the request comes from a tenant
+14.9,tenancy,R,The tenancy the request is about
+14.9,work-order,R,Repair records asked for
+14.9,certificate,R,Building safety records asked for
+14.9,rent-account,R,Rent and service charge information asked for
+14.9,document,CRU,"The information found, redacted and issued, and the publication scheme"
+14.9,return,C,Request volumes and timeliness reported to the board
+22.3,case,R,"Requests that are really subject access requests, or need data protection advice"
+22.3,document,RU,Personal data about other people removed before release
+22.3,person,R,Whose personal data is in the information
+12.10,certificate,RU,Compliance data and certificates kept and checked

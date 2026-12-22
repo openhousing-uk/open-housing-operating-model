@@ -67,3 +67,15 @@ flows:
   - name: Learn
     functions: ["14.5", "01.8"]
   supporting: ["01.4", "11.3"]
+
+- id: stairs-information-requests
+  name: Information requests (STAIRs)
+  summary: From a tenant asking for information to a response within 30 calendar days, with any personal data about other people removed, and a review or complaint if they challenge it.
+  stages:
+  - name: Receive and answer
+    functions: ["14.9"]
+  - name: Protect personal data
+    functions: ["22.3"]
+  - name: Challenge
+    functions: ["14.1"]
+  supporting: ["01.1", "01.4", "02.5", "07.1", "11.3", "12.10"]

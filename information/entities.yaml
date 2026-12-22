@@ -163,12 +163,12 @@ entities:
 - id: case
   name: Case
   group: work
-  description: "A matter being handled over time: complaint, ASB, damp and mould, safeguarding"
+  description: "A matter being handled over time: complaint, ASB, damp and mould, safeguarding, information request"
   hact:
     coverage: partial
     entities: ["Complaint", "ComplaintComponent", "CareCaseFile", "ServiceUserIncidentOrEvent"]
     modules: ["Resident feedback and complaints", "Care and support"]
-    note: "Complaints and care only, no ASB, damp and mould, hazard, safeguarding or tenancy breach case"
+    note: "Complaints and care only, no ASB, damp and mould, hazard, safeguarding, tenancy breach or information request case"
 - id: work-order
   name: Work order
   group: work

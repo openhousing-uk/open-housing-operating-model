@@ -17,14 +17,15 @@ The build checks every code and writes `dist/information/` (entities and matrix 
 
 ## What's mapped so far
 
-The matrix covers 38 functions in four flows, each from start to finish:
+The matrix covers 41 functions in five flows, each from start to finish:
 
 - **Void to re-let:** from a tenant giving notice to a new tenant settled in.
 - **Repairs:** from a report to the repair checked and closed, including homes still in a builder's defects period, which are spotted at triage and passed to the developer.
 - **Damp and mould:** from a report to the home made safe, the cause fixed and checked, within Awaab's Law timescales.
 - **Complaints:** from a complaint being made to putting things right and learning from it.
+- **Information requests (STAIRs):** from a tenant asking for information to a response within 30 calendar days, with personal data about other people removed, and a review or complaint if they challenge it. The information asked for is often held by other teams, such as repairs, building safety and rent, so most of the handoffs are into the information request.
 
-A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: rent from setting to collection, and anti-social behaviour.
+A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: anti-social behaviour, and rent from setting to collection.
 
 ## Relationship to the HACT standard
 
