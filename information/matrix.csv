@@ -394,3 +394,19 @@ function,entity,use,note
 09.7,case,R,The support delivered
 09.7,document,C,"Evidence of the support provided, for enhanced Housing Benefit"
 09.7,return,C,Reports to the council on exempt accommodation
+10.1,application,CU,Purchaser applications and eligibility
+10.1,person,C,New shared owners
+10.1,home,R,
+10.1,tenancy,C,The shared ownership lease
+10.1,transaction,C,Purchase of the first share
+10.1,rent-account,C,"Rent on the share the landlord keeps, and service charges"
+10.1,document,C,"Key information document, lease and sales file"
+10.2,tenancy,RU,"The share owned, after staircasing"
+10.2,inspection,C,Valuations
+10.2,transaction,C,Staircasing premiums
+10.2,rent-account,U,Rent reduced on the share bought
+10.2,document,C,Staircasing transfer and memorandum
+10.3,tenancy,RU,"Resales, lease extensions and enfranchisement"
+10.3,application,C,Nominations for resales
+10.3,inspection,R,Valuations
+10.3,document,C,Lease extensions and transfers

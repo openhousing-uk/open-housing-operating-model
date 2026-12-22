@@ -282,3 +282,19 @@ flows:
   - name: Move on
     functions: ["03.1"]
   supporting: ["01.4"]
+
+- id: shared-ownership
+  name: Shared ownership, from sale to resale
+  summary: From selling a shared ownership home, through rent and service charges on the share the landlord keeps, to staircasing, resales and lease extensions.
+  stages:
+  - name: Sell
+    functions: ["10.1"]
+  - name: Complete
+    functions: ["22.1"]
+  - name: Charge
+    functions: ["07.1", "10.6"]
+  - name: Staircase
+    functions: ["10.2"]
+  - name: Resell or extend
+    functions: ["10.3"]
+  supporting: ["01.4", "10.4", "13.2"]
