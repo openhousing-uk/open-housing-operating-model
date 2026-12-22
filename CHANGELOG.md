@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: tenancy changes**
+- A new information flow, **Tenancy changes**: succession, assignment, joint to sole and mutual exchange (04.2, 02.7), with fraud checks (04.4), gas and electrical safety checks before an exchange (12.1, 12.2), the new or changed tenancy signed (02.5) and settled (02.6).
+- It shows that tenancy changes depend on rent, customer and safety records kept by other teams, and that HACT's standard has no record of a social tenancy change.
+- The matrix now covers 61 functions.
+
 **Information model: rent**
 - A new information flow, **Rent, from setting to collection**: setting rents and service charges (07.8, 07.9), charging and collecting (07.1, 07.2), early help before arrears build up (07.3, Universal Credit and Housing Benefit 07.5, money advice 08.1), recovery and legal action (07.4, 07.6, legal 22.1), and former tenant arrears (07.7).
 - It shows that support teams need the rent account and the tenant's support needs before income teams act, and where HACT's standard stops: no payment arrangement, Universal Credit or legal action record.

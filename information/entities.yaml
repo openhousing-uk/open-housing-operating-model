@@ -133,7 +133,7 @@ entities:
     coverage: partial
     entities: ["OccupationAgreement", "Lease", "LeaseResponsibility", "LeaseCharge", "LeaseEventOrRight", "Covenant"]
     modules: ["Income and service charges", "Development handover"]
-    note: "Modelled on commercial and long leases, no social tenancy types, tenancy changes, succession or ending"
+    note: "Modelled on commercial and long leases, no social tenancy types, tenancy changes, succession, mutual exchange or ending"
 - id: void
   name: Void
   group: agreements

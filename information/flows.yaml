@@ -111,3 +111,17 @@ flows:
   - name: After the tenancy
     functions: ["07.7"]
   supporting: ["01.4", "02.5"]
+
+- id: tenancy-changes
+  name: Tenancy changes
+  summary: From a tenant asking to change their tenancy, through a succession, an assignment, a change from joint to sole, or a mutual exchange, to the new arrangement in place, checked and settled.
+  stages:
+  - name: Ask
+    functions: ["01.1", "04.2", "02.7"]
+  - name: Check
+    functions: ["04.4", "12.1", "12.2"]
+  - name: Complete
+    functions: ["02.5"]
+  - name: Settle
+    functions: ["02.6"]
+  supporting: ["01.4", "07.1"]

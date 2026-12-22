@@ -219,3 +219,23 @@ function,entity,use,note
 07.6,case,U,"Notices, court applications and orders"
 07.6,document,C,Notice seeking possession and court papers
 07.6,tenancy,U,Possession order and eviction
+04.2,tenancy,RU,"Succession, assignment, joint to sole and name changes"
+04.2,person,RU,Who the tenancy passes to
+04.2,household,RU,Who lives in the home
+04.2,case,CU,The request to change the tenancy
+04.2,rent-account,R,"Whether there are arrears, which can stop some changes"
+04.2,document,C,"Evidence, such as proof of residence and deeds of assignment"
+02.7,application,CU,Transfer and mutual exchange requests
+02.7,tenancy,R,Both tenancies in a mutual exchange
+02.7,home,R,Both homes in a mutual exchange
+02.7,document,C,Exchange agreement
+04.4,tenancy,R,Checks for subletting and false succession claims
+04.4,person,R,Identity checks
+04.4,case,CU,Tenancy fraud investigation
+04.4,document,C,Evidence
+12.1,certificate,C,Gas safety checks
+12.1,home,R,
+12.1,work-order,C,Remedial work found at the check
+12.2,certificate,C,Electrical safety checks
+12.2,home,R,
+12.2,work-order,C,Remedial work found at the check
