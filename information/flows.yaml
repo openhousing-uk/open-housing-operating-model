@@ -144,3 +144,21 @@ flows:
   - name: Assure
     functions: ["12.10", "16.5"]
   supporting: ["01.4"]
+
+- id: leasehold-service-charges
+  name: Service charges for leaseholders
+  summary: From planning works and setting the budget to the year-end accounts, for leaseholders and shared owners, with Section 20 consultation for major works, demands, payments and any challenge.
+  stages:
+  - name: Plan works
+    functions: ["13.4"]
+  - name: Consult
+    functions: ["10.5"]
+  - name: Budget and demand
+    functions: ["10.6", "18.5"]
+  - name: Spend
+    functions: ["18.2"]
+  - name: Year-end accounts
+    functions: ["18.3"]
+  - name: Challenge
+    functions: ["14.1", "22.1"]
+  supporting: ["01.4", "10.4"]

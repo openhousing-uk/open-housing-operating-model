@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: service charges for leaseholders**
+- A new information flow, **Service charges for leaseholders**: from planned and major works (13.4) and Section 20 consultation (10.5) to the budget and demands (10.6, 18.5), actual costs (18.2), certified year-end accounts (18.3), and any challenge through a complaint (14.1) or tribunal (legal 22.1). Leases and leaseholder records come from leaseholder services (10.4).
+- It shows the handoffs between asset, leasehold and finance teams that the new service charge duties under the Leasehold and Freehold Reform Act 2024 will rely on.
+- The matrix now covers 74 functions.
+
 **Information model: building safety checks**
 - A new information flow, **Building safety checks**: from asset data showing what needs checking (13.2), booking access (11.2), what happens when a tenant doesn't allow access (04.3, legal 22.1), the checks themselves (12.1 to 12.6, 12.8), remedial work (11.3), and assurance to the board and the building safety measures (12.10, 16.5).
 - It shows that the certificates, remedial work and board reports depend on asset, appointment and repairs records kept by other teams.

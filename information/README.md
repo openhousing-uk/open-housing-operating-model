@@ -17,7 +17,7 @@ The build checks every code and writes `dist/information/` (entities and matrix 
 
 ## What's mapped so far
 
-The matrix covers 67 functions in nine flows, each from start to finish:
+The matrix covers 74 functions in ten flows, each from start to finish:
 
 - **Void to re-let:** from a tenant giving notice to a new tenant settled in.
 - **Repairs:** from a report to the repair checked and closed, including homes still in a builder's defects period, which are spotted at triage and passed to the developer.
@@ -28,8 +28,9 @@ The matrix covers 67 functions in nine flows, each from start to finish:
 - **Rent, from setting to collection:** from rents and service charges being set each year to rent collected, with early help for tenants who fall behind, Universal Credit and money advice, recovery, and legal action only as a last resort, then former tenant arrears. HACT covers rent accounts and transactions in detail, but has no payment arrangement, Universal Credit or legal action record.
 - **Tenancy changes:** from a tenant asking to change their tenancy, through a succession, an assignment, a change from joint to sole, or a mutual exchange, to the new arrangement in place. It includes fraud checks and the gas and electrical safety checks before a mutual exchange. HACT models leases, but not social tenancy changes, succession or mutual exchange.
 - **Building safety checks:** from knowing which homes and buildings need which checks, through booking access, carrying out the checks for gas, electricity, fire, asbestos, water, lifts, and smoke and carbon monoxide alarms, to remedial work done, certificates on file, and results reported to the board and in the building safety measures (BS01 to BS05). It includes what happens when a tenant doesn't let the landlord in. HACT covers certificates and asset components in detail.
+- **Service charges for leaseholders:** from planning works and setting the budget to the year-end accounts, for leaseholders and shared owners, with Section 20 consultation for major works, demands and payments, and any challenge through a complaint or tribunal. New service charge duties for social landlords begin in 2027 and 2028, under the Leasehold and Freehold Reform Act 2024. HACT covers income and service charges in part.
 
-A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: service charges for leaseholders.
+A function used in more than one flow, such as the contact centre, has one set of rows that applies wherever it appears. Next to map: lettings beyond the first application, and planned works for tenants.
 
 ## Relationship to the HACT standard
 

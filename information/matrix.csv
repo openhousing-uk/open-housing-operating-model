@@ -261,3 +261,24 @@ function,entity,use,note
 12.10,return,C,Building safety measures (BS01 to BS05) and board reports
 16.5,return,RU,Compliance assurance for the board
 16.5,certificate,R,Compliance performance
+13.4,programme,CU,Planned and major works programme
+13.4,work-order,C,Works orders for the programme
+13.4,home,R,Which homes are in each programme
+13.4,component,RU,Components replaced
+10.5,programme,R,Works that need Section 20 consultation
+10.5,document,C,Section 20 notices
+10.5,interaction,C,Leaseholders' observations and responses
+10.4,tenancy,CU,Leases and their terms
+10.4,person,CU,Leaseholders and shared owners
+10.4,interaction,C,Leaseholder enquiries
+10.6,rent-account,CU,"Leaseholders' service charge accounts: budgets, demands and balancing charges"
+10.6,home,R,Which services and costs each home shares
+10.6,tenancy,R,What the lease allows to be charged
+10.6,document,C,"Estimates, demands and annual reports"
+18.5,transaction,CU,Service charge demands and payments
+18.5,rent-account,RU,Balances owed
+18.2,transaction,R,The actual cost of each service
+18.2,rent-account,R,Budgets against actual costs
+18.3,transaction,R,Costs for the year
+18.3,document,C,Certified year-end accounts
+10.6,work-order,R,Repairs and works whose costs are recharged
