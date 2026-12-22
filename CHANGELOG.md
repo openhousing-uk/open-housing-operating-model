@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: disrepair claims**
+- A new information flow, **Disrepair claims**: the claim from the pre-action protocol letter (11.6), legal advice (22.1), the repairs (11.2, 11.3), settlement paid (18.4), and learning from the causes (14.5). The repair history (11.1) and any earlier complaint (14.1) support it throughout.
+- It shows that a claim depends on repair and complaint records kept long before it arrives.
+- The matrix now covers 90 functions.
+
 **Information model: estate and communal services**
 - A new information flow, **Estate and communal services**: estate inspections (05.1), cleaning, grounds, waste, communal facilities and pest control (05.2 to 05.5, 05.7), repairs passed on (11.3), service charges (07.9) and residents' views (01.8).
 - It shows the handoffs behind TP10, satisfaction with communal areas: from estate teams to repairs, and from both to service charges.

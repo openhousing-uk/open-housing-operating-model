@@ -216,3 +216,19 @@ flows:
   - name: Hear back
     functions: ["01.8"]
   supporting: ["01.4", "13.2"]
+
+- id: disrepair-claims
+  name: Disrepair claims
+  summary: From a tenant's solicitor sending a pre-action protocol letter, through inspection, disclosure and legal advice, to the repairs done, the claim settled, and lessons learned.
+  stages:
+  - name: Claim
+    functions: ["11.6"]
+  - name: Legal advice
+    functions: ["22.1"]
+  - name: Fix
+    functions: ["11.2", "11.3"]
+  - name: Settle
+    functions: ["18.4"]
+  - name: Learn
+    functions: ["14.5"]
+  supporting: ["01.4", "02.5", "11.1", "14.1"]

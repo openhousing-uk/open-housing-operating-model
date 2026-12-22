@@ -334,3 +334,13 @@ function,entity,use,note
 05.7,work-order,C,Treatments
 05.7,home,R,
 07.9,work-order,R,Estate service costs passed into service charges
+11.6,case,CU,"The disrepair claim, from the pre-action protocol letter to settlement"
+11.6,document,CRU,"Protocol letters, expert reports and the repair records disclosed"
+11.6,work-order,CR,"The repair history, and the works agreed"
+11.6,inspection,C,Joint and expert inspections
+11.6,hazard,R,Hazards recorded at the home
+11.6,remedy,C,Settlement and damages
+11.6,tenancy,R,
+18.4,transaction,C,Settlement and legal costs paid
+18.4,remedy,R,
+18.4,organisation,R,The claimant's solicitors
