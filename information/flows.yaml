@@ -95,3 +95,19 @@ flows:
   - name: Close and hear back
     functions: ["01.8"]
   supporting: ["01.4", "02.5"]
+
+- id: rent
+  name: Rent, from setting to collection
+  summary: From rents and service charges being set each year to rent collected, with early help for tenants who fall behind, and recovery and legal action only as a last resort.
+  stages:
+  - name: Set
+    functions: ["07.8", "07.9"]
+  - name: Charge and collect
+    functions: ["07.1", "07.2"]
+  - name: Prevent arrears
+    functions: ["07.3", "07.5", "08.1"]
+  - name: Recover
+    functions: ["07.4", "07.6", "22.1"]
+  - name: After the tenancy
+    functions: ["07.7"]
+  supporting: ["01.4", "02.5"]

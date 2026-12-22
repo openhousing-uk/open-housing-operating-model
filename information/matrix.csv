@@ -72,7 +72,7 @@ function,entity,use,note
 13.2,site,CU,
 13.2,component,CU,
 07.8,home,R,
-07.8,rent-account,U,Rent and charges set for the new letting
+07.8,rent-account,U,"Rents and charges set each year, and for each new letting"
 07.1,rent-account,U,
 07.1,transaction,C,Debits and payments
 07.1,tenancy,R,
@@ -199,3 +199,23 @@ function,entity,use,note
 06.5,tenancy,U,Possession proceedings or demotion
 22.1,case,R,Cases needing legal advice or court action
 22.1,document,CU,Court papers and legal advice
+07.9,rent-account,U,Service charges set and reconciled
+07.9,home,R,Which services each home receives
+07.9,document,C,Service charge statements
+07.3,rent-account,R,Accounts at risk of falling behind
+07.3,transaction,R,Missed and late payments
+07.3,interaction,C,Early contact with tenants
+07.3,vulnerability,R,Support needs to take into account before acting
+07.5,rent-account,U,Housing costs paid through Universal Credit or Housing Benefit
+07.5,transaction,C,"Benefit payments, including payments made direct to the landlord"
+07.5,document,C,Verifications and requests for direct payment
+08.1,case,CU,Money and benefits advice
+08.1,vulnerability,RU,
+08.1,rent-account,R,The balance and what's owed
+07.4,transaction,R,Arrears balance and history
+07.4,rent-account,U,Payment arrangements
+07.4,interaction,C,"Arrears letters, calls and visits"
+07.4,case,C,Arrears case
+07.6,case,U,"Notices, court applications and orders"
+07.6,document,C,Notice seeking possession and court papers
+07.6,tenancy,U,Possession order and eviction

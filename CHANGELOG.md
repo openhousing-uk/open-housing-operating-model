@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: rent**
+- A new information flow, **Rent, from setting to collection**: setting rents and service charges (07.8, 07.9), charging and collecting (07.1, 07.2), early help before arrears build up (07.3, Universal Credit and Housing Benefit 07.5, money advice 08.1), recovery and legal action (07.4, 07.6, legal 22.1), and former tenant arrears (07.7).
+- It shows that support teams need the rent account and the tenant's support needs before income teams act, and where HACT's standard stops: no payment arrangement, Universal Credit or legal action record.
+- The matrix now covers 56 functions.
+
 **Information model: anti-social behaviour**
 - A new information flow, **Anti-social behaviour**: from a report to the case closed, with the victim's risk and support needs assessed throughout (06.3, 06.7, safeguarding 08.2), information shared with the police and other agencies (06.6), warnings, injunctions or possession (06.4, 06.5, legal 22.1), and the victim asked how it was handled (01.8, for TP12).
 - It shows where records change hands between housing, safeguarding, legal and customer teams, and that HACT's standard has no anti-social behaviour case or risk assessment of a person.
