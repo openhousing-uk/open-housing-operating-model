@@ -219,7 +219,7 @@ entities:
     coverage: partial
     entities: ["Risk", "EnvironmentalRisk", "EnvironmentalRiskRegister"]
     modules: ["Environmental"]
-    note: "Environmental risks only"
+    note: "Environmental risks only, no risk to a person such as an anti-social behaviour or domestic abuse risk assessment"
 - id: hazard
   name: Hazard
   group: work

@@ -79,3 +79,19 @@ flows:
   - name: Challenge
     functions: ["14.1"]
   supporting: ["01.1", "01.4", "02.5", "07.1", "11.3", "12.10"]
+
+- id: anti-social-behaviour
+  name: Anti-social behaviour
+  summary: From a report of anti-social behaviour to the case closed, with the victim supported throughout, other agencies involved where needed, and the victim asked how it was handled.
+  stages:
+  - name: Report
+    functions: ["01.1", "06.1"]
+  - name: Assess risk and support
+    functions: ["06.3", "06.7", "08.2"]
+  - name: Investigate
+    functions: ["06.2", "06.6"]
+  - name: Act
+    functions: ["06.4", "06.5", "22.1"]
+  - name: Close and hear back
+    functions: ["01.8"]
+  supporting: ["01.4", "02.5"]

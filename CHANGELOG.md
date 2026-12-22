@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: anti-social behaviour**
+- A new information flow, **Anti-social behaviour**: from a report to the case closed, with the victim's risk and support needs assessed throughout (06.3, 06.7, safeguarding 08.2), information shared with the police and other agencies (06.6), warnings, injunctions or possession (06.4, 06.5, legal 22.1), and the victim asked how it was handled (01.8, for TP12).
+- It shows where records change hands between housing, safeguarding, legal and customer teams, and that HACT's standard has no anti-social behaviour case or risk assessment of a person.
+- The matrix now covers 50 functions.
+
 **Information model: information requests (STAIRs)**
 - A fifth information flow, **Information requests (STAIRs)**: from a tenant asking for information to a response within 30 calendar days, with personal data about other people removed by information governance (22.3), and a review or complaint if the tenant challenges it. The 30-day duty starts on 1 April 2027.
 - The flow shows that most of the information asked for is held by other teams, such as repair records (11.3), building safety certificates (12.10), rent accounts (07.1) and tenancies (02.5), so those are the handoffs to get right.

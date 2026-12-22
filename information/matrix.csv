@@ -170,3 +170,32 @@ function,entity,use,note
 22.3,document,RU,Personal data about other people removed before release
 22.3,person,R,Whose personal data is in the information
 12.10,certificate,RU,Compliance data and certificates kept and checked
+06.1,case,CU,"ASB report logged and categorised, including reports taken by the contact centre"
+06.1,interaction,C,Report taken and acknowledged
+06.1,person,R,The person reporting and the people reported
+06.1,home,R,Where it's happening
+06.1,vulnerability,R,Whether the person reporting or a witness may be vulnerable
+06.1,risk,C,First risk assessment
+06.3,risk,RU,"Risk to the victim, reviewed throughout"
+06.3,vulnerability,CU,The victim's support needs and adjustments
+06.3,case,U,Action plan agreed with the victim
+06.3,interaction,C,Regular updates to the victim
+06.7,case,CU,"Hate incidents and domestic abuse, with their own risk process"
+06.7,risk,CU,Domestic abuse risk assessment and MARAC referral
+08.2,case,CU,Safeguarding concern raised and referred
+08.2,vulnerability,U,Safeguarding flag
+08.2,risk,R,
+06.2,case,U,"Evidence, interviews and the investigation record"
+06.2,document,C,"Diary sheets, witness statements and recordings"
+06.2,interaction,C,Interviews with the people involved
+06.2,tenancy,R,The tenancy conditions that may have been broken
+06.6,case,RU,"Information shared with the police, council and other agencies"
+06.6,risk,RU,Community safety partnership and MARAC meetings
+06.6,document,C,Information-sharing records
+06.4,case,U,"Warnings, acceptable behaviour agreements and mediation"
+06.4,document,C,Warning letters and agreements
+06.5,case,U,"Injunctions, closure orders and possession for anti-social behaviour"
+06.5,document,C,Applications and court orders
+06.5,tenancy,U,Possession proceedings or demotion
+22.1,case,R,Cases needing legal advice or court action
+22.1,document,CU,Court papers and legal advice
