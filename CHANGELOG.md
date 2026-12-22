@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: building safety checks**
+- A new information flow, **Building safety checks**: from asset data showing what needs checking (13.2), booking access (11.2), what happens when a tenant doesn't allow access (04.3, legal 22.1), the checks themselves (12.1 to 12.6, 12.8), remedial work (11.3), and assurance to the board and the building safety measures (12.10, 16.5).
+- It shows that the certificates, remedial work and board reports depend on asset, appointment and repairs records kept by other teams.
+- The matrix now covers 67 functions.
+
 **Information model: tenancy changes**
 - A new information flow, **Tenancy changes**: succession, assignment, joint to sole and mutual exchange (04.2, 02.7), with fraud checks (04.4), gas and electrical safety checks before an exchange (12.1, 12.2), the new or changed tenancy signed (02.5) and settled (02.6).
 - It shows that tenancy changes depend on rent, customer and safety records kept by other teams, and that HACT's standard has no record of a social tenancy change.

@@ -239,3 +239,25 @@ function,entity,use,note
 12.2,certificate,C,Electrical safety checks
 12.2,home,R,
 12.2,work-order,C,Remedial work found at the check
+12.3,certificate,C,Fire risk assessments and fire door checks
+12.3,building,RU,Fire safety information for each building
+12.3,risk,CU,Actions from fire risk assessments
+12.3,work-order,C,Remedial actions
+12.4,certificate,C,Asbestos surveys and re-inspections
+12.4,component,RU,The asbestos register
+12.4,work-order,C,Removal or encapsulation
+12.5,certificate,C,Legionella risk assessments and water checks
+12.5,building,R,
+12.5,work-order,C,Remedial work
+12.6,certificate,C,Lift inspections
+12.6,component,RU,Lifts
+12.6,work-order,C,Remedial work
+04.3,case,CU,"Tenancy breach case, such as refusing access for a safety check"
+04.3,tenancy,R,The tenancy conditions that apply
+04.3,document,C,Warning letters
+04.3,interaction,C,Contact with the tenant
+04.3,appointment,R,Missed and refused appointments
+12.10,work-order,R,Overdue remedial actions
+12.10,return,C,Building safety measures (BS01 to BS05) and board reports
+16.5,return,RU,Compliance assurance for the board
+16.5,certificate,R,Compliance performance

@@ -125,3 +125,22 @@ flows:
   - name: Settle
     functions: ["02.6"]
   supporting: ["01.4", "07.1"]
+
+- id: building-safety-checks
+  name: Building safety checks
+  summary: From knowing which homes and buildings need which checks, through booking access and carrying out the checks, to any remedial work done, the certificates on file and the results reported to the
+    board.
+  stages:
+  - name: Know what needs checking
+    functions: ["13.2"]
+  - name: Book access
+    functions: ["11.2"]
+  - name: If we can't get in
+    functions: ["04.3", "22.1"]
+  - name: Check
+    functions: ["12.1", "12.2", "12.3", "12.4", "12.5", "12.6", "12.8"]
+  - name: Put things right
+    functions: ["11.3"]
+  - name: Assure
+    functions: ["12.10", "16.5"]
+  supporting: ["01.4"]
