@@ -374,3 +374,23 @@ function,entity,use,note
 16.1,document,C,Board papers and minutes
 17.6,return,R,TSM results published to tenants
 17.6,document,C,The published results and the report to tenants
+09.2,application,CU,"Referrals to supported homes, with risk and suitability"
+09.2,risk,CU,Referral risk assessment
+09.2,vulnerability,CU,Support needs
+09.2,case,CU,Key working and the support plan
+09.2,organisation,R,Referring agencies and the council
+09.2,person,R,
+09.2,document,C,Support plans and move-on plans
+08.5,case,CU,Multi-agency support for complex needs
+08.5,vulnerability,RU,
+08.5,risk,RU,
+08.5,organisation,R,Mental health and other specialist services
+09.4,component,RU,Telecare and alarm equipment
+09.4,interaction,C,Alarm calls and responses
+09.4,vulnerability,R,"Who needs a response, and what kind"
+09.3,organisation,RU,Commissioners and support providers
+09.3,case,R,The support delivered
+09.3,return,C,Outcomes reported to commissioners
+09.7,case,R,The support delivered
+09.7,document,C,"Evidence of the support provided, for enhanced Housing Benefit"
+09.7,return,C,Reports to the council on exempt accommodation

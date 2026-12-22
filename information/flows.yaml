@@ -264,3 +264,21 @@ flows:
   - name: Publish
     functions: ["17.6"]
   supporting: ["01.4", "06.1", "11.1", "12.10", "14.1"]
+
+- id: supported-and-exempt-housing
+  name: Supported and exempt housing
+  summary: From a referral to a supported home, through assessing needs and risk, moving in and support, to the funding and reports that depend on it, and moving on.
+  stages:
+  - name: Refer
+    functions: ["09.2"]
+  - name: Assess
+    functions: ["08.5", "08.2"]
+  - name: Move in
+    functions: ["02.5"]
+  - name: Support
+    functions: ["09.4", "09.3"]
+  - name: Fund and report
+    functions: ["09.7", "07.5"]
+  - name: Move on
+    functions: ["03.1"]
+  supporting: ["01.4"]

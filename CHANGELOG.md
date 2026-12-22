@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: supported and exempt housing**
+- A new information flow, **Supported and exempt housing**: referral and risk (09.2), complex needs and safeguarding (08.5, 08.2), moving in (02.5), telecare and commissioned support (09.4, 09.3), evidence for enhanced Housing Benefit and reports to the council (09.7, 07.5), and moving on (03.1).
+- It shows that funding and reporting depend on records of the support actually given, kept by support teams.
+- The matrix now covers 103 functions.
+
 **Information model: reporting Tenant Satisfaction Measures**
 - A new information flow, **Reporting Tenant Satisfaction Measures**: the perception survey (14.7), management data gathered from complaints, anti-social behaviour, repairs and building safety records (17.3), internal audit (16.4), board approval (16.1), submission to the Regulator (16.2) and publication to tenants (17.6).
 - It shows where TSM figures depend on records kept by other teams, and where they're checked before they're published.
