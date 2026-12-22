@@ -314,3 +314,23 @@ function,entity,use,note
 13.5,building,R,
 16.2,return,CU,"Regulatory returns, including stock and Decent Homes data"
 16.2,home,R,
+05.1,inspection,CU,Estate inspections and walkabouts
+05.1,site,R,
+05.1,building,R,
+05.1,work-order,C,Estate defects raised
+05.1,document,C,Inspection results published to residents
+05.1,interaction,C,Walkabouts with residents
+05.2,work-order,CU,Cleaning schedules and deep cleans
+05.2,site,R,
+05.2,inspection,C,Cleaning quality checks
+05.3,work-order,CU,Grounds maintenance and tree works
+05.3,site,R,
+05.3,inspection,C,Tree surveys and quality checks
+05.4,work-order,CU,Bulky waste and fly-tipping removal
+05.4,transaction,C,Waste removal recharges
+05.5,component,RU,"Door entry, fobs and play areas"
+05.5,inspection,C,Play area inspections
+05.7,case,CU,Pest control requests
+05.7,work-order,C,Treatments
+05.7,home,R,
+07.9,work-order,R,Estate service costs passed into service charges

@@ -199,3 +199,20 @@ flows:
   - name: Report
     functions: ["16.2"]
   supporting: ["01.4"]
+
+- id: estate-and-communal-services
+  name: Estate and communal services
+  summary: From inspecting estates and communal areas, through cleaning, grounds, waste, pest control and communal facilities, to repairs passed on, costs charged through service charges, and residents
+    asked what they think.
+  stages:
+  - name: Inspect
+    functions: ["05.1"]
+  - name: Keep it clean and safe
+    functions: ["05.2", "05.3", "05.4", "05.5", "05.7"]
+  - name: Repair
+    functions: ["11.3"]
+  - name: Charge
+    functions: ["07.9"]
+  - name: Hear back
+    functions: ["01.8"]
+  supporting: ["01.4", "13.2"]

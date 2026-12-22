@@ -4,6 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Information model: estate and communal services**
+- A new information flow, **Estate and communal services**: estate inspections (05.1), cleaning, grounds, waste, communal facilities and pest control (05.2 to 05.5, 05.7), repairs passed on (11.3), service charges (07.9) and residents' views (01.8).
+- It shows the handoffs behind TP10, satisfaction with communal areas: from estate teams to repairs, and from both to service charges.
+- The matrix now covers 88 functions.
+
 **Information model: stock condition to planned works**
 - A new information flow, **Stock condition to planned works**: stock condition surveys (13.1), asset data (13.2), the investment plan, asset strategy and financial plan (13.3, 13.7, 18.1), retrofit planning (13.6), planned and cyclical works (13.4, 13.5), and regulatory returns (16.2).
 - It shows how survey data has to reach investment, finance and regulatory reporting, which the reformed Decent Homes Standard and the energy efficiency standard depend on.
