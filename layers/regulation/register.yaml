@@ -159,11 +159,8 @@ obligations:
   enforcer: Courts (tenants can enforce); Regulator of Social Housing
   status: partly-in-force
   in_force_from: "2025-10-27"
-  summary: Fixed timescales to investigate and act on emergency and significant hazards. In force for emergency hazards and damp and mould since 27 October 2025, and for seven more hazard categories since 30 November 2026.
+  summary: Fixed timescales to investigate and act on emergency and significant hazards. In force for emergency hazards and damp and mould since 27 October 2025, and since 30 November 2026 also for excess cold and heat, falls, structural collapse and falling elements, fire and explosions, electrical hazards, and domestic hygiene (the Hazards in Social Housing (Prescribed Requirements) (England) (Amendment) Regulations 2026).
   changes:
-  - date: "2026-11-30"
-    certainty: confirmed
-    summary: "Phase 2: adds excess cold and heat, falls, structural collapse and falling elements, fire and explosions, electrical hazards, and domestic hygiene. Made as the Hazards in Social Housing (Prescribed Requirements) (England) (Amendment) Regulations 2026"
   - date: "2027"
     certainty: expected
     summary: "Phase 3: all remaining HHSRS hazards except overcrowding"
@@ -171,7 +168,7 @@ obligations:
   watch:
   - https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords
   - https://www.legislation.gov.uk/uksi/2025/1042
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: hhsrs
   name: Housing Act 2004, Part 1 (HHSRS)
@@ -181,7 +178,7 @@ obligations:
   in_force_from: "2006-04-06"
   summary: The Housing Health and Safety Rating System for assessing hazards in homes.
   url: https://www.legislation.gov.uk/ukpga/2004/34
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-29"
 
 - id: lta-repairs
   name: Landlord and Tenant Act 1985 (repairs and fitness for habitation)
@@ -239,13 +236,9 @@ obligations:
   enforcer: Local housing authorities; Regulator of Social Housing
   status: in-force
   in_force_from: "2025-12-01"
-  summary: Electrical installations and landlord-supplied equipment inspected and tested at least every five years. Applies to new tenancies from 1 December 2025 and all tenancies from 1 May 2026.
-  changes:
-  - date: "2026-11-30"
-    certainty: confirmed
-    summary: Amendment Regulations 2026 update the standard to BS 7671:2018+A4:2026 and clarify when installations and appliances in social homes must be checked before a new tenancy starts
+  summary: Electrical installations and landlord-supplied equipment inspected and tested at least every five years. Applies to new tenancies from 1 December 2025 and all tenancies from 1 May 2026. Since 30 November 2026 the standard is BS 7671:2018+A4:2026, and the rules say when an existing inspection can cover a new tenancy (the Amendment Regulations 2026, SI 2026/1196).
   url: https://www.legislation.gov.uk/uksi/2020/312
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: smoke-co
   name: Smoke and Carbon Monoxide Alarm (Amendment) Regulations 2022
@@ -273,9 +266,9 @@ obligations:
   enforcer: Building Safety Regulator
   status: in-force
   in_force_from: "2022-04-28"
-  summary: Higher-risk buildings regime (registration, safety case, golden thread, resident engagement, mandatory occurrence reporting) and leaseholder remediation protections.
+  summary: Higher-risk buildings regime (registration, safety case, golden thread, resident engagement, mandatory occurrence reporting) and leaseholder remediation protections. The government launched an independent review of the building safety regulatory regime in December 2026.
   url: https://www.legislation.gov.uk/ukpga/2022/30
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-29"
 
 - id: asbestos
   name: Control of Asbestos Regulations 2012
@@ -284,8 +277,12 @@ obligations:
   status: in-force
   in_force_from: "2012-04-06"
   summary: Duty to manage asbestos in common parts, surveys before works, licensed removal.
+  changes:
+  - date: "2027-11-25"
+    certainty: confirmed
+    summary: "Control of Asbestos (Amendment etc.) Regulations 2026: the person who assesses whether premises are clean and fit to reoccupy after licensed asbestos work must be appointed independently of the contractor that did the work"
   url: https://www.legislation.gov.uk/uksi/2012/632
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-29"
 
 - id: health-safety-work
   name: Health and Safety at Work etc. Act 1974 (incl. COSHH and legionella ACoP L8)
@@ -339,9 +336,9 @@ obligations:
   enforcer: Courts
   status: in-force
   in_force_from: "1989-01-15"
-  summary: The assured and assured shorthold tenancy framework used by housing associations, including notices and grounds for possession.
+  summary: The assured and assured shorthold tenancy framework used by housing associations, including notices and grounds for possession. Since 26 October 2026, breaching a respect order can be relied on under the absolute ground for possession for anti-social behaviour (Ground 7A).
   url: https://www.legislation.gov.uk/ukpga/1988/50
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: renters-rights
   name: Renters' Rights Act 2025 (social housing provisions)
@@ -373,13 +370,9 @@ obligations:
   enforcer: Courts
   status: in-force
   in_force_from: "2014-10-20"
-  summary: Respect orders, youth injunctions and housing injunctions, closure orders, the absolute ground for possession and the ASB case review (community trigger).
-  changes:
-  - date: "2026-10-26"
-    certainty: confirmed
-    summary: "Crime and Policing Act 2026: respect orders replace civil injunctions for adults, and breaching one is a criminal offence. Youth injunctions and housing injunctions (for housing-related anti-social conduct) replace the rest. Closure notices last 48 hours, or 72 if signed off by a senior officer, including a senior manager of a registered provider"
+  summary: "Respect orders, youth injunctions and housing injunctions, closure orders, the absolute ground for possession and the ASB case review (community trigger). Since 26 October 2026, under the Crime and Policing Act 2026, respect orders are available against adults and breaching one is a criminal offence, and closure notices last 48 hours, or 72 if signed off by a senior officer, including a senior manager of a registered provider."
   url: https://www.legislation.gov.uk/ukpga/2014/12
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: domestic-abuse-safeguarding
   name: Domestic abuse and safeguarding law (Domestic Abuse Act 2021, Care Act 2014)
@@ -387,13 +380,9 @@ obligations:
   enforcer: Local authorities and partners
   status: in-force
   in_force_from: "2015-04-01"
-  summary: Multi-agency safeguarding of adults and children and responses to domestic abuse, which landlords take part in as partners.
-  changes:
-  - date: "2026-11-25"
-    certainty: confirmed
-    summary: Domestic abuse protection notices and orders (Part 3 of the Domestic Abuse Act 2021) available across England and Wales, not just the pilot areas
+  summary: Multi-agency safeguarding of adults and children and responses to domestic abuse, which landlords take part in as partners. Domestic abuse protection notices and orders (Part 3 of the Domestic Abuse Act 2021) have been available across England and Wales since 25 November 2026.
   url: https://www.legislation.gov.uk/ukpga/2021/17
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: equality-act
   name: Equality Act 2010
@@ -403,7 +392,7 @@ obligations:
   in_force_from: "2010-10-01"
   summary: No discrimination in services, lettings or employment, and reasonable adjustments for disabled residents and staff.
   url: https://www.legislation.gov.uk/ukpga/2010/15
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: complaint-handling-code
   name: Housing Ombudsman Complaint Handling Code
@@ -500,7 +489,7 @@ obligations:
   type: act
   enforcer: Local housing authorities
   status: not-yet-in-force
-  summary: Local licensing of supported exempt accommodation and National Supported Housing Standards.
+  summary: Local licensing of supported exempt accommodation and National Supported Housing Standards. The government consulted on draft licensing regulations from 15 October to 10 December 2026.
   changes:
   - date: "2027-03-31"
     certainty: confirmed
@@ -509,7 +498,7 @@ obligations:
     certainty: expected
     summary: Licensing regime and National Supported Housing Standards begin
   url: https://www.gov.uk/government/consultations/supported-housing-regulation-consultation/outcome/supported-housing-regulation-consultation-government-response
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-29"
 
 # ---------------------------------------------------------------- Running the organisation
 - id: data-protection
@@ -530,7 +519,7 @@ obligations:
   in_force_from: "2025-02-24"
   summary: Procurement rules for contracting authorities, which include many housing associations.
   url: https://www.legislation.gov.uk/ukpga/2023/54
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-29"
 
 - id: corporate-law
   name: Corporate and charity law (Co-operative and Community Benefit Societies Act 2014, Companies Act 2006, Charities Act 2011)
@@ -555,8 +544,12 @@ obligations:
   enforcer: Employment tribunals
   status: in-force
   summary: Contracts, disciplinary and grievance, absence, redundancy, TUPE and right to work.
+  changes:
+  - date: "2027-01-01"
+    certainty: confirmed
+    summary: "Employment Rights Act 2025: the qualifying period for ordinary unfair dismissal falls from two years to six months, and the cap on compensation for unfair dismissal is removed"
   url: https://www.legislation.gov.uk/ukpga/1996/18
-  last_checked: "2026-11-14"
+  last_checked: "2026-12-29"
 
 - id: tax-payroll-pensions
   name: Tax, payroll and pensions law (HMRC, Pensions Act 2008)
@@ -582,7 +575,7 @@ obligations:
   status: in-force
   summary: Planning permission, conditions and Section 106 agreements for new homes.
   url: https://www.legislation.gov.uk/ukpga/1990/8
-  last_checked: "2026-12-07"
+  last_checked: "2026-12-29"
 
 - id: governance-code
   name: Code of Governance (for example the NHF Code of Governance)

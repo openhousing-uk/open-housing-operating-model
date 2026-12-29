@@ -4,7 +4,11 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
-Nothing yet.
+**Regulation: changes from December 2026**
+- Changes that have now happened are recorded as in force, rather than still to come: phase 2 of Awaab's Law (30 November 2026), the 2026 electrical safety amendments (30 November 2026), respect orders and the other anti-social behaviour changes in the Crime and Policing Act 2026 (26 October 2026), including respect order breaches under Ground 7A of the Housing Act 1988, and domestic abuse protection notices and orders across England and Wales (25 November 2026).
+- New changes still to come: independent appointment of asbestos clearance assessors (25 November 2027), and the Employment Rights Act 2025 unfair dismissal changes (1 January 2027).
+- Notes added on the supported housing licensing consultation and the independent review of the building safety regulatory regime.
+- Entries checked against the regulation watcher's December reports, with `last_checked` updated where nothing needed to change.
 
 ## 0.5.1 - 2026-12-17
 
