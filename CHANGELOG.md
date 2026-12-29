@@ -4,7 +4,81 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
-Nothing yet.
+**Information model: shared ownership**
+- A new information flow, **Shared ownership, from sale to resale**: the sale (10.1), completion (legal 22.1), rent and service charges on the share the landlord keeps (07.1, 10.6), staircasing (10.2), and resales and lease extensions (10.3).
+- It shows how the lease, rent account and valuations pass between sales, legal, income and leasehold teams over the life of a shared ownership home.
+- The matrix now covers 106 functions.
+
+**Information model: supported and exempt housing**
+- A new information flow, **Supported and exempt housing**: referral and risk (09.2), complex needs and safeguarding (08.5, 08.2), moving in (02.5), telecare and commissioned support (09.4, 09.3), evidence for enhanced Housing Benefit and reports to the council (09.7, 07.5), and moving on (03.1).
+- It shows that funding and reporting depend on records of the support actually given, kept by support teams.
+- The matrix now covers 103 functions.
+
+**Information model: reporting Tenant Satisfaction Measures**
+- A new information flow, **Reporting Tenant Satisfaction Measures**: the perception survey (14.7), management data gathered from complaints, anti-social behaviour, repairs and building safety records (17.3), internal audit (16.4), board approval (16.1), submission to the Regulator (16.2) and publication to tenants (17.6).
+- It shows where TSM figures depend on records kept by other teams, and where they're checked before they're published.
+- The matrix now covers 98 functions.
+
+**Information model: the end of a tenancy for other reasons**
+- A new information flow, **The end of a tenancy for other reasons**: finding out (01.1, patch management 04.7), ending the tenancy after a death or abandonment (04.6) or by eviction (04.8, legal 22.1), handing over the home (03.1) and closing the account (07.7).
+- It shows how a tenant's death or an abandoned home passes between housing, legal, empty homes and income teams.
+- The matrix now covers 93 functions.
+
+**Information model: disrepair claims**
+- A new information flow, **Disrepair claims**: the claim from the pre-action protocol letter (11.6), legal advice (22.1), the repairs (11.2, 11.3), settlement paid (18.4), and learning from the causes (14.5). The repair history (11.1) and any earlier complaint (14.1) support it throughout.
+- It shows that a claim depends on repair and complaint records kept long before it arrives.
+- The matrix now covers 90 functions.
+
+**Information model: estate and communal services**
+- A new information flow, **Estate and communal services**: estate inspections (05.1), cleaning, grounds, waste, communal facilities and pest control (05.2 to 05.5, 05.7), repairs passed on (11.3), service charges (07.9) and residents' views (01.8).
+- It shows the handoffs behind TP10, satisfaction with communal areas: from estate teams to repairs, and from both to service charges.
+- The matrix now covers 88 functions.
+
+**Information model: stock condition to planned works**
+- A new information flow, **Stock condition to planned works**: stock condition surveys (13.1), asset data (13.2), the investment plan, asset strategy and financial plan (13.3, 13.7, 18.1), retrofit planning (13.6), planned and cyclical works (13.4, 13.5), and regulatory returns (16.2).
+- It shows how survey data has to reach investment, finance and regulatory reporting, which the reformed Decent Homes Standard and the energy efficiency standard depend on.
+- The matrix now covers 82 functions.
+
+**Information model: aids and adaptations**
+- A new information flow, **Aids and adaptations**: a request and occupational therapy assessment (08.7), support needs (08.3), the work (11.2, 11.3), a check (11.8), the adaptation recorded against the home (13.2), and adapted homes matched to people who need them when they're next let (02.2).
+- It shows where a tenant's needs pass between support, repairs and asset teams, and why recording adaptations in asset data matters for lettings.
+- The matrix now covers 75 functions.
+
+**Information model: service charges for leaseholders**
+- A new information flow, **Service charges for leaseholders**: from planned and major works (13.4) and Section 20 consultation (10.5) to the budget and demands (10.6, 18.5), actual costs (18.2), certified year-end accounts (18.3), and any challenge through a complaint (14.1) or tribunal (legal 22.1). Leases and leaseholder records come from leaseholder services (10.4).
+- It shows the handoffs between asset, leasehold and finance teams that the new service charge duties under the Leasehold and Freehold Reform Act 2024 will rely on.
+- The matrix now covers 74 functions.
+
+**Information model: building safety checks**
+- A new information flow, **Building safety checks**: from asset data showing what needs checking (13.2), booking access (11.2), what happens when a tenant doesn't allow access (04.3, legal 22.1), the checks themselves (12.1 to 12.6, 12.8), remedial work (11.3), and assurance to the board and the building safety measures (12.10, 16.5).
+- It shows that the certificates, remedial work and board reports depend on asset, appointment and repairs records kept by other teams.
+- The matrix now covers 67 functions.
+
+**Information model: tenancy changes**
+- A new information flow, **Tenancy changes**: succession, assignment, joint to sole and mutual exchange (04.2, 02.7), with fraud checks (04.4), gas and electrical safety checks before an exchange (12.1, 12.2), the new or changed tenancy signed (02.5) and settled (02.6).
+- It shows that tenancy changes depend on rent, customer and safety records kept by other teams, and that HACT's standard has no record of a social tenancy change.
+- The matrix now covers 61 functions.
+
+**Information model: rent**
+- A new information flow, **Rent, from setting to collection**: setting rents and service charges (07.8, 07.9), charging and collecting (07.1, 07.2), early help before arrears build up (07.3, Universal Credit and Housing Benefit 07.5, money advice 08.1), recovery and legal action (07.4, 07.6, legal 22.1), and former tenant arrears (07.7).
+- It shows that support teams need the rent account and the tenant's support needs before income teams act, and where HACT's standard stops: no payment arrangement, Universal Credit or legal action record.
+- The matrix now covers 56 functions.
+
+**Information model: anti-social behaviour**
+- A new information flow, **Anti-social behaviour**: from a report to the case closed, with the victim's risk and support needs assessed throughout (06.3, 06.7, safeguarding 08.2), information shared with the police and other agencies (06.6), warnings, injunctions or possession (06.4, 06.5, legal 22.1), and the victim asked how it was handled (01.8, for TP12).
+- It shows where records change hands between housing, safeguarding, legal and customer teams, and that HACT's standard has no anti-social behaviour case or risk assessment of a person.
+- The matrix now covers 50 functions.
+
+**Information model: information requests (STAIRs)**
+- A fifth information flow, **Information requests (STAIRs)**: from a tenant asking for information to a response within 30 calendar days, with personal data about other people removed by information governance (22.3), and a review or complaint if the tenant challenges it. The 30-day duty starts on 1 April 2027.
+- The flow shows that most of the information asked for is held by other teams, such as repair records (11.3), building safety certificates (12.10), rent accounts (07.1) and tenancies (02.5), so those are the handoffs to get right.
+- The matrix now covers 41 functions, adding Tenant access to information (14.9), Information governance (22.3) and Compliance assurance (12.10). A case can now be an information request.
+
+**Regulation: changes from December 2026**
+- Changes that have now happened are recorded as in force, rather than still to come: phase 2 of Awaab's Law (30 November 2026), the 2026 electrical safety amendments (30 November 2026), respect orders and the other anti-social behaviour changes in the Crime and Policing Act 2026 (26 October 2026), including respect order breaches under Ground 7A of the Housing Act 1988, and domestic abuse protection notices and orders across England and Wales (25 November 2026).
+- New changes still to come: independent appointment of asbestos clearance assessors (25 November 2027), and the Employment Rights Act 2025 unfair dismissal changes (1 January 2027).
+- Notes added on the supported housing licensing consultation and the independent review of the building safety regulatory regime.
+- Entries checked against the regulation watcher's December reports, with `last_checked` updated where nothing needed to change.
 
 ## 0.5.1 - 2026-12-17
 

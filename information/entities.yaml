@@ -133,7 +133,7 @@ entities:
     coverage: partial
     entities: ["OccupationAgreement", "Lease", "LeaseResponsibility", "LeaseCharge", "LeaseEventOrRight", "Covenant"]
     modules: ["Income and service charges", "Development handover"]
-    note: "Modelled on commercial and long leases, no social tenancy types, tenancy changes, succession or ending"
+    note: "Modelled on commercial and long leases, no social tenancy types, tenancy changes, succession, mutual exchange or ending"
 - id: void
   name: Void
   group: agreements
@@ -163,12 +163,12 @@ entities:
 - id: case
   name: Case
   group: work
-  description: "A matter being handled over time: complaint, ASB, damp and mould, safeguarding"
+  description: "A matter being handled over time: complaint, ASB, damp and mould, safeguarding, information request"
   hact:
     coverage: partial
     entities: ["Complaint", "ComplaintComponent", "CareCaseFile", "ServiceUserIncidentOrEvent"]
     modules: ["Resident feedback and complaints", "Care and support"]
-    note: "Complaints and care only, no ASB, damp and mould, hazard, safeguarding or tenancy breach case"
+    note: "Complaints and care only, no ASB, damp and mould, hazard, safeguarding, tenancy breach or information request case"
 - id: work-order
   name: Work order
   group: work
@@ -219,7 +219,7 @@ entities:
     coverage: partial
     entities: ["Risk", "EnvironmentalRisk", "EnvironmentalRiskRegister"]
     modules: ["Environmental"]
-    note: "Environmental risks only"
+    note: "Environmental risks only, no risk to a person such as an anti-social behaviour or domestic abuse risk assessment"
 - id: hazard
   name: Hazard
   group: work

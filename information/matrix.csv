@@ -70,9 +70,9 @@ function,entity,use,note
 13.2,home,CU,
 13.2,building,CU,
 13.2,site,CU,
-13.2,component,CU,
+13.2,component,CU,"Components and adaptations, kept up to date as work is done"
 07.8,home,R,
-07.8,rent-account,U,Rent and charges set for the new letting
+07.8,rent-account,U,"Rents and charges set each year, and for each new letting"
 07.1,rent-account,U,
 07.1,transaction,C,Debits and payments
 07.1,tenancy,R,
@@ -86,7 +86,7 @@ function,entity,use,note
 01.1,home,R,Confirm the address
 01.1,vulnerability,R,Check before advising or booking
 01.1,work-order,C,Repairs raised while on the call
-01.1,case,C,Complaints and damp and mould reports logged
+01.1,case,C,"Complaints, damp and mould reports and information requests logged"
 01.2,interaction,C,Portal and web chat contacts
 01.2,work-order,C,Repairs reported online
 01.2,document,C,Photos uploaded by residents
@@ -157,3 +157,256 @@ function,entity,use,note
 01.8,survey,CU,Satisfaction surveys
 01.8,interaction,R,Contact drivers and failure demand
 01.8,case,R,
+14.9,case,CU,"The information request: logged, acknowledged, assessed and closed within 30 calendar days"
+14.9,interaction,C,Acknowledgement and response
+14.9,person,R,Confirm the request comes from a tenant
+14.9,tenancy,R,The tenancy the request is about
+14.9,work-order,R,Repair records asked for
+14.9,certificate,R,Building safety records asked for
+14.9,rent-account,R,Rent and service charge information asked for
+14.9,document,CRU,"The information found, redacted and issued, and the publication scheme"
+14.9,return,C,Request volumes and timeliness reported to the board
+22.3,case,R,"Requests that are really subject access requests, or need data protection advice"
+22.3,document,RU,Personal data about other people removed before release
+22.3,person,R,Whose personal data is in the information
+12.10,certificate,RU,Compliance data and certificates kept and checked
+06.1,case,CU,"ASB report logged and categorised, including reports taken by the contact centre"
+06.1,interaction,C,Report taken and acknowledged
+06.1,person,R,The person reporting and the people reported
+06.1,home,R,Where it's happening
+06.1,vulnerability,R,Whether the person reporting or a witness may be vulnerable
+06.1,risk,C,First risk assessment
+06.3,risk,RU,"Risk to the victim, reviewed throughout"
+06.3,vulnerability,CU,The victim's support needs and adjustments
+06.3,case,U,Action plan agreed with the victim
+06.3,interaction,C,Regular updates to the victim
+06.7,case,CU,"Hate incidents and domestic abuse, with their own risk process"
+06.7,risk,CU,Domestic abuse risk assessment and MARAC referral
+08.2,case,CU,Safeguarding concern raised and referred
+08.2,vulnerability,U,Safeguarding flag
+08.2,risk,R,
+06.2,case,U,"Evidence, interviews and the investigation record"
+06.2,document,C,"Diary sheets, witness statements and recordings"
+06.2,interaction,C,Interviews with the people involved
+06.2,tenancy,R,The tenancy conditions that may have been broken
+06.6,case,RU,"Information shared with the police, council and other agencies"
+06.6,risk,RU,Community safety partnership and MARAC meetings
+06.6,document,C,Information-sharing records
+06.4,case,U,"Warnings, acceptable behaviour agreements and mediation"
+06.4,document,C,Warning letters and agreements
+06.5,case,U,"Injunctions, closure orders and possession for anti-social behaviour"
+06.5,document,C,Applications and court orders
+06.5,tenancy,U,Possession proceedings or demotion
+22.1,case,R,Cases needing legal advice or court action
+22.1,document,CU,Court papers and legal advice
+07.9,rent-account,U,Service charges set and reconciled
+07.9,home,R,Which services each home receives
+07.9,document,C,Service charge statements
+07.3,rent-account,R,Accounts at risk of falling behind
+07.3,transaction,R,Missed and late payments
+07.3,interaction,C,Early contact with tenants
+07.3,vulnerability,R,Support needs to take into account before acting
+07.5,rent-account,U,Housing costs paid through Universal Credit or Housing Benefit
+07.5,transaction,C,"Benefit payments, including payments made direct to the landlord"
+07.5,document,C,Verifications and requests for direct payment
+08.1,case,CU,Money and benefits advice
+08.1,vulnerability,RU,
+08.1,rent-account,R,The balance and what's owed
+07.4,transaction,R,Arrears balance and history
+07.4,rent-account,U,Payment arrangements
+07.4,interaction,C,"Arrears letters, calls and visits"
+07.4,case,C,Arrears case
+07.6,case,U,"Notices, court applications and orders"
+07.6,document,C,Notice seeking possession and court papers
+07.6,tenancy,U,Possession order and eviction
+04.2,tenancy,RU,"Succession, assignment, joint to sole and name changes"
+04.2,person,RU,Who the tenancy passes to
+04.2,household,RU,Who lives in the home
+04.2,case,CU,The request to change the tenancy
+04.2,rent-account,R,"Whether there are arrears, which can stop some changes"
+04.2,document,C,"Evidence, such as proof of residence and deeds of assignment"
+02.7,application,CU,Transfer and mutual exchange requests
+02.7,tenancy,R,Both tenancies in a mutual exchange
+02.7,home,R,Both homes in a mutual exchange
+02.7,document,C,Exchange agreement
+04.4,tenancy,R,Checks for subletting and false succession claims
+04.4,person,R,Identity checks
+04.4,case,CU,Tenancy fraud investigation
+04.4,document,C,Evidence
+12.1,certificate,C,Gas safety checks
+12.1,home,R,
+12.1,work-order,C,Remedial work found at the check
+12.2,certificate,C,Electrical safety checks
+12.2,home,R,
+12.2,work-order,C,Remedial work found at the check
+12.3,certificate,C,Fire risk assessments and fire door checks
+12.3,building,RU,Fire safety information for each building
+12.3,risk,CU,Actions from fire risk assessments
+12.3,work-order,C,Remedial actions
+12.4,certificate,C,Asbestos surveys and re-inspections
+12.4,component,RU,The asbestos register
+12.4,work-order,C,Removal or encapsulation
+12.5,certificate,C,Legionella risk assessments and water checks
+12.5,building,R,
+12.5,work-order,C,Remedial work
+12.6,certificate,C,Lift inspections
+12.6,component,RU,Lifts
+12.6,work-order,C,Remedial work
+04.3,case,CU,"Tenancy breach case, such as refusing access for a safety check"
+04.3,tenancy,R,The tenancy conditions that apply
+04.3,document,C,Warning letters
+04.3,interaction,C,Contact with the tenant
+04.3,appointment,R,Missed and refused appointments
+12.10,work-order,R,Overdue remedial actions
+12.10,return,C,Building safety measures (BS01 to BS05) and board reports
+16.5,return,RU,Compliance assurance for the board
+16.5,certificate,R,Compliance performance
+13.4,programme,CU,Planned and major works programme
+13.4,work-order,C,Works orders for the programme
+13.4,home,R,Which homes are in each programme
+13.4,component,RU,Components replaced
+10.5,programme,R,Works that need Section 20 consultation
+10.5,document,C,Section 20 notices
+10.5,interaction,C,Leaseholders' observations and responses
+10.4,tenancy,CU,Leases and their terms
+10.4,person,CU,Leaseholders and shared owners
+10.4,interaction,C,Leaseholder enquiries
+10.6,rent-account,CU,"Leaseholders' service charge accounts: budgets, demands and balancing charges"
+10.6,home,R,Which services and costs each home shares
+10.6,tenancy,R,What the lease allows to be charged
+10.6,document,C,"Estimates, demands and annual reports"
+18.5,transaction,CU,Service charge demands and payments
+18.5,rent-account,RU,Balances owed
+18.2,transaction,R,The actual cost of each service
+18.2,rent-account,R,Budgets against actual costs
+18.3,transaction,R,Costs for the year
+18.3,document,C,Certified year-end accounts
+10.6,work-order,R,Repairs and works whose costs are recharged
+08.7,case,CU,"Adaptation request, occupational therapy assessment and approval"
+08.7,vulnerability,RU,The needs the adaptation meets
+08.7,organisation,R,The council's occupational therapist and Disabled Facilities Grant team
+08.7,work-order,C,Minor and major adaptation works
+08.7,component,R,What the home already has
+08.7,document,C,"Occupational therapy recommendation, approval and grant paperwork"
+08.7,inspection,C,Inspection of completed adaptations
+02.2,component,R,"Adaptations, so adapted homes go to people who need them"
+13.1,inspection,CU,Stock condition surveys
+13.1,component,RU,Condition and remaining life of each component
+13.1,home,R,
+13.1,building,R,
+13.1,hazard,C,Hazards found during a survey
+13.2,inspection,R,Survey data checked and loaded
+13.3,programme,C,Investment programmes
+13.3,component,R,Components due for replacement
+13.3,home,R,
+13.7,home,RU,Homes identified for disposal or regeneration
+13.7,inspection,R,Condition and performance
+18.1,programme,R,Investment costs in the financial plan
+13.6,inspection,C,Energy and retrofit assessments (PAS 2035)
+13.6,programme,CU,Retrofit programmes
+13.6,home,RU,Energy performance
+13.6,certificate,CU,Energy performance certificates and installers' compliance evidence
+13.6,interaction,C,Engaging residents on retrofit
+13.6,document,C,"Retrofit designs, and evidence for grant funders"
+13.4,interaction,C,Consulting residents on planned works
+13.5,programme,CU,Cyclical decorations and inspections
+13.5,work-order,C,
+13.5,building,R,
+16.2,return,CU,"Regulatory returns, including the TSMs, stock and Decent Homes data"
+16.2,home,R,
+05.1,inspection,CU,Estate inspections and walkabouts
+05.1,site,R,
+05.1,building,R,
+05.1,work-order,C,Estate defects raised
+05.1,document,C,Inspection results published to residents
+05.1,interaction,C,Walkabouts with residents
+05.2,work-order,CU,Cleaning schedules and deep cleans
+05.2,site,R,
+05.2,inspection,C,Cleaning quality checks
+05.3,work-order,CU,Grounds maintenance and tree works
+05.3,site,R,
+05.3,inspection,C,Tree surveys and quality checks
+05.4,work-order,CU,Bulky waste and fly-tipping removal
+05.4,transaction,C,Waste removal recharges
+05.5,component,RU,"Door entry, fobs and play areas"
+05.5,inspection,C,Play area inspections
+05.7,case,CU,Pest control requests
+05.7,work-order,C,Treatments
+05.7,home,R,
+07.9,work-order,R,Estate service costs passed into service charges
+11.6,case,CU,"The disrepair claim, from the pre-action protocol letter to settlement"
+11.6,document,CRU,"Protocol letters, expert reports and the repair records disclosed"
+11.6,work-order,CR,"The repair history, and the works agreed"
+11.6,inspection,C,Joint and expert inspections
+11.6,hazard,R,Hazards recorded at the home
+11.6,remedy,C,Settlement and damages
+11.6,tenancy,R,
+18.4,transaction,C,Settlement and legal costs paid
+18.4,remedy,R,
+18.4,organisation,R,The claimant's solicitors
+04.7,tenancy,R,The tenancies on the patch
+04.7,home,R,
+04.7,interaction,C,Visits and contact with tenants
+04.7,case,C,"Concerns raised by the housing officer, such as a home that seems abandoned"
+04.6,case,CU,"An abandonment investigation, or ending a tenancy after a death"
+04.6,tenancy,RU,Ended after a notice to quit or a death
+04.6,person,RU,"The tenant's death recorded, with next of kin and executors"
+04.6,organisation,R,"Executors, solicitors and the council"
+04.6,rent-account,R,The balance when the tenancy ends
+04.6,home,R,
+04.6,document,C,"Notices, the death certificate and a record of belongings"
+04.8,case,U,"Possession order, bailiff warrant and the eviction"
+04.8,tenancy,U,The tenancy ended by eviction
+04.8,appointment,C,The eviction date
+04.8,document,C,Warrant applications and the eviction record
+14.7,survey,CU,The TSM perception survey and its responses
+14.7,return,C,TSM results calculated
+14.7,person,R,The tenants sampled for the survey
+14.7,contact-preference,R,How tenants can be contacted for the survey
+17.3,case,R,"Complaints and anti-social behaviour cases, for CH01, CH02 and NM01"
+17.3,work-order,R,"Repairs completed in time, for RP01 and RP02"
+17.3,certificate,R,"Building safety checks, for BS01 to BS05"
+17.3,survey,R,Drivers of satisfaction
+17.3,return,U,Management information measures added to the results
+16.4,return,R,Testing the TSM data and how it was calculated
+16.4,document,C,Audit findings
+16.1,return,RU,Board approval of the results
+16.1,document,C,Board papers and minutes
+17.6,return,R,TSM results published to tenants
+17.6,document,C,The published results and the report to tenants
+09.2,application,CU,"Referrals to supported homes, with risk and suitability"
+09.2,risk,CU,Referral risk assessment
+09.2,vulnerability,CU,Support needs
+09.2,case,CU,Key working and the support plan
+09.2,organisation,R,Referring agencies and the council
+09.2,person,R,
+09.2,document,C,Support plans and move-on plans
+08.5,case,CU,Multi-agency support for complex needs
+08.5,vulnerability,RU,
+08.5,risk,RU,
+08.5,organisation,R,Mental health and other specialist services
+09.4,component,RU,Telecare and alarm equipment
+09.4,interaction,C,Alarm calls and responses
+09.4,vulnerability,R,"Who needs a response, and what kind"
+09.3,organisation,RU,Commissioners and support providers
+09.3,case,R,The support delivered
+09.3,return,C,Outcomes reported to commissioners
+09.7,case,R,The support delivered
+09.7,document,C,"Evidence of the support provided, for enhanced Housing Benefit"
+09.7,return,C,Reports to the council on exempt accommodation
+10.1,application,CU,Purchaser applications and eligibility
+10.1,person,C,New shared owners
+10.1,home,R,
+10.1,tenancy,C,The shared ownership lease
+10.1,transaction,C,Purchase of the first share
+10.1,rent-account,C,"Rent on the share the landlord keeps, and service charges"
+10.1,document,C,"Key information document, lease and sales file"
+10.2,tenancy,RU,"The share owned, after staircasing"
+10.2,inspection,C,Valuations
+10.2,transaction,C,Staircasing premiums
+10.2,rent-account,U,Rent reduced on the share bought
+10.2,document,C,Staircasing transfer and memorandum
+10.3,tenancy,RU,"Resales, lease extensions and enfranchisement"
+10.3,application,C,Nominations for resales
+10.3,inspection,R,Valuations
+10.3,document,C,Lease extensions and transfers

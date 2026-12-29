@@ -67,3 +67,234 @@ flows:
   - name: Learn
     functions: ["14.5", "01.8"]
   supporting: ["01.4", "11.3"]
+
+- id: stairs-information-requests
+  name: Information requests (STAIRs)
+  summary: From a tenant asking for information to a response within 30 calendar days, with any personal data about other people removed, and a review or complaint if they challenge it.
+  stages:
+  - name: Receive and answer
+    functions: ["14.9"]
+  - name: Protect personal data
+    functions: ["22.3"]
+  - name: Challenge
+    functions: ["14.1"]
+  supporting: ["01.1", "01.4", "02.5", "07.1", "11.3", "12.10"]
+
+- id: anti-social-behaviour
+  name: Anti-social behaviour
+  summary: From a report of anti-social behaviour to the case closed, with the victim supported throughout, other agencies involved where needed, and the victim asked how it was handled.
+  stages:
+  - name: Report
+    functions: ["01.1", "06.1"]
+  - name: Assess risk and support
+    functions: ["06.3", "06.7", "08.2"]
+  - name: Investigate
+    functions: ["06.2", "06.6"]
+  - name: Act
+    functions: ["06.4", "06.5", "22.1"]
+  - name: Close and hear back
+    functions: ["01.8"]
+  supporting: ["01.4", "02.5"]
+
+- id: rent
+  name: Rent, from setting to collection
+  summary: From rents and service charges being set each year to rent collected, with early help for tenants who fall behind, and recovery and legal action only as a last resort.
+  stages:
+  - name: Set
+    functions: ["07.8", "07.9"]
+  - name: Charge and collect
+    functions: ["07.1", "07.2"]
+  - name: Prevent arrears
+    functions: ["07.3", "07.5", "08.1"]
+  - name: Recover
+    functions: ["07.4", "07.6", "22.1"]
+  - name: After the tenancy
+    functions: ["07.7"]
+  supporting: ["01.4", "02.5"]
+
+- id: tenancy-changes
+  name: Tenancy changes
+  summary: From a tenant asking to change their tenancy, through a succession, an assignment, a change from joint to sole, or a mutual exchange, to the new arrangement in place, checked and settled.
+  stages:
+  - name: Ask
+    functions: ["01.1", "04.2", "02.7"]
+  - name: Check
+    functions: ["04.4", "12.1", "12.2"]
+  - name: Complete
+    functions: ["02.5"]
+  - name: Settle
+    functions: ["02.6"]
+  supporting: ["01.4", "07.1"]
+
+- id: building-safety-checks
+  name: Building safety checks
+  summary: From knowing which homes and buildings need which checks, through booking access and carrying out the checks, to any remedial work done, the certificates on file and the results reported to the
+    board.
+  stages:
+  - name: Know what needs checking
+    functions: ["13.2"]
+  - name: Book access
+    functions: ["11.2"]
+  - name: If we can't get in
+    functions: ["04.3", "22.1"]
+  - name: Check
+    functions: ["12.1", "12.2", "12.3", "12.4", "12.5", "12.6", "12.8"]
+  - name: Put things right
+    functions: ["11.3"]
+  - name: Assure
+    functions: ["12.10", "16.5"]
+  supporting: ["01.4"]
+
+- id: leasehold-service-charges
+  name: Service charges for leaseholders
+  summary: From planning works and setting the budget to the year-end accounts, for leaseholders and shared owners, with Section 20 consultation for major works, demands, payments and any challenge.
+  stages:
+  - name: Plan works
+    functions: ["13.4"]
+  - name: Consult
+    functions: ["10.5"]
+  - name: Budget and demand
+    functions: ["10.6", "18.5"]
+  - name: Spend
+    functions: ["18.2"]
+  - name: Year-end accounts
+    functions: ["18.3"]
+  - name: Challenge
+    functions: ["14.1", "22.1"]
+  supporting: ["01.4", "10.4"]
+
+- id: aids-and-adaptations
+  name: Aids and adaptations
+  summary: From a tenant or occupational therapist asking for an adaptation to the work done, checked, recorded against the home, and the adapted home matched to someone who needs it when it's next let.
+  stages:
+  - name: Ask
+    functions: ["01.1", "08.7"]
+  - name: Understand needs
+    functions: ["08.3"]
+  - name: Do the work
+    functions: ["11.2", "11.3"]
+  - name: Check
+    functions: ["11.8"]
+  - name: Record the adapted home
+    functions: ["13.2"]
+  - name: Let it well next time
+    functions: ["02.2"]
+  supporting: ["01.4", "02.5"]
+
+- id: stock-condition-to-planned-works
+  name: Stock condition to planned works
+  summary: From surveying the condition and energy performance of homes, through the asset data and the investment plan, to planned, cyclical and retrofit works done, and the results reported, including
+    for the Decent Homes Standard.
+  stages:
+  - name: Survey
+    functions: ["13.1"]
+  - name: Record
+    functions: ["13.2"]
+  - name: Plan
+    functions: ["13.3", "13.7", "18.1"]
+  - name: Plan retrofit
+    functions: ["13.6"]
+  - name: Deliver
+    functions: ["13.4", "13.5"]
+  - name: Report
+    functions: ["16.2"]
+  supporting: ["01.4"]
+
+- id: estate-and-communal-services
+  name: Estate and communal services
+  summary: From inspecting estates and communal areas, through cleaning, grounds, waste, pest control and communal facilities, to repairs passed on, costs charged through service charges, and residents
+    asked what they think.
+  stages:
+  - name: Inspect
+    functions: ["05.1"]
+  - name: Keep it clean and safe
+    functions: ["05.2", "05.3", "05.4", "05.5", "05.7"]
+  - name: Repair
+    functions: ["11.3"]
+  - name: Charge
+    functions: ["07.9"]
+  - name: Hear back
+    functions: ["01.8"]
+  supporting: ["01.4", "13.2"]
+
+- id: disrepair-claims
+  name: Disrepair claims
+  summary: From a tenant's solicitor sending a pre-action protocol letter, through inspection, disclosure and legal advice, to the repairs done, the claim settled, and lessons learned.
+  stages:
+  - name: Claim
+    functions: ["11.6"]
+  - name: Legal advice
+    functions: ["22.1"]
+  - name: Fix
+    functions: ["11.2", "11.3"]
+  - name: Settle
+    functions: ["18.4"]
+  - name: Learn
+    functions: ["14.5"]
+  supporting: ["01.4", "02.5", "11.1", "14.1"]
+
+- id: end-of-tenancy-other-reasons
+  name: The end of a tenancy for other reasons
+  summary: When a tenancy ends because the tenant has died, has abandoned the home, or is evicted, from the landlord finding out to the home handed to the empty homes team and the account closed.
+  stages:
+  - name: Find out
+    functions: ["01.1", "04.7"]
+  - name: End the tenancy
+    functions: ["04.6", "04.8", "22.1"]
+  - name: Hand over the home
+    functions: ["03.1"]
+  - name: Close the account
+    functions: ["07.7"]
+  supporting: ["01.4", "02.5", "07.1", "08.2"]
+
+- id: tsm-reporting
+  name: Reporting Tenant Satisfaction Measures
+  summary: From the perception survey and the management data held across the landlord, through calculating, checking and board approval, to the results submitted to the Regulator and published to tenants.
+  stages:
+  - name: Survey
+    functions: ["14.7"]
+  - name: Gather the data
+    functions: ["17.3"]
+  - name: Check
+    functions: ["16.4"]
+  - name: Approve
+    functions: ["16.1"]
+  - name: Submit
+    functions: ["16.2"]
+  - name: Publish
+    functions: ["17.6"]
+  supporting: ["01.4", "06.1", "11.1", "12.10", "14.1"]
+
+- id: supported-and-exempt-housing
+  name: Supported and exempt housing
+  summary: From a referral to a supported home, through assessing needs and risk, moving in and support, to the funding and reports that depend on it, and moving on.
+  stages:
+  - name: Refer
+    functions: ["09.2"]
+  - name: Assess
+    functions: ["08.5", "08.2"]
+  - name: Move in
+    functions: ["02.5"]
+  - name: Support
+    functions: ["09.4", "09.3"]
+  - name: Fund and report
+    functions: ["09.7", "07.5"]
+  - name: Move on
+    functions: ["03.1"]
+  supporting: ["01.4"]
+
+- id: shared-ownership
+  name: Shared ownership, from sale to resale
+  summary: From selling a shared ownership home, through rent and service charges on the share the landlord keeps, to staircasing, resales and lease extensions.
+  stages:
+  - name: Sell
+    functions: ["10.1"]
+  - name: Complete
+    functions: ["22.1"]
+  - name: Charge
+    functions: ["07.1", "10.6"]
+  - name: Staircase
+    functions: ["10.2"]
+  - name: Resell or extend
+    functions: ["10.3"]
+  supporting: ["01.4", "10.4", "13.2"]

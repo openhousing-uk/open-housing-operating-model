@@ -128,6 +128,8 @@ table.cru td.s{border-left:1px solid var(--line)}
   </figure>
 </main>
 <script>
+// Lower-case only a flow name's first letter, so names such as STAIRs keep their capitals
+const lcFirst = t => t.replace(/^(\p{Lu})(?!\p{Lu})/u, c => c.toLowerCase());
 const D = __DATA__;
 const I = __INFO__;
 /*__COMMON_JS__*/
@@ -157,7 +159,7 @@ const fnLine = m => `<li><span class="code">${m.function}</span>${esc(FNAME(m.fu
 function renderGroups() {
   $('#hv').textContent = I.hact_version; $$('.hv').forEach(x => x.textContent = I.hact_version);
   const nf = new Set(Object.values(byEnt).flat().map(m => m.function)).size;
-  $('#i1sub').textContent = `${I.entities.length} records in ${I.groups.length} groups. Showing ${flow ? flow.name.toLowerCase() : 'one flow'} (${nf} functions, ${FLOWS.length} flows mapped so far); records with a dashed outline aren't used in it.`;
+  $('#i1sub').textContent = `${I.entities.length} records in ${I.groups.length} groups. Showing ${flow ? lcFirst(flow.name) : 'one flow'} (${nf} functions, ${FLOWS.length} flows mapped so far); records with a dashed outline aren't used in it.`;
   $('#groups').innerHTML = I.groups.map(g => `<section class="grp"><h3>${esc(g.name)}</h3><ul>${I.entities.filter(e => e.group === g.id).map(e => {
     const n = new Set((byEnt[e.id] || []).map(m => m.function)).size;
     return `<li><button type="button" class="ent cov-${e.hact.coverage}${n ? '' : ' unused'}" data-id="${e.id}" aria-pressed="${sel === e.id}">${esc(e.name)}<small>${n ? `${n} function${n === 1 ? '' : 's'}` : 'Not in this flow'}</small></button></li>`;
@@ -174,7 +176,7 @@ function renderSide() {
   $('#side').innerHTML = `<span class="eyebrow">${esc((I.groups.find(g => g.id === e.group) || {}).name)}${sel ? '' : ' · for example'}</span><h3>${esc(e.name)}</h3><p>${esc(e.description)}</p>
     <span class="covtag cov-${h.coverage}">${COVN[h.coverage]}</span>
     <p class="hact">${(h.entities || []).length ? `HACT entities: ${h.entities.map(x => `<code>${esc(x)}</code>`).join(' ')}<br>` : ''}${(h.modules || []).length ? `HACT modules: ${esc(h.modules.join(', '))}` : ''}${h.note ? `<br><b>Not covered:</b> ${esc(h.note)}` : ''}</p>
-    ${ms.length ? list('Created by', part('C')) + list('Updated by', part('U')) + list('Read by', part('R').filter(m => !/[CU]/.test(m.use))) : `<p class="hact">Not used in ${flow ? esc(flow.name.toLowerCase()) : 'the mapped flow'}. It'll appear here as more flows are mapped.</p>`}
+    ${ms.length ? list('Created by', part('C')) + list('Updated by', part('U')) + list('Read by', part('R').filter(m => !/[CU]/.test(m.use))) : `<p class="hact">Not used in ${flow ? esc(lcFirst(flow.name)) : 'the mapped flow'}. It'll appear here as more flows are mapped.</p>`}
     ${sel ? '<button type="button" class="chip" id="clr" aria-pressed="true">Clear selection</button>' : ''}`;
 }
 
@@ -198,7 +200,7 @@ function renderHandoffs() {
   const pairs = {};
   hs.forEach(h => { const k = h.from.split('.')[0] + '>' + h.to.split('.')[0]; (pairs[k] = pairs[k] || []).push(h); });
   const areas = new Set(hs.flatMap(h => [h.from.split('.')[0], h.to.split('.')[0]]));
-  $('#i3sub').textContent = `In ${flow.name.toLowerCase()}, records change hands ${hs.length} times between ${areas.size} function areas. Each is a point where a delay, a missing detail or keying the same thing twice can hold up the work.`;
+  $('#i3sub').textContent = `In ${lcFirst(flow.name)}, records change hands ${hs.length} times between ${areas.size} function areas. Each is a point where a delay, a missing detail or keying the same thing twice can hold up the work.`;
   $('#hand').innerHTML = Object.entries(pairs).map(([k, xs]) => { const [a, b] = k.split('>'); return `<div class="hcard"><h3>${esc(I.areas[a])} <span>→</span> ${esc(I.areas[b])}</h3><ul>${xs.map(h => `<li><span class="ename">${esc(ENT[h.entity].name)}</span> <small>from ${h.from} ${esc(FNAME(h.from))} to ${h.to} ${esc(FNAME(h.to))}, which ${h.use.includes('U') ? 'updates' : 'reads'} it</small></li>`).join('')}</ul></div>`; }).join('');
 }
 
