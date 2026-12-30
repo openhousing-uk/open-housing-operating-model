@@ -159,7 +159,8 @@ const fnLine = m => `<li><span class="code">${m.function}</span>${esc(FNAME(m.fu
 function renderGroups() {
   $('#hv').textContent = I.hact_version; $$('.hv').forEach(x => x.textContent = I.hact_version);
   const nf = new Set(Object.values(byEnt).flat().map(m => m.function)).size;
-  $('#i1sub').textContent = `${I.entities.length} records in ${I.groups.length} groups. Showing ${flow ? lcFirst(flow.name) : 'one flow'} (${nf} functions, ${FLOWS.length} flows mapped so far); records with a dashed outline aren't used in it.`;
+  const nu = I.entities.filter(e => (byEnt[e.id] || []).length).length;
+  $('#i1sub').textContent = `${nu} of the ${I.entities.length} records are used in ${flow ? lcFirst(flow.name) : 'this flow'}, by ${nf} functions. Records with a dashed outline aren't used in it. ${FLOWS.length} flows are mapped so far.`;
   $('#groups').innerHTML = I.groups.map(g => `<section class="grp"><h3>${esc(g.name)}</h3><ul>${I.entities.filter(e => e.group === g.id).map(e => {
     const n = new Set((byEnt[e.id] || []).map(m => m.function)).size;
     return `<li><button type="button" class="ent cov-${e.hact.coverage}${n ? '' : ' unused'}" data-id="${e.id}" aria-pressed="${sel === e.id}">${esc(e.name)}<small>${n ? `${n} function${n === 1 ? '' : 's'}` : 'Not in this flow'}</small></button></li>`;
