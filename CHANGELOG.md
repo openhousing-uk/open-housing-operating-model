@@ -4,6 +4,9 @@ All notable changes to the model are recorded here. Versions follow the rules in
 
 ## Unreleased
 
+**Fixed**
+- Figure I1 on the information model page said "29 records in 7 groups" whichever flow was chosen. It now says how many of the 29 records the chosen flow uses, and by how many functions.
+
 **Information model: shared ownership**
 - A new information flow, **Shared ownership, from sale to resale**: the sale (10.1), completion (legal 22.1), rent and service charges on the share the landlord keeps (07.1, 10.6), staircasing (10.2), and resales and lease extensions (10.3).
 - It shows how the lease, rent account and valuations pass between sales, legal, income and leasehold teams over the life of a shared ownership home.
