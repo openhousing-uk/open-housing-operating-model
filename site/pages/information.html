@@ -144,9 +144,11 @@ function setFlow(id) {
   flow = FLOWS.find(f => f.id === id) || FLOWS[0];
   order = flow ? flow.stages.flatMap(s => s.functions) : [];
   supp = flow ? (flow.supporting || []) : [];
-  const cols = new Set([...order, ...supp]);
+  // Every row for the flow's own functions; supporting functions only for the records the flow uses (built in scripts/build.py)
+  const stage = new Set(order), recs = new Set(flow ? flow.records || [] : []);
   byEnt = {};
-  (I.matrix || []).filter(m => cols.has(m.function)).forEach(m => (byEnt[m.entity] = byEnt[m.entity] || []).push(m));
+  (I.matrix || []).filter(m => stage.has(m.function) || (supp.includes(m.function) && recs.has(m.entity)))
+    .forEach(m => (byEnt[m.entity] = byEnt[m.entity] || []).push(m));
 }
 function renderFlows() {
   $('#flows').innerHTML = FLOWS.map(f => `<button type="button" class="chip" data-flow="${f.id}" aria-pressed="${f === flow}">${esc(f.name)}</button>`).join('');
@@ -185,12 +187,14 @@ function renderMatrix() {
   if (!flow) { $('#mx').innerHTML = ''; return; }
   $('#i2t').textContent = `${flow.name}: who keeps which records`;
   $('#i2sub').textContent = `${flow.summary} Each column is a function, in the order the work usually happens. Select a row to see the record's detail.`;
-  const cols = [...order, ...supp];
+  // Leave out supporting functions with nothing to add to this flow
+  const sup = supp.filter(f => !order.includes(f) && Object.values(byEnt).some(ms => ms.some(m => m.function === f)));
+  const cols = [...order, ...sup];
   const ents = I.entities.filter(e => (byEnt[e.id] || []).some(m => cols.includes(m.function)));
   const cell = (f, e) => { const m = (byEnt[e] || []).find(x => x.function === f); return m ? `<span data-tip="${esc(`<b>${esc(f + ' ' + FNAME(f))}</b><small>${{ C: 'Creates', R: 'Reads', U: 'Updates' }[m.use[0]]}${m.use.length > 1 ? ' and ' + m.use.slice(1).split('').map(c => ({ C: 'creates', R: 'reads', U: 'updates' })[c]).join(' and ') : ''} ${esc(ENT[e].name.toLowerCase())}${m.note ? '<br>' + esc(m.note) : ''}</small>`)}">${useTag(m.use)}</span>` : ''; };
-  const firsts = new Set(flow.stages.map(s => s.functions[0]).concat(supp.slice(0, 1)));
-  $('#mx').innerHTML = `<table class="cru"><thead><tr class="stg"><th></th>${flow.stages.map(s => `<th colspan="${s.functions.length}">${esc(s.name)}</th>`).join('')}${supp.length ? `<th colspan="${supp.length}">Throughout</th>` : ''}</tr>
-    <tr><th scope="col" style="text-align:left;vertical-align:bottom">Record</th>${cols.map(f => `<th scope="col" class="fn${supp.includes(f) ? ' sup' : ''}" title="${esc(ANAME(f))}">${f} <b>${esc(FNAME(f))}</b></th>`).join('')}</tr></thead>
+  const firsts = new Set(flow.stages.map(s => s.functions[0]).concat(sup.slice(0, 1)));
+  $('#mx').innerHTML = `<table class="cru"><thead><tr class="stg"><th></th>${flow.stages.map(s => `<th colspan="${s.functions.length}">${esc(s.name)}</th>`).join('')}${sup.length ? `<th colspan="${sup.length}">Throughout</th>` : ''}</tr>
+    <tr><th scope="col" style="text-align:left;vertical-align:bottom">Record</th>${cols.map(f => `<th scope="col" class="fn${sup.includes(f) ? ' sup' : ''}" title="${esc(ANAME(f))}">${f} <b>${esc(FNAME(f))}</b></th>`).join('')}</tr></thead>
     <tbody>${ents.map(e => `<tr data-id="${e.id}" class="${sel === e.id ? 'sel' : ''}"><th scope="row">${esc(e.name)}</th>${cols.map(f => `<td class="${firsts.has(f) ? 's' : ''}">${cell(f, e.id)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   $('#i2cap').textContent = `${ents.length} records across ${cols.length} functions in ${new Set(cols.map(f => f.split('.')[0])).size} function areas.`;
 }
