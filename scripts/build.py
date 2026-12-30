@@ -827,9 +827,27 @@ def load_information(fn_index):
                     err(f"information/flows.yaml › {fl.get('id')}", f"'{f}' is not a function code")
                 elif f not in mapped:
                     warn(f"information/flows.yaml › {fl.get('id')}", f"{f} is in the flow but not in the matrix yet")
+        fl["records"] = flow_records(fl, matrix)
         fl["handoffs"] = flow_handoffs(fl, matrix)
     return {"version": str(raw.get("version", "")), "hact_version": str(raw.get("hact_version", "")),
             "groups": groups, "entities": ents, "matrix": matrix, "flows": flows}
+
+
+def flow_records(fl, matrix):
+    """The records a flow uses: those its stage functions create, read or update.
+
+    Supporting functions keep records the whole flow relies on, but they only count for these records,
+    so a supporting team's other records (repair appointments in an information request, say) stay out."""
+    stage = {f for st in fl.get("stages") or [] for f in st.get("functions") or []}
+    return sorted({m["entity"] for m in matrix if m["function"] in stage})
+
+
+def flow_rows(fl, matrix):
+    """The matrix rows in a flow: every row for its stage functions, and supporting functions' rows for its records only."""
+    stage = {f for st in fl.get("stages") or [] for f in st.get("functions") or []}
+    supp = set(fl.get("supporting") or []) - stage
+    recs = set(fl.get("records") or flow_records(fl, matrix))
+    return [m for m in matrix if m["function"] in stage or (m["function"] in supp and m["entity"] in recs)]
 
 
 def flow_handoffs(fl, matrix):
@@ -839,9 +857,8 @@ def flow_handoffs(fl, matrix):
     for f in fl.get("supporting") or []:
         pos.setdefault(f, -1)  # supporting functions keep records the whole flow relies on
     uses = defaultdict(list)
-    for m in matrix:
-        if m["function"] in pos:
-            uses[m["entity"]].append(m)
+    for m in flow_rows(fl, matrix):
+        uses[m["entity"]].append(m)
     out = []
     for e, ms in uses.items():
         ms.sort(key=lambda m: pos[m["function"]])

@@ -5,6 +5,7 @@ All notable changes to the model are recorded here. Versions follow the rules in
 ## Unreleased
 
 **Fixed**
+- Supporting functions in an information flow now only count for the records the flow itself uses. Before, they brought all their records with them, so an information request showed repair appointments and offers. Flows now show fewer, more accurate records (an information request uses 10, not 20), supporting functions with nothing to add to a flow are left out of its matrix, and `flows` in `information-model.json` now lists each flow's `records`. The handoffs don't change.
 - Figure I1 on the information model page said "29 records in 7 groups" whichever flow was chosen. It now says how many of the 29 records the chosen flow uses, and by how many functions.
 
 **Information model: shared ownership**

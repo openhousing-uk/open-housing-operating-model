@@ -10,7 +10,7 @@ It's deliberately high level: 29 records in seven groups (people, places, agreem
 |---|---|
 | `entities.yaml` | The 29 records, their groups, and how HACT covers each one: in detail, in part, or not at all |
 | `matrix.csv` | Which functions create (C), read (R) and update (U) each record. One row per function and record |
-| `flows.yaml` | End-to-end flows of work, in order. The build uses them to find handoffs: where a function reads or updates a record that another function area last wrote |
+| `flows.yaml` | End-to-end flows of work, in order, with the functions that support the whole flow. The build uses them to find handoffs: where a function reads or updates a record that another function area last wrote. A supporting function only counts for the records the flow's own stages use, so a supporting team's other records stay out |
 | `hact-exchanges.csv` | HACT's 64 data exchanges, each matched to the functions it serves. The [data standards layer](../layers/data-standards/) is built from it |
 
 The build checks every code and writes `dist/information/` (entities and matrix as CSV, everything as JSON).
